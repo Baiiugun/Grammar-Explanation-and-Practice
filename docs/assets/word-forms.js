@@ -66,7 +66,7 @@ export function wordOrder(qs,entry,kind,reset=false){
   return entry.wordOrder[kind].map(id=>byId.get(id));
 }
 
-export function isPair(q){return q.word_form_mode==='ordered-pair';}
+export function isPair(q){return ['ordered-pair','degree-pair'].includes(q.word_form_mode);}
 export function fromWordAnswer(q,value){
   if(!isPair(q))return value;
   const [first,...rest]=String(value??'').split(' / ');

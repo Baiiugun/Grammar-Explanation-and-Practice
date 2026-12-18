@@ -225,6 +225,7 @@ returns text language sql immutable security definer set search_path = '' as $$
       from regexp_split_to_table(regexp_replace(value,'\mand\M','/','g'),'[[:space:]/,，、；;]+') part
       where part<>''
     )
+    when p_mode='degree-pair' then regexp_replace(regexp_replace(value,'[[:space:]]*/[[:space:]]*',' / ','g'),' / the[[:space:]]+',' / ')
     when p_mode='ordered-pair' then regexp_replace(value,'[[:space:]]*/[[:space:]]*',' / ','g')
     else value end
   from normalized

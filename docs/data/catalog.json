@@ -5,7 +5,24 @@
       "id": "W01",
       "title": "名词",
       "category": "词法",
-      "duration": "60 分钟"
+      "duration": "60 分钟",
+      "published": true,
+      "release": "2026-12-18-v1-连续讲练-b561d573eb0f",
+      "versions": {
+        "2026-12-18-v1-连续讲练-b561d573eb0f": {
+          "path": "data/w01-b561d573eb0f.json",
+          "digest": "b561d573eb0f0e79c570f1e5b6bb35ff6ae3b50880b48cdfe8bb4587f45dc308"
+        }
+      },
+      "question_count": 112,
+      "group_count": 16,
+      "paperFiles": {
+        "review": "data/w01-b561d573eb0f-review.pdf",
+        "lecture": "data/w01-b561d573eb0f-lecture.pdf"
+      },
+      "format": "lexical",
+      "knowledge_count": 14,
+      "course_title": "名词与冠词"
     },
     {
       "id": "W02",
@@ -17,7 +34,24 @@
       "id": "W03",
       "title": "形容词",
       "category": "词法",
-      "duration": "60 分钟"
+      "duration": "60 分钟",
+      "published": true,
+      "release": "2026-12-18-v1-连续讲练-e687f99b3cbc",
+      "versions": {
+        "2026-12-18-v1-连续讲练-e687f99b3cbc": {
+          "path": "data/w03-e687f99b3cbc.json",
+          "digest": "e687f99b3cbcab2d52e0d1741c13117516020e4acd079e84b3582a9baf02d916"
+        }
+      },
+      "question_count": 95,
+      "group_count": 14,
+      "paperFiles": {
+        "review": "data/w03-e687f99b3cbc-review.pdf",
+        "lecture": "data/w03-e687f99b3cbc-lecture.pdf"
+      },
+      "format": "lexical",
+      "knowledge_count": 12,
+      "course_title": "形容词与副词的比较级和最高级"
     },
     {
       "id": "W04",

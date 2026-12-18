@@ -24,3 +24,16 @@ body.word-forms #panel{max-width:1300px}
 body.word-forms .word-forms-content{--top:var(--gep-header-height)}
 .word-forms-content .exercise-row .options{margin-top:0}
 .word-forms-content .exercise-row .feedback-host{margin:0}
+
+/* The continuous W01/W03 source cards use the shared cloud study header. */
+body.lexical-course{--gep-header-height:var(--top)}
+body.lexical-course #panel{max-width:1300px}
+body.lexical-course .lexical-content{--top:var(--gep-header-height)}
+.lexical-content .option input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.lexical-content .option:has(input:focus-visible){outline:3px solid #7b9ff9;outline-offset:2px}
+.lexical-content .option:has(input:checked){background:var(--blue-soft);border-color:#6b93e5}
+.lexical-content .option:has(input:checked) .opt-letter{background:var(--blue);color:white}
+.lexical-content .option.right:has(input:checked){background:var(--green-soft);border-color:#70ac89;color:var(--green)}
+.lexical-content .option.wrong:has(input:checked){background:var(--red-soft);border-color:#c99286;color:var(--red)}
+.lexical-content .option.right:has(input:checked) .opt-letter{background:var(--green)}
+.lexical-content .option.wrong:has(input:checked) .opt-letter{background:var(--red)}

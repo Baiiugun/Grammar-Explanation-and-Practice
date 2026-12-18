@@ -1,5 +1,6 @@
 import {escapeHTML as esc,readLocal,saveLocal,getCatalog,getModule,releaseIsReady,getStudent,loginStudent,registerStudent,logoutStudent,getTeacherSession,studentRPC,practiceArgs,rpc,fmtTime,groupLink,inviteLink,copyText,downloadBlob,errorText,uuid} from './cloud.js';
 import {isWordForms,defaultMixed,firstRule,oldWordRoute,installWordStyles,wordLesson,wireWordExamples,wordOrder,isPair,fromWordAnswer,toWordAnswer,pairComplete,wordPractice,updateWordProgress} from './word-forms.js';
+import {isLexical,oldLexicalRoute,installLexicalStyles,lexicalContent,wireLexicalContent,lexicalPractice,updateLexicalProgress} from './lexical.js';
 const params=new URLSearchParams(location.search);
 const panel=document.querySelector('#panel'),sidebar=document.querySelector('#sidebar'),mobile=document.querySelector('#mobile-group'),joinOverlay=document.querySelector('#join-overlay'),joinForm=document.querySelector('#join-form'),accountButton=document.querySelector('#account-btn'),statusLine=document.querySelector('#save');
 const TEACHER_TRIAL=params.get('teacher')==='1';
@@ -12,7 +13,7 @@ let local=readLocal(LOCAL_KEY,{})||{},current={id:'01',view:'overview',assignmen
 const loadedStates=new Set(),timers=new Map(),queues=new Map(),contexts=new Map(),sending=new Set();
 const mark=s=>esc(s).replace(/&lt;(\/?)(v|s|t|k)&gt;/g,(_,close,k)=>close?'</span>':'<span class="'+({v:'red',s:'blue',t:'orange',k:'gray'}[k])+'">');
 const counts=g=>({choice:g.questions.filter(q=>q.type==='choice').length,write:g.questions.filter(q=>q.type==='write').length});
-const groupNumber=g=>isWordForms(module)?(g.kind==='lesson'?g.label.split(' ').at(-1):g.id):g.kind==='board'?'回'+g.id.slice(1):g.id;
+const groupNumber=g=>isLexical(module)?(g.kind==='lesson'?g.label.split(' ').at(-1):g.id==='all'?'全':'综'):isWordForms(module)?(g.kind==='lesson'?g.label.split(' ').at(-1):g.id):g.kind==='board'?'回'+g.id.slice(1):g.id;
 const groupLabel=g=>g.label+'　'+g.title;
 const paperLabel=g=>{const p=module.pdf?.groups?.[g.id];return p?'纸质 Page '+(p[0]===p[1]?p[0]:p.join('–')):'';};
 function save(){saveLocal(LOCAL_KEY,local);}
@@ -54,10 +55,14 @@ function parseRoute(){
     const p=new URLSearchParams(h);
     if(p.get('task'))return {id:current.id,view:['lecture','choice','write'].includes(p.get('view'))?p.get('view'):'choice',assignment:p.get('task')};
   }
-  const oldRoute=oldWordRoute(h,module);
+  const oldRoute=oldWordRoute(h,module)||oldLexicalRoute(h,module);
   if(oldRoute)return {id:oldRoute.id||current.id,view:oldRoute.view,assignment:null};
   if(isWordForms(module)){
     const direct=h.match(/^g([A-Z]+(?:-[a-z0-9-]+)?)(?:\/(lecture|choice|write))?$/);
+    if(direct&&byId.has(direct[1]))return {id:direct[1],view:direct[2]||'lecture',assignment:null};
+  }
+  if(isLexical(module)){
+    const direct=h.match(/^g([a-z][a-z0-9]*)(?:\/(lecture|choice|write))?$/);
     if(direct&&byId.has(direct[1]))return {id:direct[1],view:direct[2]||'lecture',assignment:null};
   }
   const m=h.match(/^g?([b]?)(\d{1,2})(?:\/(lecture|choice|write))?$/i);
@@ -172,7 +177,7 @@ async function loadState(g,assignment,serial){
       for(const q of g.questions.filter(q=>q.type===kind)){
         if(Object.hasOwn(remote.drafts?.[kind]||{},q.id))e.answers[q.id]=fromWordAnswer(q,remote.drafts[kind][q.id]);
         else if(Object.hasOwn(remote.drafts||{},kind)){
-          if(!isWordForms(module)||answered(q,e))delete e.answers[q.id];
+          if(!(isWordForms(module)||isLexical(module))||answered(q,e))delete e.answers[q.id];
         }else if(remote.feedback?.[q.id])e.answers[q.id]=fromWordAnswer(q,remote.feedback[q.id].given);
       }
     }
@@ -182,6 +187,7 @@ async function loadState(g,assignment,serial){
 }
 function navProgress(g){const e=entry(g,current.assignment&&current.id===g.id?current.assignment:null);return g.questions.filter(q=>answered(q,e)).length;}
 function navView(g){
+  if(isLexical(module)&&['choice','write'].includes(current.view)&&!g.questions.some(q=>q.type===current.view))return 'lecture';
   if(isWordForms(module)&&['ALL','AB','DE'].includes(g.id)&&!['choice','write'].includes(current.view))return 'choice';
   return ['overview','tasks'].includes(current.view)?(isWordForms(module)&&g.id.length===1||g.kind==='lesson'?'lecture':'choice'):current.view;
 }
@@ -212,7 +218,7 @@ function updateNav(){
   mobile.value=['overview','tasks'].includes(current.view)?'overview':current.id;
   }
   for(const tab of document.querySelectorAll('.tab')){
-    const id=isWordForms(module)&&current.view==='overview'&&['choice','write'].includes(tab.dataset.view)?'ALL':current.id;
+    const id=(isWordForms(module)||isLexical(module))&&current.view==='overview'&&['choice','write'].includes(tab.dataset.view)?(isWordForms(module)?'ALL':'all'):current.id;
     tab.href=navHash(id,tab.dataset.view,current.assignment);tab.setAttribute('aria-selected',String(tab.dataset.view===current.view));
   }
   const active=sidebar.querySelector('.nav-link[aria-current]');if(active){const sb=sidebar.getBoundingClientRect(),ar=active.getBoundingClientRect();if(ar.bottom>sb.bottom||ar.top<sb.top)sidebar.scrollTop+=ar.top-sb.top-sidebar.clientHeight/2;}
@@ -237,6 +243,7 @@ function matrix(){
 }
 function action(g,view,extra=''){return '<a class="action '+extra+'" href="'+navHash(g.id,view)+'">'+typeLabel[view]+'</a>';}
 function overview(){
+ if(isLexical(module)){panel.innerHTML=banner()+lexicalContent(module,'overview');wireBanner();wireLexicalContent(panel,module);return;}
  if(isWordForms(module)){panel.innerHTML=banner()+wordLesson(module);wireBanner();wireWordExamples(panel);return;}
  const all=groups.flatMap(g=>g.questions),c=all.filter(q=>q.type==='choice').length;
  panel.innerHTML='<div class="section-head"><div class="breadcrumb"><a href="./">课程目录</a> › '+esc(module.module_id)+'</div><h1>'+esc(module.title.replace(/^[WS]\d+\s*/,''))+'</h1><p class="lead">按知识点完成课堂精练，各板块结束后做回练，最后完成全讲综合回练。每组作答提交后可以看参考答案与判断依据。</p></div>'+banner()+
@@ -255,6 +262,14 @@ function groupPaging(g,view){
  return out;
 }
 function lecture(g){
+ if(isLexical(module)){
+   panel.innerHTML=banner()+lexicalContent(module,'lecture');wireBanner();wireLexicalContent(panel,module);
+   if(current.assignment)for(const a of panel.querySelectorAll('a[href^="#"]')){
+     const destination=oldLexicalRoute(a.hash.slice(1),module);
+     if(destination?.id===g.id&&['choice','write'].includes(destination.view))a.href=navHash(g.id,destination.view,current.assignment);
+   }
+   return;
+ }
  if(isWordForms(module)){
    panel.innerHTML=banner()+wordLesson(module,g);wireBanner();wireWordExamples(panel);
    if(current.assignment)for(const a of panel.querySelectorAll('a[href^="#"]')){
@@ -295,11 +310,12 @@ function progress(qs,e){
  return '<div class="progress-label">已答 '+filled+' / '+qs.length+' 题</div><div class="progress-text" id="progress-note" aria-live="polite">已提交 '+done+' 题，答案在提交后显示</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.round(filled/qs.length*100)+'%"></div></div>';
 }
 function renderPractice(g,view){
- const qs=g.questions.filter(q=>q.type===view),ctx=context(g,view),e=entry(g,current.assignment),busy=sending.has(ctx.key+'|'+view),wordForms=isWordForms(module);
+ const qs=g.questions.filter(q=>q.type===view),ctx=context(g,view),e=entry(g,current.assignment),busy=sending.has(ctx.key+'|'+view),wordForms=isWordForms(module),lexical=isLexical(module);
  const displayed=wordForms?wordOrder(qs,e,view):qs;
  if(wordForms)save();
- if(!qs.length){panel.innerHTML=header(g,view)+banner()+'<div class="card empty"><h2>本组只做选一选</h2><a class="btn primary" href="'+navHash(g.id,'choice',current.assignment)+'">选一选</a> <a class="btn" href="'+navHash(g.id,'lecture',current.assignment)+'">回看讲解</a></div>';wireBanner();return;}
+ if(!qs.length){const other=view==='choice'?'write':'choice';panel.innerHTML=header(g,view)+banner()+'<div class="card empty"><h2>本组只做'+typeLabel[other]+'</h2><a class="btn primary" href="'+navHash(g.id,other,current.assignment)+'">'+typeLabel[other]+'</a> <a class="btn" href="'+navHash(g.id,'lecture',current.assignment)+'">回看讲解</a></div>';wireBanner();return;}
  if(wordForms)panel.innerHTML=banner()+wordPractice({module,g,kind:view,assignment:current.assignment,ordered:displayed,entry:e,busy,submitted,navHash});
+ else if(lexical)panel.innerHTML=banner()+lexicalPractice({module,g,kind:view,assignment:current.assignment,qs,entry:e,busy,submitted,navHash});
  else panel.innerHTML=header(g,view)+banner()+'<div class="card practice-bar"><div id="progress">'+progress(qs,e)+'</div><div class="actions"><a class="btn" href="'+navHash(g.id,'lecture',current.assignment)+'">回看讲解</a><button class="btn primary" data-submit '+(busy?'disabled':'')+'>提交</button></div></div><div id="submit-message" aria-live="polite"></div><div class="questions">'+qs.map(q=>question(q,e,busy)).join('')+'</div><div class="bottom-actions"><div class="actions"><button class="btn primary" data-submit '+(busy?'disabled':'')+'>提交</button><button class="btn" data-download>下载本组作答</button></div><div class="actions">'+(view==='choice'&&counts(g).write?'<a class="btn light" href="'+navHash(g.id,'write',current.assignment)+'">继续写一写 ›</a>':'')+groupPaging(g,view)+'</div></div>';
  wireBanner();
  panel.querySelectorAll('[data-qid]').forEach(input=>{
@@ -315,6 +331,9 @@ function renderPractice(g,view){
        delete e.feedback[q.id];host.innerHTML='<span class="before">—</span>';host.classList.remove('graded');
        box.classList.remove('row-ok','row-bad');box.querySelectorAll('.option,.word-input').forEach(n=>n.classList.remove('key-ok','key-bad'));
        updateWordProgress(panel,qs,e,view,answered,submitted);
+     }else if(lexical){
+       delete e.feedback[q.id];host.hidden=true;host.innerHTML='';box.querySelectorAll('.option,.word-input').forEach(n=>n.classList.remove('right','wrong','ok','no'));
+       updateLexicalProgress(panel,qs,e,answered,submitted);
      }else{
        host.innerHTML='';box.querySelectorAll('.option').forEach(n=>n.classList.remove('correct','wrong'));
        document.querySelector('#progress').innerHTML=progress(qs,e);
@@ -327,6 +346,19 @@ function renderPractice(g,view){
    const data={module:module.title,version:module.release,group:groupLabel(g),student:actor?.code||'guest',answers:qs.filter(q=>answered(q,e)).map(q=>({id:q.id,answer:q.type==='choice'?(wordForms?q.options[e.answers[q.id]]:letters[e.answers[q.id]]):toWordAnswer(q,e.answers[q.id]),submitted:Boolean(submitted(q,e))}))};
    downloadBlob(module.module_id+'-'+g.id+'-作答.json',new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
  });
+ if(lexical){
+   wireLexicalContent(panel,module);updateLexicalProgress(panel,qs,e,answered,submitted);
+   const scope=panel.querySelector('#lexical-scope');if(scope)scope.onchange=()=>route(scope.value,view);
+   panel.querySelector('[data-lexical-reset]').onclick=()=>{
+     if(!confirm('重做本组？已提交的历史记录仍可由老师查看。'))return;
+     for(const q of qs){delete e.answers[q.id];delete e.feedback[q.id];}
+     e.dirty[view]=true;delete e.pending[view];save();scheduleSave(ctx);renderPanel();window.scrollTo(0,0);
+   };
+   panel.querySelectorAll('.word-input').forEach(input=>input.onkeydown=event=>{
+     if(event.key!=='Enter'||event.isComposing)return;
+     event.preventDefault();const inputs=[...panel.querySelectorAll('.word-input')];(inputs[inputs.indexOf(input)+1]||panel.querySelector('[data-submit]'))?.focus();
+   });
+ }
  if(wordForms){
    updateWordProgress(panel,qs,e,view,answered,submitted);
    panel.querySelectorAll('[data-word-mode]').forEach(button=>button.onclick=()=>{
@@ -402,16 +434,19 @@ async function renderRoute(){
      if(!t)throw Error('这个任务不属于当前学生。');
      if(t.module_id!==module.module_id||t.version!==module.release){location.href=groupLink({module_id:t.module_id,release:t.version},t.group_id,next.view,t.id);return;}
      next.id=t.group_id;
+     const assigned=byId.get(next.id);if(next.view!=='lecture'&&!assigned.questions.some(q=>q.type===next.view))next.view=next.view==='choice'?'write':'choice';
    }catch(error){if(serial===routeSerial){current={...next,view:'tasks',assignment:null};renderPanel();}return;}
  }
  if(serial!==routeSerial)return;
- current=next;renderPanel();window.scrollTo(0,0);
+ current=next;renderPanel();window.scrollTo({top:0,behavior:'instant'});
  const g=byId.get(current.id);
  if(isWordForms(module)&&current.view==='lecture'){
    if(g.rule)requestAnimationFrame(()=>{
      const card=document.getElementById('rule-'+g.category+'-'+g.rule);
      if(card){card.classList.add('focused');card.scrollIntoView({block:'start',behavior:'instant'});}
    });
+ }else if(isLexical(module)&&current.view==='lecture'){
+   if(g.id!=='all')requestAnimationFrame(()=>document.getElementById(g.id==='mixed'?'lesson-review':'lesson-'+g.id)?.scrollIntoView({block:'start',behavior:'instant'}));
  }else if(!['overview','tasks'].includes(current.view))loadState(g,current.assignment,serial);
 }
 mobile.addEventListener('change',()=>{
@@ -427,8 +462,9 @@ window.addEventListener('hashchange',renderRoute);
 async function init(){
  try{
    module=await getModule(params.get('module')||'S04',params.get('version'));
-   groups=module.groups;byId=new Map(groups.map(g=>[g.id,g]));current.id=isWordForms(module)?'A':groups[0].id;
+   groups=module.groups;byId=new Map(groups.map(g=>[g.id,g]));current.id=isWordForms(module)?'A':isLexical(module)?'all':groups[0].id;
    if(isWordForms(module))installWordStyles(module);
+   if(isLexical(module))installLexicalStyles(module);
    const teacherEntry=joinOverlay.querySelector('a[href*="老师登录版本"]');if(teacherEntry)teacherEntry.href=teacherUrl();
    document.title=module.title+' · Grammar Explanation and Practice';
    document.querySelector('#module-code').textContent=module.module_id;

@@ -7,7 +7,7 @@ import {join,resolve,extname} from 'node:path';
 import assert from 'node:assert/strict';
 
 // Manual integration test. Uses an isolated local database, never the live backend.
-// Requires the locally generated private S04 and W11 seeds and Chrome (CHROME_BIN may override).
+// Requires the locally generated S04 and combined word-course seeds and Chrome (CHROME_BIN may override).
 const db=new PGlite(),uid='10000000-0000-4000-8000-000000000001';
 const docs=resolve('docs'),catalog=JSON.parse(await readFile(join(docs,'data/catalog.json'))),moduleEntry=catalog.modules.find(m=>m.id==='S04');
 const module=JSON.parse(await readFile(join(docs,moduleEntry.versions[moduleEntry.release].path)));
@@ -18,7 +18,9 @@ create function public.is_teacher() returns boolean language sql stable as $$ se
 grant execute on function public.is_teacher() to authenticated;`);
 await db.exec(await readFile('supabase/01-grammar-platform.sql','utf8'));
 await db.exec(await readFile('部署-老师执行/02-S04-题库.sql','utf8'));
-await db.exec(await readFile('部署-老师执行/W11-上线-老师执行.sql','utf8'));
+await db.exec(await readFile('部署-老师执行/W01-W03-W11-上线-老师执行.sql','utf8'));
+const lexicalModules=Object.fromEntries(await Promise.all(['W01','W03'].map(async id=>{const entry=catalog.modules.find(m=>m.id===id);return [id,JSON.parse(await readFile(join(docs,entry.versions[entry.release].path)))];})));
+const lexicalAnswers=Object.fromEntries((await db.query("select question_id,payload from gep_private.questions where module_id in ('W01','W03') and group_id='all'")).rows.map(r=>[r.question_id,r.payload]));
 const wEntry=catalog.modules.find(m=>m.id==='W11'),wModule=JSON.parse(await readFile(join(docs,wEntry.versions[wEntry.release].path)));
 const wAnswers=Object.fromEntries((await db.query("select question_id,payload from gep_private.questions where module_id='W11' and group_id='ALL'")).rows.map(r=>[r.question_id,r.payload]));
 const answerRows=(await db.query("select question_id,payload from gep_private.questions where group_id='B03' and module_id='S04' order by position")).rows;
@@ -50,7 +52,7 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));port=server.address().port;const base='http://127.0.0.1:'+port+'/';
 const profile=await mkdtemp(join(tmpdir(),'gep-e2e-')),downloads=join(profile,'downloads');
-const chrome=spawn(process.env.CHROME_BIN||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless','--disable-gpu','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+const chrome=spawn(process.env.CHROME_BIN||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless','--disable-gpu','--mute-audio','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
 let socket;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 try{
  let debugPort;for(let i=0;i<80;i++){try{debugPort=(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0];break;}catch{await sleep(100);}}
@@ -62,6 +64,7 @@ try{
  async function ev(expression){const x=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(x.exceptionDetails)throw Error(JSON.stringify(x.exceptionDetails));return x.result.value;}
  async function wait(expression,description=expression){for(let i=0;i<120;i++){try{if(await ev(expression))return;}catch{}await sleep(50);}throw Error('Timed out: '+description+' · '+await ev('document.body?.innerText.slice(0,600)'));}
  async function click(selector){await wait('!!document.querySelector('+JSON.stringify(selector)+')');await ev('document.querySelector('+JSON.stringify(selector)+').click()');}
+ async function trustedClick(selector){await wait('!!document.querySelector('+JSON.stringify(selector)+')');const point=await ev(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);await send('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});await send('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});}
  async function value(selector,text){await ev(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.value=${JSON.stringify(text)};e.dispatchEvent(new Event('input',{bubbles:true}));})()`);}
  async function open(path){await send('Page.navigate',{url:new URL(path,base).href});await wait('document.readyState==="complete"');}
  const route=async(id,view)=>{await ev('location.hash='+JSON.stringify('#g'+id+'/'+view));await wait(`document.querySelector('.nav-link[aria-current]')?.dataset.group===${JSON.stringify(id)}&&document.querySelector('.tab[aria-selected=true]')?.dataset.view===${JSON.stringify(view)}`,id+' '+view);};
@@ -168,5 +171,59 @@ try{
  await wait('document.querySelectorAll(".answer-row").length>=23','teacher sees W11 responses');
  assert.ok(await ev('document.querySelector("#teacher-panel").textContent.includes("were and was")'));
  await writeFile('/tmp/gep-w11-teacher.png',await trial());
- assert.equal(errors.length,0,JSON.stringify(errors));console.log(JSON.stringify({index:24,groups:36,choice:c,write:w,student:'HZY mock',task:'completed',grading:'partial',exports:files,teacherTrial:true,W11:{rules:69,wordForms:380,task:'18/18',teacherProgress:true,mobile:true},successfulRPC:requests.filter(x=>x.ok).length,mobile:true}));
+ // W01: continuous lesson and four-choice article review, plus a write-only task.
+ await open('study.html?module=W01');await wait('!!document.querySelector(".lexical-content #overview-panel")&&document.querySelector("#account-btn").textContent.includes("W11T")','W01 shared student');
+ assert.equal(await ev('document.querySelectorAll("[data-course-pdf]").length'),2);
+ assert.ok(await ev('[...document.querySelectorAll("[data-course-pdf]")].every(x=>x.href.includes("data/w01-")&&x.href.endsWith(".pdf"))'));
+ await writeFile('/tmp/gep-w01-overview.png',await trial());
+ await wRoute('#lesson/n5','document.querySelectorAll(".lesson-card[id]").length===14&&!!document.querySelector("#lesson-n5")');
+ await writeFile('/tmp/gep-w01-lesson.png',await trial());
+ await wRoute('#choose/mixed','document.querySelectorAll(".qcard").length===30');
+ assert.ok(await ev('[...document.querySelectorAll(".qcard")].every(q=>q.querySelectorAll(".option").length===4&&!q.querySelector(".feedback:not([hidden])"))'));
+ const articles=lexicalModules.W01.groups.find(g=>g.id==='mixed').questions;
+ await click(`input[data-qid="${articles[0].id}"][value="${lexicalAnswers[articles[0].id].correct}"]`);
+ await click(`input[data-qid="${articles[1].id}"][value="${(lexicalAnswers[articles[1].id].correct+1)%4}"]`);
+ await click('[data-submit]');await wait('document.querySelector("#submit-message")?.textContent.includes("提交成功")','W01 article submit');
+ assert.equal(await ev('document.querySelectorAll(".feedback:not([hidden])").length'),2);assert.ok(await ev('document.querySelector("#lexical-result").textContent.includes("正确 1 · 错误 1")'));
+ await writeFile('/tmp/gep-w01-practice.png',await trial());
+ await wRoute('#choose/all','document.querySelectorAll(".qcard").length===103');
+ await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await wRoute('#choose/mixed','document.querySelectorAll(".qcard").length===30');assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth'),'W01 mobile');
+ await send('Emulation.setDeviceMetricsOverride',{width:1360,height:920,deviceScaleFactor:1,mobile:false});
+ await open(teacher+'?module=W01');await wait('!document.querySelector("#workspace").hidden&&!!document.querySelector("#link-module")');
+ await click('[data-tab=assign]');await click('[data-assign-type=lesson]');await click('[data-pick-group=n7]');
+ await ev(`Array.from(document.querySelectorAll('[data-pick-student]')).find(x=>x.closest('label').innerText.includes('W11T')).click()`);
+ await click('#assign-submit');await wait('document.querySelector("#site-message").textContent.includes("已布置 1 个任务")','W01 writing assignment');
+ await open('study.html?module=W01#tasks');await wait('Array.from(document.querySelectorAll(".task-card")).some(c=>c.textContent.includes("规则变化"))');
+ await ev(`Array.from(document.querySelectorAll('.task-card')).find(c=>c.textContent.includes('规则变化')).querySelector('a').click()`);
+ await wait('document.querySelectorAll(".write-input").length===6','write-only task starts in writing');
+ for(const q of lexicalModules.W01.groups.find(g=>g.id==='n7').questions)await value(`input[data-qid="${q.id}"]`,lexicalAnswers[q.id].answer);
+ await click('[data-submit]');await wait('document.querySelector("#submit-message")?.textContent.includes("提交成功")','W01 writing submit');
+ assert.ok(await ev('document.querySelector(".cloud-banner").textContent.includes("6/6")'));
+ // W03: 18 recordings and two-field accepted variants, with the exact source questions.
+ await open('study.html?module=W03');await wait('!!document.querySelector(".lexical-content #overview-panel")&&document.querySelector("#account-btn").textContent.includes("W11T")');
+ await wRoute('#lesson/s1','document.querySelectorAll(".lesson-card[id]").length===12');
+ await ev(`{const OriginalAudio=window.Audio;window.Audio=function(url){const a=new OriginalAudio(url);window.testWordAudio=a;return a;}}`);
+ await trustedClick('[data-say=big]');await wait('!!window.testWordAudio&&window.testWordAudio.currentTime>0','W03 original recording playback');
+ assert.ok(await ev('window.testWordAudio.currentSrc.startsWith("data:audio/mpeg;base64,")&&window.testWordAudio.duration>0'));
+ await writeFile('/tmp/gep-w03-lesson.png',await trial());
+ await wRoute('#choose/s1','document.querySelectorAll(".qcard").length===6');
+ await trustedClick('[data-say=old]');await wait('!!window.testWordAudio&&window.testWordAudio.currentTime>0','W03 practice recording playback');
+ const syllable=lexicalModules.W03.groups.find(g=>g.id==='s1').questions[0];await click(`input[data-qid="${syllable.id}"][value="${lexicalAnswers[syllable.id].correct}"]`);await click('[data-submit]');await wait('document.querySelector("#submit-message")?.textContent.includes("提交成功")');
+ await wRoute('#write/f5','document.querySelectorAll(".write-input").length===10');
+ await value('input[data-qid="W03-040"][data-word-index="0"]','more polite');await value('input[data-qid="W03-040"][data-word-index="1"]','the most polite');
+ await value('input[data-qid="W03-038"][data-word-index="0"]','carefuller');await value('input[data-qid="W03-038"][data-word-index="1"]','most careful');
+ await click('[data-submit]');await wait('document.querySelector("#submit-message")?.textContent.includes("提交成功")','W03 variants submit');
+ assert.equal(await ev('document.getElementById("W03-040").querySelectorAll(".write-input.ok").length'),2);
+ assert.equal(await ev('document.getElementById("W03-038").querySelectorAll(".write-input.no").length'),1);
+ await writeFile('/tmp/gep-w03-practice.png',await trial());
+ await wRoute('#write/all','document.querySelectorAll(".qcard").length===45');
+ await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await wRoute('#write/mixed','document.querySelectorAll(".write-input").length===16');assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth'),'W03 mobile');
+ await send('Emulation.setDeviceMetricsOverride',{width:1360,height:920,deviceScaleFactor:1,mobile:false});
+ await open(teacher+'?module=W03');await wait('!document.querySelector("#workspace").hidden&&!!document.querySelector("#link-module")');
+ assert.ok(await ev('document.querySelector("#teacher-panel").textContent.includes("W01")&&document.querySelector("#teacher-panel").textContent.includes("W03")&&document.querySelector("#teacher-panel").textContent.includes("6/6")'));
+ await ev(`Array.from(document.querySelectorAll('[data-student-review]')).find(b=>b.closest('tr').innerText.includes('W11T')).click()`);
+ await wait('document.querySelector("#teacher-panel").textContent.includes("more polite / the most polite")','teacher sees W03 accepted variant');
+ assert.ok(await ev('document.querySelector("#teacher-panel").textContent.includes("W01 · 综合回练")'));
+ assert.equal(errors.length,0,JSON.stringify(errors));console.log(JSON.stringify({index:24,groups:36,choice:c,write:w,student:'HZY mock',task:'completed',grading:'partial',exports:files,teacherTrial:true,W11:{rules:69,wordForms:380,task:'18/18',teacherProgress:true,mobile:true},W01:{choice:103,write:9,task:"6/6"},W03:{choice:50,write:45,audio:18,variants:true},successfulRPC:requests.filter(x=>x.ok).length,mobile:true}));
 }finally{socket?.close();chrome.kill();await new Promise(r=>server.close(r));await queue;await db.close();await sleep(200);await rm(profile,{recursive:true,force:true}).catch(()=>{});}

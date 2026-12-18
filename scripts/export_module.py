@@ -36,6 +36,7 @@ def load_catalog(map_file):
 def validate(bank):
     seen=set()
     word_forms=bank.get('format')=='word-forms'
+    lexical=bank.get('format')=='lexical'
     for group in bank['groups']:
         assert group['id'] not in seen
         seen.add(group['id'])
@@ -46,6 +47,8 @@ def validate(bank):
             question_ids.add(q['id'])
             if word_forms:
                 assert q['id']==f'W11-{q["display_id"]}-{"C" if q["type"]=="choice" else "W"}'
+            elif lexical:
+                assert q['id']==f'{bank["module_id"]}-{q["display_id"]}'
             else:
                 assert q['id'].endswith(f'-{group["id"]}-{i:02}')
             if q['type']=='choice':
@@ -83,6 +86,20 @@ def seed(module,version,digest,bank):
     values.append(f"do $$ begin if (select count(*) from gep_private.groups where module_id={sql_literal(module)} and version={sql_literal(version)}) <> {len(rows)} or (select count(*) from gep_private.questions where module_id={sql_literal(module)} and version={sql_literal(version)}) <> {len(questions)} then raise exception 'Incomplete module seed'; end if; end $$;")
     values.append('commit;\n')
     return '\n'.join(values)
+def write_word_seed(modules, output):
+    """Install word-form grading and existing release seeds atomically."""
+    schema=(ROOT/'supabase'/'01-grammar-platform.sql').read_text()
+    grading=schema[schema.index('create or replace function gep_private.word_form_normalize'):schema.index('create or replace function gep_private.feedback')]
+    grading+='revoke execute on function gep_private.word_form_normalize(text,text) from public, anon, authenticated;\n'
+    grading+='revoke execute on function gep_private.auto_status(jsonb,jsonb) from public, anon, authenticated;\n'
+    bodies=[]
+    for module in modules:
+        seed_text=(PRIVATE/f'02-{module}-题库.sql').read_text().strip()
+        comment,body=seed_text.split('begin;\n',1)
+        assert body.endswith('commit;')
+        bodies.append(comment+body[:-len('commit;')])
+    output.write_text('begin;\n'+grading+'\n'.join(bodies)+'commit;\n',encoding='utf-8')
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--module',required=True)
@@ -90,6 +107,7 @@ def main():
     p.add_argument('--map',type=Path)
     p.add_argument('--review-pdf',type=Path)
     p.add_argument('--board-pdf',type=Path)
+    p.add_argument('--lecture-pdf',type=Path)
     p.add_argument('--supplement',type=Path,help='Unnumbered lecture material exported from the same classroom source')
     args=p.parse_args()
     module=args.module.upper()
@@ -105,7 +123,7 @@ def main():
     public.update(module_id=module,release=version,digest=digest,groups=groups)
     stem=module.lower()+'-'+digest[:12]
     pdf={}
-    for key,path in [('review',args.review_pdf),('board',args.board_pdf)]:
+    for key,path in [('review',args.review_pdf),('board',args.board_pdf),('lecture',args.lecture_pdf)]:
         if path:
             name=f'{stem}-{key}.pdf'
             shutil.copy2(path,PUBLIC/name)
@@ -129,6 +147,8 @@ def main():
     item.update(published=True,release=version,versions=versions,question_count=count,group_count=len(groups),paperFiles=pdf)
     if master.get('format')=='word-forms':
         item.update(format='word-forms',word_form_count=master['wordForms']['total'],rule_count=sum(g['kind']=='lesson' for g in groups))
+    elif master.get('format')=='lexical':
+        item.update(format='lexical',course_title=master['title'].split(' ',1)[1],question_count=len({q['id'] for g in groups for q in g['questions']}),knowledge_count=sum(g['kind']=='lesson' for g in groups))
     json_file(PUBLIC/'catalog.json',{'name':'Grammar Explanation and Practice','modules':catalog})
     seed_text=seed(module,version,digest,master)
     seed_path=PRIVATE/f'02-{module}-题库.sql';seed_path.write_text(seed_text,encoding='utf-8')

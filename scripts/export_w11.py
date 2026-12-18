@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from export_module import PRIVATE, ROOT, canonical, json_file
+from export_module import PRIVATE, ROOT, canonical, json_file, write_word_seed
 
 
 MIXED = [('ALL', '全部词形', 'ABCDEFG'), ('AB', '名词复数 + 动词三单', 'AB'),
@@ -40,7 +40,7 @@ def lesson_sections(html):
     return output
 
 
-def scoped_style(css):
+def scoped_style(css, scope=".word-forms-content"):
     """Scope the original simple CSS to the lesson/practice container."""
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     result = []
@@ -57,7 +57,7 @@ def scoped_style(css):
             end += 1
         content, css = css[start+1:end-1], css[end:]
         if selector.startswith('@media'):
-            result.append(f'{selector}{{{scoped_style(content)}}}')
+            result.append(f'{selector}{{{scoped_style(content, scope)}}}')
         elif selector.startswith('@keyframes'):
             result.append(f'{selector}{{{content}}}')
         else:
@@ -65,9 +65,9 @@ def scoped_style(css):
             for item in selector.split(','):
                 item = item.strip()
                 if item in (':root', 'body'):
-                    selectors.append('.word-forms-content')
+                    selectors.append(scope)
                 elif item != 'html':
-                    selectors.append('.word-forms-content '+item)
+                    selectors.append(scope+' '+item)
             if selectors:
                 result.append(','.join(selectors)+'{'+content+'}')
     return '\n'.join(result)
@@ -136,16 +136,7 @@ def main():
     if args.map:
         command.extend(['--map',str(args.map)])
     subprocess.run(command,check=True)
-    # The existing production installation needs only two private grading
-    # functions and the immutable W11 bank. Apply both in one transaction.
-    schema = (ROOT/'supabase'/'01-grammar-platform.sql').read_text()
-    grading = schema[schema.index('create or replace function gep_private.word_form_normalize'):schema.index('create or replace function gep_private.feedback')]
-    seed = (PRIVATE/'02-W11-题库.sql').read_text()
-    patch = grading+'revoke execute on function gep_private.word_form_normalize(text,text) from public, anon, authenticated;\n'
-    patch += 'revoke execute on function gep_private.auto_status(jsonb,jsonb) from public, anon, authenticated;\n'
-    script = seed.replace('begin;\n','begin;\n'+patch,1)
-    (PRIVATE/'W11-上线-老师执行.sql').write_text(script,encoding='utf-8')
-
+    write_word_seed(['W11'],PRIVATE/'W11-上线-老师执行.sql')
 
 if __name__=='__main__':
     main()
