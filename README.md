@@ -26,7 +26,7 @@
 
 ## 维护与发布
 
-课程项目保留含答案的全讲统一源稿。`scripts/export_module.py` 从同一主源生成 `docs/data/catalog.json`、不可变课程版本 JSON、同课堂稿导出的开场/小结补充内容、纸质学生 PDF 和本地私用题库 SQL。新课程沿用 W/S 课程编号；已有任务依赖原课程版本，保留目录中的历史版本映射。教师答案与私用 SQL 存放于课程材料或本机部署目录。
+课程项目保留含答案的全讲统一源稿。`scripts/export_module.py` 从同一主源生成 `docs/data/catalog.json`、不可变课程版本 JSON、同课堂稿导出的开场/小结补充内容、纸质学生 PDF 和本地私用题库 SQL。新课程沿用 W/S 课程编号。已有任务依赖原课程版本，保留目录中的历史版本映射。教师答案与私用 SQL 存放于课程材料或本机部署目录。
 
 Web 前端由 GitHub Pages 发布 `main` 分支的 `/docs`。浏览器配置中使用 Supabase 项目公开 anon key。数据库安装脚本 `supabase/01-grammar-platform.sql` 建立独立 `gep_private` schema 和 `gep_*` RPC，复用系统现有的 `public.is_teacher()` 权限判断。课程题库由老师执行本机生成的 `部署-老师执行/一次运行-语法平台与<板块>题库.sql`。发布前核验课程版本及 SHA-256 摘要，确认 `gep_release_status` 返回 `true`。
 
