@@ -66,6 +66,7 @@ def main():
     p.add_argument('--map',type=Path)
     p.add_argument('--review-pdf',type=Path)
     p.add_argument('--board-pdf',type=Path)
+    p.add_argument('--supplement',type=Path,help='Unnumbered lecture material exported from the same classroom source')
     args=p.parse_args()
     module=args.module.upper()
     master=json.loads(args.source.read_text())
@@ -95,6 +96,12 @@ def main():
         catalog.append(item)
     versions=item.get('versions',{})
     versions[version]={'path':'data/'+stem+'.json','digest':digest}
+    supplement=args.supplement or args.source.with_name('全讲课堂补充.json')
+    if supplement.exists():
+        extra=json.loads(supplement.read_text(encoding='utf-8'))
+        extra_name=stem+'-supplement.json'
+        json_file(PUBLIC/extra_name,extra)
+        versions[version]['supplement']={'path':'data/'+extra_name,'digest':hashlib.sha256((PUBLIC/extra_name).read_bytes()).hexdigest()}
     item.update(published=True,release=version,versions=versions,question_count=count,group_count=len(groups),paperFiles=pdf)
     json_file(PUBLIC/'catalog.json',{'name':'Grammar Explanation and Practice','modules':catalog})
     seed_text=seed(module,version,digest,master)

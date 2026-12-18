@@ -95,7 +95,11 @@
       "versions": {
         "2026-12-18-v4-课堂精练与回练统一-03916cd4730e": {
           "path": "data/s04-03916cd4730e.json",
-          "digest": "03916cd4730e09f31dbe3a520781ba3697bbd43a3aafec24fbc6e6b56946beff"
+          "digest": "03916cd4730e09f31dbe3a520781ba3697bbd43a3aafec24fbc6e6b56946beff",
+          "supplement": {
+            "path": "data/s04-03916cd4730e-supplement.json",
+            "digest": "6a5c27e38f501d8bb6ca43930d0f554eef64a3b525ac788726f5e5f887d04757"
+          }
         }
       },
       "question_count": 282,

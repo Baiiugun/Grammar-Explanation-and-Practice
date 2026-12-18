@@ -26,6 +26,16 @@ export async function getModule(moduleId,release=null){
  if(!response.ok)throw Error('课程内容加载失败');
  const data=await response.json();
  if(data.release!==selected||data.digest!==version.digest)throw Error('课程版本校验失败，请刷新');
+ if(version.supplement){
+   const response=await fetch(version.supplement.path);
+   if(!response.ok)throw Error('课堂开场内容加载失败');
+   const bytes=await response.arrayBuffer();
+   if(globalThis.crypto?.subtle){
+     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+     if(hash!==version.supplement.digest)throw Error('课堂开场内容版本校验失败，请刷新');
+   }
+   data.supplement=JSON.parse(new TextDecoder().decode(bytes));
+ }
  return data;
 }
 async function request(path,{method='POST',body,token,keepalive=false}={}){
