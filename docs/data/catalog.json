@@ -1,0 +1,163 @@
+{
+  "name": "Grammar Explanation and Practice",
+  "modules": [
+    {
+      "id": "W01",
+      "title": "名词",
+      "category": "词法",
+      "duration": "60 分钟"
+    },
+    {
+      "id": "W02",
+      "title": "动词",
+      "category": "词法",
+      "duration": "60 分钟"
+    },
+    {
+      "id": "W03",
+      "title": "形容词",
+      "category": "词法",
+      "duration": "60 分钟"
+    },
+    {
+      "id": "W04",
+      "title": "副词",
+      "category": "词法",
+      "duration": "60 分钟"
+    },
+    {
+      "id": "W05",
+      "title": "代词",
+      "category": "词法",
+      "duration": "60 分钟"
+    },
+    {
+      "id": "W06",
+      "title": "数词",
+      "category": "词法",
+      "duration": "60 分钟"
+    },
+    {
+      "id": "W07",
+      "title": "介词",
+      "category": "词法",
+      "duration": "60 分钟"
+    },
+    {
+      "id": "W08",
+      "title": "连词",
+      "category": "词法",
+      "duration": "60 分钟"
+    },
+    {
+      "id": "W09",
+      "title": "限定词与冠词",
+      "category": "词法",
+      "duration": "60 分钟"
+    },
+    {
+      "id": "W10",
+      "title": "感叹词",
+      "category": "词法",
+      "duration": "60 分钟"
+    },
+    {
+      "id": "W11",
+      "title": "构词法",
+      "category": "词法",
+      "duration": "60 分钟"
+    },
+    {
+      "id": "S01",
+      "title": "主系表结构",
+      "category": "句法",
+      "duration": "90 分钟"
+    },
+    {
+      "id": "S02",
+      "title": "其他四种主干句型",
+      "category": "句法",
+      "duration": "90 分钟"
+    },
+    {
+      "id": "S03",
+      "title": "存现句与空主语",
+      "category": "句法",
+      "duration": "90 分钟"
+    },
+    {
+      "id": "S04",
+      "title": "时态与主谓一致",
+      "category": "句法",
+      "duration": "240 分钟",
+      "published": true,
+      "release": "2026-12-18-v4-课堂精练与回练统一-03916cd4730e",
+      "versions": {
+        "2026-12-18-v4-课堂精练与回练统一-03916cd4730e": {
+          "path": "data/s04-03916cd4730e.json",
+          "digest": "03916cd4730e09f31dbe3a520781ba3697bbd43a3aafec24fbc6e6b56946beff"
+        }
+      },
+      "question_count": 282,
+      "group_count": 36,
+      "paperFiles": {
+        "review": "data/s04-03916cd4730e-review.pdf",
+        "board": "data/s04-03916cd4730e-board.pdf"
+      }
+    },
+    {
+      "id": "S05",
+      "title": "词法与句型组合",
+      "category": "句法",
+      "duration": "120 分钟"
+    },
+    {
+      "id": "S06",
+      "title": "非谓语动词与形式句",
+      "category": "句法",
+      "duration": "120 分钟"
+    },
+    {
+      "id": "S07",
+      "title": "后置定语",
+      "category": "句法",
+      "duration": "120 分钟"
+    },
+    {
+      "id": "S08",
+      "title": "名词性从句",
+      "category": "句法",
+      "duration": "120 分钟"
+    },
+    {
+      "id": "S09",
+      "title": "定语从句",
+      "category": "句法",
+      "duration": "120 分钟"
+    },
+    {
+      "id": "S10",
+      "title": "状语从句",
+      "category": "句法",
+      "duration": "60 分钟"
+    },
+    {
+      "id": "S11",
+      "title": "并列与特殊句式",
+      "category": "句法",
+      "duration": "120 分钟"
+    },
+    {
+      "id": "S12",
+      "title": "长难句分析",
+      "category": "句法",
+      "duration": "待定"
+    },
+    {
+      "id": "S13",
+      "title": "一个词讲词序",
+      "category": "句法",
+      "duration": "as 专题 · 待定"
+    }
+  ]
+}

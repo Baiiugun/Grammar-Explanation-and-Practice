@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Release one canonical course bank to the public website and private SQL seed.
+
+The master includes reference answers and exact lecture HTML. Published data
+contains the same question IDs, prompts, options and order, but answer keys are
+loaded from the teacher's database only after a submission.
+"""
+from __future__ import annotations
+import argparse,hashlib,json,re,shutil
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+PUBLIC=ROOT/'docs'/'data'
+PRIVATE=ROOT/'部署-老师执行'
+ANSWER_FIELDS={'correct','answer','variants','explanation','target','source','origin_id'}
+
+def canonical(value):
+    return json.dumps(value,ensure_ascii=False,separators=(',',':'),sort_keys=True)
+def json_file(p,value):
+    p.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+def sql_literal(value):
+    return "'"+str(value).replace("'","''")+"'"
+def sql_json(value):
+    return sql_literal(canonical(value))+'::jsonb'
+def load_catalog(map_file):
+    path=PUBLIC/'catalog.json'
+    old={x['id']:x for x in json.loads(path.read_text())['modules']} if path.exists() else {}
+    if not map_file:
+        return list(old.values())
+    new=[]
+    for match in re.finditer(r'^### ((?:W|S)\d{2}) (.*?) · (.*?)$',map_file.read_text(encoding='utf-8'),re.M):
+        module_id,title,duration=match.groups()
+        item=dict(id=module_id,title=title,category='词法' if module_id.startswith('W') else '句法',duration=duration)
+        new.append(dict(item, **{k:v for k,v in old.get(module_id,{}).items() if k not in item}))
+    return new
+def validate(bank):
+    seen=set()
+    for group in bank['groups']:
+        assert group['id'] not in seen
+        seen.add(group['id'])
+        assert group['questions']
+        for i,q in enumerate(group['questions'],1):
+            assert q['id'].endswith(f'-{group["id"]}-{i:02}')
+            if q['type']=='choice':
+                assert 0<=q['correct']<len(q['options'])
+            else:
+                assert q['type']=='write' and q['answer'] and q['words']
+def seed(module,version,digest,bank):
+    values=[f'-- Module {module}; immutable release {version}', 'begin;',
+            f'insert into gep_private.releases(module_id,version,title,digest) values ({sql_literal(module)},{sql_literal(version)},{sql_literal(bank["title"])},{sql_literal(digest)}) on conflict (module_id,version) do nothing;',
+            f"do $$ begin if not exists(select 1 from gep_private.releases where module_id={sql_literal(module)} and version={sql_literal(version)} and digest={sql_literal(digest)}) then raise exception 'Release mismatch'; end if; end $$;"]
+    rows=[];questions=[]
+    for i,g in enumerate(bank['groups'],1):
+        rows.append('('+','.join([sql_literal(module),sql_literal(version),sql_literal(g['id']),sql_literal(g['label']),sql_literal(g['title']),sql_literal(g['kind']),str(i),str(len(g['questions']))])+')')
+        for j,q in enumerate(g['questions'],1):
+            questions.append('('+','.join([sql_literal(module),sql_literal(version),sql_literal(g['id']),sql_literal(q['id']),str(j),sql_literal(q['type']),sql_json(q)])+')')
+    values.append('insert into gep_private.groups(module_id,version,group_id,label,title,kind,position,question_count) values\n'+',\n'.join(rows)+'\non conflict (module_id,version,group_id) do nothing;')
+    values.append('insert into gep_private.questions(module_id,version,group_id,question_id,position,kind,payload) values\n'+',\n'.join(questions)+'\non conflict (module_id,version,group_id,question_id) do nothing;')
+    values.append(f"do $$ begin if (select count(*) from gep_private.groups where module_id={sql_literal(module)} and version={sql_literal(version)}) <> {len(rows)} or (select count(*) from gep_private.questions where module_id={sql_literal(module)} and version={sql_literal(version)}) <> {len(questions)} then raise exception 'Incomplete module seed'; end if; end $$;")
+    values.append('commit;\n')
+    return '\n'.join(values)
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('--module',required=True)
+    p.add_argument('--source',required=True,type=Path)
+    p.add_argument('--map',type=Path)
+    p.add_argument('--review-pdf',type=Path)
+    p.add_argument('--board-pdf',type=Path)
+    args=p.parse_args()
+    module=args.module.upper()
+    master=json.loads(args.source.read_text())
+    validate(master)
+    digest=hashlib.sha256(canonical(master).encode()).hexdigest()
+    version=master['version']+'-'+digest[:12]
+    PUBLIC.mkdir(parents=True,exist_ok=True);PRIVATE.mkdir(parents=True,exist_ok=True)
+    groups=[]
+    for g in master['groups']:
+        groups.append(dict(g,questions=[{k:v for k,v in q.items() if k not in ANSWER_FIELDS} for q in g['questions']]))
+    public={k:v for k,v in master.items() if k not in ('groups','legacy_excluded')}
+    public.update(module_id=module,release=version,digest=digest,groups=groups)
+    stem=module.lower()+'-'+digest[:12]
+    pdf={}
+    for key,path in [('review',args.review_pdf),('board',args.board_pdf)]:
+        if path:
+            name=f'{stem}-{key}.pdf'
+            shutil.copy2(path,PUBLIC/name)
+            pdf[key]='data/'+name
+    public['paperFiles']=pdf
+    json_file(PUBLIC/(stem+'.json'),public)
+    count=sum(len(g['questions']) for g in groups)
+    catalog=load_catalog(args.map)
+    item=next((i for i in catalog if i['id']==module),None)
+    if item is None:
+        item={'id':module,'title':master['title'],'category':'词法' if module.startswith('W') else '句法'}
+        catalog.append(item)
+    versions=item.get('versions',{})
+    versions[version]={'path':'data/'+stem+'.json','digest':digest}
+    item.update(published=True,release=version,versions=versions,question_count=count,group_count=len(groups),paperFiles=pdf)
+    json_file(PUBLIC/'catalog.json',{'name':'Grammar Explanation and Practice','modules':catalog})
+    seed_text=seed(module,version,digest,master)
+    seed_path=PRIVATE/f'02-{module}-题库.sql';seed_path.write_text(seed_text,encoding='utf-8')
+    shutil.copy2(ROOT/'supabase'/'01-grammar-platform.sql',PRIVATE/'01-语法平台数据库.sql')
+    (PRIVATE/f'一次运行-语法平台与{module}题库.sql').write_text((ROOT/'supabase'/'01-grammar-platform.sql').read_text()+'\n'+seed_text,encoding='utf-8')
+    json_file(PRIVATE/f'{module}-发布核对.json',dict(module_id=module,version=version,digest=digest,groups=len(groups),questions=count,public_file=str(PUBLIC/(stem+'.json')),seed_file=str(seed_path)))
+    print(module,'release',version,len(groups),'groups',count,'questions')
+if __name__=='__main__':main()
