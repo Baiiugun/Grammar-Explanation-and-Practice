@@ -1,7 +1,9 @@
 import {escapeHTML as esc,readLocal,saveLocal,getCatalog,getModule,releaseIsReady,getStudent,loginStudent,registerStudent,logoutStudent,getTeacherSession,studentRPC,practiceArgs,rpc,fmtTime,groupLink,inviteLink,copyText,downloadBlob,errorText,uuid} from './cloud.js';
+import {isWordForms,defaultMixed,firstRule,oldWordRoute,installWordStyles,wordLesson,wireWordExamples,wordOrder,isPair,fromWordAnswer,toWordAnswer,pairComplete,wordPractice,updateWordProgress} from './word-forms.js';
 const params=new URLSearchParams(location.search);
 const panel=document.querySelector('#panel'),sidebar=document.querySelector('#sidebar'),mobile=document.querySelector('#mobile-group'),joinOverlay=document.querySelector('#join-overlay'),joinForm=document.querySelector('#join-form'),accountButton=document.querySelector('#account-btn'),statusLine=document.querySelector('#save');
 const TEACHER_TRIAL=params.get('teacher')==='1';
+const teacherUrl=()=> '作答与任务-老师登录版本.html?module='+encodeURIComponent(module?.module_id||params.get('module')||'S04');
 const accountOverlay=document.querySelector('#account-overlay');
 const LOCAL_KEY='gep-learning-drafts-v1';
 const typeLabel={lecture:'讲解',choice:'选一选',write:'写一写'},letters='ABCDEFGH';
@@ -10,7 +12,7 @@ let local=readLocal(LOCAL_KEY,{})||{},current={id:'01',view:'overview',assignmen
 const loadedStates=new Set(),timers=new Map(),queues=new Map(),contexts=new Map(),sending=new Set();
 const mark=s=>esc(s).replace(/&lt;(\/?)(v|s|t|k)&gt;/g,(_,close,k)=>close?'</span>':'<span class="'+({v:'red',s:'blue',t:'orange',k:'gray'}[k])+'">');
 const counts=g=>({choice:g.questions.filter(q=>q.type==='choice').length,write:g.questions.filter(q=>q.type==='write').length});
-const groupNumber=g=>g.kind==='board'?'回'+g.id.slice(1):g.id;
+const groupNumber=g=>isWordForms(module)?(g.kind==='lesson'?g.label.split(' ').at(-1):g.id):g.kind==='board'?'回'+g.id.slice(1):g.id;
 const groupLabel=g=>g.label+'　'+g.title;
 const paperLabel=g=>{const p=module.pdf?.groups?.[g.id];return p?'纸质 Page '+(p[0]===p[1]?p[0]:p.join('–')):'';};
 function save(){saveLocal(LOCAL_KEY,local);}
@@ -26,18 +28,18 @@ function context(g,kind,assignment=current.assignment,who=actor){
   contexts.set(ctx.key+'|'+kind,ctx);
   return ctx;
 }
-function answerIsSet(q,val){return q.type==='choice'?Number.isInteger(val)&&val>=0&&val<q.options.length:typeof val==='string'&&val.trim().length>0;}
+function answerIsSet(q,val){return q.type==='choice'?Number.isInteger(val)&&val>=0&&val<q.options.length:isPair(q)?pairComplete(val):typeof val==='string'&&val.trim().length>0;}
 function answered(q,e){return answerIsSet(q,e.answers[q.id]);}
 function selectedAnswers(ctx,e=local[ctx.key]){
   const out={};
   for(const q of ctx.g.questions.filter(q=>q.type===ctx.kind)){
     const v=e?.answers[q.id];
-    if(answerIsSet(q,v))out[q.id]=typeof v==='string'?v.trim():v;
+    if(answerIsSet(q,v))out[q.id]=toWordAnswer(q,v);
   }
   return out;
 }
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-function submitted(q,e){const feedback=e.feedback[q.id],v=e.answers[q.id];return feedback&&answered(q,e)&&same(typeof v==='string'?v.trim():v,feedback.given);}
+function submitted(q,e){const feedback=e.feedback[q.id],v=e.answers[q.id];return feedback&&answered(q,e)&&same(toWordAnswer(q,v),feedback.given);}
 function navHash(id,view,assignment=null){
   if(view==='overview')return '#overview';
   if(view==='tasks')return '#tasks';
@@ -52,6 +54,12 @@ function parseRoute(){
     const p=new URLSearchParams(h);
     if(p.get('task'))return {id:current.id,view:['lecture','choice','write'].includes(p.get('view'))?p.get('view'):'choice',assignment:p.get('task')};
   }
+  const oldRoute=oldWordRoute(h,module);
+  if(oldRoute)return {id:oldRoute.id||current.id,view:oldRoute.view,assignment:null};
+  if(isWordForms(module)){
+    const direct=h.match(/^g([A-Z]+(?:-[a-z0-9-]+)?)(?:\/(lecture|choice|write))?$/);
+    if(direct&&byId.has(direct[1]))return {id:direct[1],view:direct[2]||'lecture',assignment:null};
+  }
   const m=h.match(/^g?([b]?)(\d{1,2})(?:\/(lecture|choice|write))?$/i);
   if(m){const id=m[1].toUpperCase()+String(m[2]).padStart(2,'0');if(byId.has(id))return {id,view:m[3]||'lecture',assignment:null};}
   return {id:current.id,view:'overview',assignment:null};
@@ -64,7 +72,7 @@ function updateAccount(){
   else{accountButton.textContent='学生登记';setStatus('本机草稿');}
 }
 function showJoin(message='',invitation=null){
-  if(TEACHER_TRIAL){if(!actor)location.href='作答与任务-老师登录版本.html';return;}
+  if(TEACHER_TRIAL){if(!actor)location.href=teacherUrl();return;}
   joinOverlay.hidden=false;
   document.querySelector('#join-message').textContent=message;
   if(invitation){document.querySelector('#student-secret').value=invitation;document.querySelector('#join-intro').textContent='老师的加入码已填写。输入你的姓名拼音缩写，点击首次加入。';}
@@ -75,7 +83,7 @@ function hideJoin(){joinOverlay.hidden=true;}
 function migrateGuestDrafts(g,assignment,student){
   const oldKey=scopeKey(g,assignment,null),newKey=scopeKey(g,assignment,student);
   if(local[oldKey]&&!local[newKey]){
-    local[newKey]={answers:{...local[oldKey].answers},feedback:{},pending:{},dirty:{choice:true,write:true}};
+    local[newKey]={...local[oldKey],answers:{...local[oldKey].answers},feedback:{},pending:{},dirty:{choice:true,write:true}};
     delete local[oldKey];save();
   }
 }
@@ -102,7 +110,7 @@ function showAccount(){
   accountOverlay.hidden=false;
 }
 accountButton.addEventListener('click',()=>{
-  if(TEACHER_TRIAL){location.href='作答与任务-老师登录版本.html';return;}
+  if(TEACHER_TRIAL){location.href=teacherUrl();return;}
   if(actor)showAccount();else showJoin('',pendingJoin);
 });
 document.querySelector('#account-close').addEventListener('click',()=>accountOverlay.hidden=true);
@@ -162,25 +170,50 @@ async function loadState(g,assignment,serial){
     for(const kind of ['choice','write']){
       if(e.dirty[kind])continue;
       for(const q of g.questions.filter(q=>q.type===kind)){
-        if(Object.hasOwn(remote.drafts?.[kind]||{},q.id))e.answers[q.id]=remote.drafts[kind][q.id];
-        else if(remote.feedback?.[q.id])e.answers[q.id]=remote.feedback[q.id].given;
+        if(Object.hasOwn(remote.drafts?.[kind]||{},q.id))e.answers[q.id]=fromWordAnswer(q,remote.drafts[kind][q.id]);
+        else if(Object.hasOwn(remote.drafts||{},kind)){
+          if(!isWordForms(module)||answered(q,e))delete e.answers[q.id];
+        }else if(remote.feedback?.[q.id])e.answers[q.id]=fromWordAnswer(q,remote.feedback[q.id].given);
       }
     }
     e.feedback={...e.feedback,...(remote.feedback||{})};save();
-    if(serial===routeSerial&&!(document.activeElement?.matches('textarea,input[type=radio]')))renderPanel();
+    if(serial===routeSerial&&!(document.activeElement?.matches('textarea,input[data-qid]')))renderPanel();
   }catch(error){loadedStates.delete(key);setStatus('本机草稿');}
 }
 function navProgress(g){const e=entry(g,current.assignment&&current.id===g.id?current.assignment:null);return g.questions.filter(q=>answered(q,e)).length;}
-function navView(g){return ['overview','tasks'].includes(current.view)?(g.kind==='lesson'?'lecture':'choice'):current.view;}
+function navView(g){
+  if(isWordForms(module)&&['ALL','AB','DE'].includes(g.id)&&!['choice','write'].includes(current.view))return 'choice';
+  return ['overview','tasks'].includes(current.view)?(isWordForms(module)&&g.id.length===1||g.kind==='lesson'?'lecture':'choice'):current.view;
+}
+function updateWordNav(){
+  const active=byId.get(current.id),isPractice=['choice','write'].includes(current.view);
+  const focused=isPractice&&active?.kind==='lesson';
+  const categoryGroup=category=>isPractice&&active?.category===category?active:focused?firstRule(module,category):byId.get(isPractice?defaultMixed(category):category);
+  const link=(g,label,code,selected)=>{
+    const view=navView(g),assignment=selected&&current.id===g.id?current.assignment:null,n=navProgress(g);
+    return '<a class="nav-link" href="'+navHash(g.id,view,assignment)+'" data-group="'+esc(g.id)+'" '+(selected?'aria-current="page"':'')+'><span class="num">'+esc(code)+'</span><span class="label">'+esc(label)+'</span><span class="status '+(n===g.questions.length?'done':'')+'">'+n+'/'+g.questions.length+'</span></a>';
+  };
+  sidebar.innerHTML='<div class="nav-title">词形变化 · '+module.wordForms.total+' 个词形题</div><a class="nav-home" href="#overview" '+(current.view==='overview'?'aria-current="page"':'')+'>全部词形总览</a><div class="nav-group"><h3 class="nav-label">七类词形</h3>'+Object.entries(module.wordForms.names).map(([cat,name])=>{
+    const g=categoryGroup(cat),selected=!['overview','tasks'].includes(current.view)&&(active?.category===cat||isPractice&&active?.id==='DE'&&cat==='E');
+    return link(g,name,cat,selected);
+  }).join('')+'</div><div class="nav-group"><h3 class="nav-label">跨类别综合练习</h3>'+['ALL','AB','DE'].map(id=>link(byId.get(id),byId.get(id).title,id,isPractice&&current.id===id)).join('')+'</div>';
+  mobile.innerHTML='<option value="overview">全部词形总览</option>'+Object.entries(module.wordForms.names).map(([cat,name])=>'<option value="'+esc(cat)+'">'+esc(cat+' '+name)+'</option>').join('')+['ALL','AB','DE'].map(id=>'<option value="'+id+'">'+esc(byId.get(id).title)+'</option>').join('');
+  mobile.value=['overview','tasks'].includes(current.view)?'overview':active?.kind==='lesson'?active.category:current.id;
+}
+
 function updateNav(){
+  if(isWordForms(module))updateWordNav();
+  else {
   sidebar.innerHTML='<div class="nav-title">课程知识路线 · '+groups.length+' 组</div><a class="nav-home" href="#overview" '+(current.view==='overview'?'aria-current="page"':'')+'>全部知识点总览</a>'+module.parts.map((part,i)=>'<div class="nav-group"><h3 class="nav-label">'+esc(part.title)+'</h3>'+groups.filter(g=>g.part===i).map(g=>{
      const n=navProgress(g),active=current.id===g.id&&!['overview','tasks'].includes(current.view);
      return '<a class="nav-link '+(g.kind==='board'?'board-link':'')+'" href="'+navHash(g.id,navView(g),active?current.assignment:null)+'" data-group="'+g.id+'" '+(active?'aria-current="page"':'')+'><span class="num">'+esc(groupNumber(g))+'</span><span class="label">'+esc(g.kind==='board'?g.label+' · '+g.title:g.title)+'</span><span class="status '+(n===g.questions.length?'done':'')+'">'+n+'/'+g.questions.length+'</span></a>';
   }).join('')+'</div>').join('');
   mobile.innerHTML='<option value="overview">全部知识点总览</option>'+module.parts.map((part,i)=>'<optgroup label="'+esc(part.title)+'">'+groups.filter(g=>g.part===i).map(g=>'<option value="'+g.id+'">'+esc(groupLabel(g))+'</option>').join('')+'</optgroup>').join('');
   mobile.value=['overview','tasks'].includes(current.view)?'overview':current.id;
+  }
   for(const tab of document.querySelectorAll('.tab')){
-    tab.href=navHash(current.id,tab.dataset.view,current.assignment);tab.setAttribute('aria-selected',String(tab.dataset.view===current.view));
+    const id=isWordForms(module)&&current.view==='overview'&&['choice','write'].includes(tab.dataset.view)?'ALL':current.id;
+    tab.href=navHash(id,tab.dataset.view,current.assignment);tab.setAttribute('aria-selected',String(tab.dataset.view===current.view));
   }
   const active=sidebar.querySelector('.nav-link[aria-current]');if(active){const sb=sidebar.getBoundingClientRect(),ar=active.getBoundingClientRect();if(ar.bottom>sb.bottom||ar.top<sb.top)sidebar.scrollTop+=ar.top-sb.top-sidebar.clientHeight/2;}
 }
@@ -194,7 +227,7 @@ function banner(){
   if(current.assignment){const task=tasks.find(t=>t.id===current.assignment);if(task)return '<div class="cloud-banner"><span>老师布置：'+esc(task.title)+' · 已提交 '+task.submitted+'/'+task.total+' 题</span><a href="#tasks" class="btn">我的任务</a></div>';}
   return '';
 }
-function wireBanner(){panel.querySelector('[data-join]')?.addEventListener('click',()=>showJoin('',pendingJoin));panel.querySelector('[data-refresh]')?.addEventListener('click',async()=>{await checkRelease();await renderRoute();});}
+function wireBanner(){panel.querySelector('[data-join]')?.addEventListener('click',()=>showJoin('',pendingJoin));panel.querySelector('[data-refresh]')?.addEventListener('click',async()=>{const h=new URLSearchParams(location.hash.slice(1));if(h.has('key')||h.has('join')){location.reload();return;}await checkRelease();await renderRoute();});}
 async function checkRelease(){try{ready=await releaseIsReady(module)===true;}catch{ready=false;}return ready;}
 function header(g,view){return '<div class="section-head"><div class="breadcrumb"><a href="./">课程目录</a><span>›</span><a href="#overview">全讲总览</a><span>›</span>'+esc(module.parts[g.part].title)+'<span>›</span>'+esc(g.label)+'</div><h1>'+esc(g.title)+(view==='lecture'?'':' · '+typeLabel[view])+'</h1><p class="lead">'+esc(g.goal)+(paperLabel(g)?' · '+esc(paperLabel(g)):'')+'</p></div>';}
 function simpleCell(id,title,formula,reading=false){return '<td'+(reading?' class="reading"':'')+'><a href="#g'+id+'/lecture"><b>'+title+'</b></a><small>'+formula+'</small></td>';}
@@ -204,8 +237,9 @@ function matrix(){
 }
 function action(g,view,extra=''){return '<a class="action '+extra+'" href="'+navHash(g.id,view)+'">'+typeLabel[view]+'</a>';}
 function overview(){
+ if(isWordForms(module)){panel.innerHTML=banner()+wordLesson(module);wireBanner();wireWordExamples(panel);return;}
  const all=groups.flatMap(g=>g.questions),c=all.filter(q=>q.type==='choice').length;
- panel.innerHTML='<div class="section-head"><div class="breadcrumb"><a href="./">课程目录</a> › '+esc(module.module_id)+'</div><h1>'+esc(module.title.replace(/^S\d+\s*/,''))+'</h1><p class="lead">按知识点完成课堂精练，各板块结束后做回练，最后完成全讲综合回练。每组作答提交后可以看参考答案与判断依据。</p></div>'+banner()+
+ panel.innerHTML='<div class="section-head"><div class="breadcrumb"><a href="./">课程目录</a> › '+esc(module.module_id)+'</div><h1>'+esc(module.title.replace(/^[WS]\d+\s*/,''))+'</h1><p class="lead">按知识点完成课堂精练，各板块结束后做回练，最后完成全讲综合回练。每组作答提交后可以看参考答案与判断依据。</p></div>'+banner()+
  '<div class="card summary-strip"><div class="metric"><span class="big">'+groups.filter(g=>g.kind==='lesson').length+'</span> 课堂精练</div><div class="metric"><span class="big">'+groups.filter(g=>g.kind!=='lesson').length+'</span> 回练</div><div class="metric"><span class="big">'+all.length+'</span> 题</div><div class="caption">'+c+' 选一选 · '+(all.length-c)+' 写一写<br><a href="#tasks">我的任务 ›</a></div></div>'+
  (matrix()?'<div class="card map-card"><h2>时态总览</h2><div class="steps"><span class="step">时间与参照点</span><span class="step-arrow">→</span><span class="step">动作方式</span><span class="step-arrow">→</span><span class="step">完整谓语形式</span></div>'+matrix()+'<p class="map-note">七种时态读写，四种时态只练识读。全部英语练习为肯定陈述句。</p></div>':'')+
  (module.supplement?.overview?'<article class="card lecture">'+module.supplement.overview+'</article>':'')+
@@ -221,6 +255,14 @@ function groupPaging(g,view){
  return out;
 }
 function lecture(g){
+ if(isWordForms(module)){
+   panel.innerHTML=banner()+wordLesson(module,g);wireBanner();wireWordExamples(panel);
+   if(current.assignment)for(const a of panel.querySelectorAll('a[href^="#"]')){
+     const destination=oldWordRoute(a.hash.slice(1),module);
+     if(destination?.id===g.id&&['choice','write'].includes(destination.view))a.href=navHash(g.id,destination.view,current.assignment);
+   }
+   return;
+ }
  const content=g.lecture?'<div class="formula"><small>动作方式与谓语形式</small><b>'+esc(g.formula)+'</b></div><article class="card lecture">'+g.lecture+'</article>':'<div class="card"><h2>对应课堂讲解</h2><div class="related-links">'+g.lesson_ids.map(id=>'<a class="btn" href="'+navHash(id,'lecture')+'">'+id+' '+esc(byId.get(id)?.title||'')+'</a>').join('')+'</div></div>';
  const supplement=module.supplement||{};
  const section=html=>html?'<article class="card lecture">'+html+'</article>':'';
@@ -253,23 +295,63 @@ function progress(qs,e){
  return '<div class="progress-label">已答 '+filled+' / '+qs.length+' 题</div><div class="progress-text" id="progress-note" aria-live="polite">已提交 '+done+' 题，答案在提交后显示</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.round(filled/qs.length*100)+'%"></div></div>';
 }
 function renderPractice(g,view){
- const qs=g.questions.filter(q=>q.type===view),ctx=context(g,view),e=entry(g,current.assignment),busy=sending.has(ctx.key+'|'+view);
+ const qs=g.questions.filter(q=>q.type===view),ctx=context(g,view),e=entry(g,current.assignment),busy=sending.has(ctx.key+'|'+view),wordForms=isWordForms(module);
+ const displayed=wordForms?wordOrder(qs,e,view):qs;
+ if(wordForms)save();
  if(!qs.length){panel.innerHTML=header(g,view)+banner()+'<div class="card empty"><h2>本组只做选一选</h2><a class="btn primary" href="'+navHash(g.id,'choice',current.assignment)+'">选一选</a> <a class="btn" href="'+navHash(g.id,'lecture',current.assignment)+'">回看讲解</a></div>';wireBanner();return;}
- panel.innerHTML=header(g,view)+banner()+'<div class="card practice-bar"><div id="progress">'+progress(qs,e)+'</div><div class="actions"><a class="btn" href="'+navHash(g.id,'lecture',current.assignment)+'">回看讲解</a><button class="btn primary" data-submit '+(busy?'disabled':'')+'>提交</button></div></div><div id="submit-message" aria-live="polite"></div><div class="questions">'+qs.map(q=>question(q,e,busy)).join('')+'</div><div class="bottom-actions"><div class="actions"><button class="btn primary" data-submit '+(busy?'disabled':'')+'>提交</button><button class="btn" data-download>下载本组作答</button></div><div class="actions">'+(view==='choice'&&counts(g).write?'<a class="btn light" href="'+navHash(g.id,'write',current.assignment)+'">继续写一写 ›</a>':'')+groupPaging(g,view)+'</div></div>';
+ if(wordForms)panel.innerHTML=banner()+wordPractice({module,g,kind:view,assignment:current.assignment,ordered:displayed,entry:e,busy,submitted,navHash});
+ else panel.innerHTML=header(g,view)+banner()+'<div class="card practice-bar"><div id="progress">'+progress(qs,e)+'</div><div class="actions"><a class="btn" href="'+navHash(g.id,'lecture',current.assignment)+'">回看讲解</a><button class="btn primary" data-submit '+(busy?'disabled':'')+'>提交</button></div></div><div id="submit-message" aria-live="polite"></div><div class="questions">'+qs.map(q=>question(q,e,busy)).join('')+'</div><div class="bottom-actions"><div class="actions"><button class="btn primary" data-submit '+(busy?'disabled':'')+'>提交</button><button class="btn" data-download>下载本组作答</button></div><div class="actions">'+(view==='choice'&&counts(g).write?'<a class="btn light" href="'+navHash(g.id,'write',current.assignment)+'">继续写一写 ›</a>':'')+groupPaging(g,view)+'</div></div>';
  wireBanner();
  panel.querySelectorAll('[data-qid]').forEach(input=>{
    const q=qs.find(x=>x.id===input.dataset.qid);
    input.addEventListener(input.type==='radio'?'change':'input',()=>{
-     e.answers[q.id]=q.type==='choice'?Number(input.value):input.value;e.dirty[view]=true;delete e.pending[view];save();
-     const box=input.closest('.question');box.querySelector('.feedback-host').innerHTML='';box.querySelectorAll('.option').forEach(n=>n.classList.remove('correct','wrong'));
-     document.querySelector('#progress').innerHTML=progress(qs,e);updateNavProgress();scheduleSave(ctx);
+     const box=input.closest('.question');
+     if(q.type==='choice')e.answers[q.id]=Number(input.value);
+     else if(isPair(q))e.answers[q.id]=[...box.querySelectorAll('.word-input')].map(field=>field.value);
+     else e.answers[q.id]=input.value;
+     e.dirty[view]=true;delete e.pending[view];
+     const host=box.querySelector('.feedback-host');
+     if(wordForms){
+       delete e.feedback[q.id];host.innerHTML='<span class="before">—</span>';host.classList.remove('graded');
+       box.classList.remove('row-ok','row-bad');box.querySelectorAll('.option,.word-input').forEach(n=>n.classList.remove('key-ok','key-bad'));
+       updateWordProgress(panel,qs,e,view,answered,submitted);
+     }else{
+       host.innerHTML='';box.querySelectorAll('.option').forEach(n=>n.classList.remove('correct','wrong'));
+       document.querySelector('#progress').innerHTML=progress(qs,e);
+     }
+     save();updateNavProgress();scheduleSave(ctx);
    });
  });
  panel.querySelectorAll('[data-submit]').forEach(b=>b.addEventListener('click',submitCurrent));
  panel.querySelector('[data-download]').addEventListener('click',()=>{
-   const data={module:module.title,version:module.release,group:groupLabel(g),student:actor?.code||'guest',answers:qs.filter(q=>answered(q,e)).map(q=>({id:q.id,answer:q.type==='choice'?letters[e.answers[q.id]]:e.answers[q.id],submitted:Boolean(submitted(q,e))}))};
+   const data={module:module.title,version:module.release,group:groupLabel(g),student:actor?.code||'guest',answers:qs.filter(q=>answered(q,e)).map(q=>({id:q.id,answer:q.type==='choice'?(wordForms?q.options[e.answers[q.id]]:letters[e.answers[q.id]]):toWordAnswer(q,e.answers[q.id]),submitted:Boolean(submitted(q,e))}))};
    downloadBlob(module.module_id+'-'+g.id+'-作答.json',new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
  });
+ if(wordForms){
+   updateWordProgress(panel,qs,e,view,answered,submitted);
+   panel.querySelectorAll('[data-word-mode]').forEach(button=>button.onclick=()=>{
+     const next=button.dataset.wordMode==='focused'?firstRule(module,g.category).id:defaultMixed(g.category);
+     if((button.dataset.wordMode==='focused')===(g.kind==='lesson'))return;
+     route(next,view);
+   });
+   const category=panel.querySelector('[data-word-category]'),rule=panel.querySelector('[data-word-rule]');
+   if(category)category.onchange=()=>route(g.kind==='lesson'?firstRule(module,category.value).id:category.value,view);
+   if(rule)rule.onchange=()=>route(rule.value,view);
+   panel.querySelector('[data-word-errors]').onchange=event=>{
+     e.onlyErrors??={};e.onlyErrors[view]=event.target.checked;save();updateWordProgress(panel,qs,e,view,answered,submitted);
+   };
+   panel.querySelector('[data-word-reset]').onclick=()=>{
+     if(!confirm('重做并打乱本组？已提交的历史记录仍可由老师查看。'))return;
+     for(const q of qs){delete e.answers[q.id];delete e.feedback[q.id];}
+     delete e.pending[view];e.dirty[view]=true;e.onlyErrors??={};e.onlyErrors[view]=false;
+     wordOrder(qs,e,view,true);save();scheduleSave(ctx);renderPanel();window.scrollTo(0,0);
+   };
+   panel.querySelectorAll('.word-input').forEach(input=>input.onkeydown=event=>{
+     if(event.key!=='Enter'||event.isComposing)return;
+     event.preventDefault();const visible=[...panel.querySelectorAll('.exercise-row:not([hidden]) .word-input')],next=visible[visible.indexOf(input)+1];
+     (next||panel.querySelector('.practice-footer [data-submit]'))?.focus();
+   });
+ }
 }
 function message(text,error=false){const node=document.querySelector('#submit-message');if(node){node.innerHTML='<div class="cloud-banner '+(error?'error':'')+'">'+esc(text)+'</div>';}}
 async function submitCurrent(){
@@ -289,16 +371,16 @@ async function submitCurrent(){
    const result=await studentRPC('gep_submit',ctx.actor,{...practiceArgs(module,g,kind,ctx.assignment),p_answers:answers,p_request_id:nonce});
    Object.assign(e.feedback,result.feedback);delete e.pending[kind];
    if(same(answers,selectedAnswers(ctx,e)))e.dirty[kind]=false;save();setStatus('已提交');
+   if(ctx.assignment&&actor===ctx.actor)await refreshTasks().catch(()=>{});
    if(actor===ctx.actor&&current.id===g.id&&current.view===kind&&current.assignment===ctx.assignment){sending.delete(token);renderPanel();message('提交成功，老师可以查看这次作答。');updateNavProgress();}
-   if(ctx.assignment)refreshTasks().catch(()=>{});
  }catch(error){setStatus('本机草稿 · 待提交');sending.delete(token);renderPanel();message(errorText(error)+'。草稿已保存，可以重试提交。',true);}
  finally{sending.delete(token);}
 }
 async function showTasks(){
  const serial=routeSerial;
- panel.innerHTML='<div class="section-head"><div class="breadcrumb"><a href="./">课程目录</a></div><h1>我的任务</h1><p class="lead">按老师布置的课堂精练或回练完成提交。</p></div>'+banner()+'<div id="task-list" class="task-list"></div>';wireBanner();
+ panel.innerHTML='<div class="section-head"><div class="breadcrumb"><a href="./">课程目录</a></div><h1>我的任务</h1><p class="lead">'+(isWordForms(module)?'按老师布置的专项或综合练习完成提交。':'按老师布置的课堂精练或回练完成提交。')+'</p></div>'+banner()+'<div id="task-list" class="task-list"></div>';wireBanner();
  const list=document.querySelector('#task-list');
- if(!actor||actor.role==='teacher'){list.innerHTML='<div class="card empty"><h2>'+(!actor?'请先登记学生':'教师试做')+'</h2><p>'+(!actor?'登记后就能查看老师布置的任务。':'老师可以在教师入口布置任务与查看学生进度。')+'</p><button class="btn primary" id="task-login">'+(!actor?'学生登记':'教师入口')+'</button></div>';document.querySelector('#task-login').onclick=()=>!actor?showJoin('',pendingJoin):location.href='作答与任务-老师登录版本.html';return;}
+ if(!actor||actor.role==='teacher'){list.innerHTML='<div class="card empty"><h2>'+(!actor?'请先登记学生':'教师试做')+'</h2><p>'+(!actor?'登记后就能查看老师布置的任务。':'老师可以在教师入口布置任务与查看学生进度。')+'</p><button class="btn primary" id="task-login">'+(!actor?'学生登记':'教师入口')+'</button></div>';document.querySelector('#task-login').onclick=()=>!actor?showJoin('',pendingJoin):location.href=teacherUrl();return;}
  list.innerHTML='<p class="loading">正在读取任务…</p>';
  try{
    await refreshTasks();if(serial!==routeSerial||current.view!=='tasks'||!list.isConnected)return;
@@ -324,23 +406,39 @@ async function renderRoute(){
  }
  if(serial!==routeSerial)return;
  current=next;renderPanel();window.scrollTo(0,0);
- if(!['overview','tasks'].includes(current.view))loadState(byId.get(current.id),current.assignment,serial);
+ const g=byId.get(current.id);
+ if(isWordForms(module)&&current.view==='lecture'){
+   if(g.rule)requestAnimationFrame(()=>{
+     const card=document.getElementById('rule-'+g.category+'-'+g.rule);
+     if(card){card.classList.add('focused');card.scrollIntoView({block:'start',behavior:'instant'});}
+   });
+ }else if(!['overview','tasks'].includes(current.view))loadState(g,current.assignment,serial);
 }
-mobile.addEventListener('change',()=>{const id=mobile.value;route(id==='overview'?current.id:id,id==='overview'?'overview':navView(byId.get(id)));});
+mobile.addEventListener('change',()=>{
+ const id=mobile.value;
+ if(id==='overview'){route(current.id,'overview');return;}
+ let target=byId.get(id);
+ if(isWordForms(module)&&['choice','write'].includes(current.view)&&id.length===1){
+   target=byId.get(current.id)?.kind==='lesson'?firstRule(module,id):byId.get(defaultMixed(id));
+ }
+ route(target.id,navView(target));
+});
 window.addEventListener('hashchange',renderRoute);
 async function init(){
  try{
    module=await getModule(params.get('module')||'S04',params.get('version'));
-   groups=module.groups;byId=new Map(groups.map(g=>[g.id,g]));current.id=groups[0].id;
+   groups=module.groups;byId=new Map(groups.map(g=>[g.id,g]));current.id=isWordForms(module)?'A':groups[0].id;
+   if(isWordForms(module))installWordStyles(module);
+   const teacherEntry=joinOverlay.querySelector('a[href*="老师登录版本"]');if(teacherEntry)teacherEntry.href=teacherUrl();
    document.title=module.title+' · Grammar Explanation and Practice';
    document.querySelector('#module-code').textContent=module.module_id;
-   document.querySelector('#brand-title').innerHTML=esc(module.title.replace(/^S\d+\s*/,''))+'<small>Grammar · Practice</small>';
+   document.querySelector('#brand-title').innerHTML=esc(module.title.replace(/^[WS]\d+\s*/,''))+'<small>Grammar · Practice</small>';
    await checkRelease();
    const h=new URLSearchParams(location.hash.slice(1)),key=h.get('key'),code=h.get('student'),join=h.get('join'),task=h.get('task');
-   if(key&&code){
+   if(key&&code&&ready){
      history.replaceState(null,'',location.pathname+location.search+(task?'#task='+encodeURIComponent(task):'#overview'));
-     if(ready)try{actor={role:'student',...await loginStudent(code,key)};}catch(error){showJoin(errorText(error));}
-   }else if(join){
+     try{actor={role:'student',...await loginStudent(code,key)};}catch(error){showJoin(errorText(error));}
+   }else if(join&&ready){
      pendingJoin=join;history.replaceState(null,'',location.pathname+location.search+(task?'#task='+encodeURIComponent(task):'#overview'));
    }
    if(TEACHER_TRIAL&&getTeacherSession()){

@@ -214,10 +214,30 @@ create or replace function gep_private.normalize(p_value text)
 returns text language sql immutable security definer set search_path = '' as $$
   select lower(btrim(regexp_replace(regexp_replace(replace(replace(coalesce(p_value,''),'’',''''),'‘',''''),'[.,!?;:。！？、]',' ','g'),'[[:space:]]+',' ','g')))
 $$;
+create or replace function gep_private.word_form_normalize(p_value text,p_mode text)
+returns text language sql immutable security definer set search_path = '' as $$
+  with normalized(value) as (
+    select btrim(regexp_replace(lower(coalesce(p_value,'')),'[[:space:]]+',' ','g'))
+  )
+  select case
+    when p_mode='unordered-pair' then (
+      select string_agg(part,' / ' order by part)
+      from regexp_split_to_table(regexp_replace(value,'\mand\M','/','g'),'[[:space:]/,，、；;]+') part
+      where part<>''
+    )
+    when p_mode='ordered-pair' then regexp_replace(value,'[[:space:]]*/[[:space:]]*',' / ','g')
+    else value end
+  from normalized
+$$;
 create or replace function gep_private.auto_status(p_payload jsonb,p_given jsonb)
 returns text language sql immutable security definer set search_path = '' as $$
   select case
     when p_payload->>'type'='choice' then case when (p_given#>>'{}')::integer=(p_payload->>'correct')::integer then 'correct' else 'incorrect' end
+    when p_payload ? 'word_form_mode' then case
+      when gep_private.word_form_normalize(p_given#>>'{}',p_payload->>'word_form_mode')=gep_private.word_form_normalize(p_payload->>'answer',p_payload->>'word_form_mode')
+        or exists(select 1 from jsonb_array_elements_text(coalesce(p_payload->'variants','[]'::jsonb)) v
+          where gep_private.word_form_normalize(v,p_payload->>'word_form_mode')=gep_private.word_form_normalize(p_given#>>'{}',p_payload->>'word_form_mode'))
+      then 'correct' else 'incorrect' end
     when gep_private.normalize(p_given#>>'{}')=gep_private.normalize(p_payload->>'answer')
       or exists(select 1 from jsonb_array_elements_text(coalesce(p_payload->'variants','[]'::jsonb)) v where gep_private.normalize(v)=gep_private.normalize(p_given#>>'{}'))
       then 'correct'

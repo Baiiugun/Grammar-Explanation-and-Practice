@@ -35,12 +35,19 @@ def load_catalog(map_file):
     return new
 def validate(bank):
     seen=set()
+    word_forms=bank.get('format')=='word-forms'
     for group in bank['groups']:
         assert group['id'] not in seen
         seen.add(group['id'])
         assert group['questions']
+        question_ids=set()
         for i,q in enumerate(group['questions'],1):
-            assert q['id'].endswith(f'-{group["id"]}-{i:02}')
+            assert q['id'] not in question_ids
+            question_ids.add(q['id'])
+            if word_forms:
+                assert q['id']==f'W11-{q["display_id"]}-{"C" if q["type"]=="choice" else "W"}'
+            else:
+                assert q['id'].endswith(f'-{group["id"]}-{i:02}')
             if q['type']=='choice':
                 assert 0<=q['correct']<len(q['options'])
             else:
@@ -49,13 +56,30 @@ def seed(module,version,digest,bank):
     values=[f'-- Module {module}; immutable release {version}', 'begin;',
             f'insert into gep_private.releases(module_id,version,title,digest) values ({sql_literal(module)},{sql_literal(version)},{sql_literal(bank["title"])},{sql_literal(digest)}) on conflict (module_id,version) do nothing;',
             f"do $$ begin if not exists(select 1 from gep_private.releases where module_id={sql_literal(module)} and version={sql_literal(version)} and digest={sql_literal(digest)}) then raise exception 'Release mismatch'; end if; end $$;"]
-    rows=[];questions=[]
+    rows=[];questions=[];payloads={};group_refs=[]
     for i,g in enumerate(bank['groups'],1):
         rows.append('('+','.join([sql_literal(module),sql_literal(version),sql_literal(g['id']),sql_literal(g['label']),sql_literal(g['title']),sql_literal(g['kind']),str(i),str(len(g['questions']))])+')')
+        group_refs.append('('+sql_literal(g['id'])+',ARRAY['+','.join(sql_literal(q['id']) for q in g['questions'])+']::text[])')
         for j,q in enumerate(g['questions'],1):
+            payload=canonical(q)
+            if q['id'] in payloads:
+                assert payloads[q['id']]==payload, f'Different payload for shared question {q["id"]}'
+            else:
+                payloads[q['id']]=payload
             questions.append('('+','.join([sql_literal(module),sql_literal(version),sql_literal(g['id']),sql_literal(q['id']),str(j),sql_literal(q['type']),sql_json(q)])+')')
     values.append('insert into gep_private.groups(module_id,version,group_id,label,title,kind,position,question_count) values\n'+',\n'.join(rows)+'\non conflict (module_id,version,group_id) do nothing;')
-    values.append('insert into gep_private.questions(module_id,version,group_id,question_id,position,kind,payload) values\n'+',\n'.join(questions)+'\non conflict (module_id,version,group_id,question_id) do nothing;')
+    if len(payloads)==len(questions):
+        values.append('insert into gep_private.questions(module_id,version,group_id,question_id,position,kind,payload) values\n'+',\n'.join(questions)+'\non conflict (module_id,version,group_id,question_id) do nothing;')
+    else:
+        # A focused and a mixed group can reference the same immutable question.
+        payload_rows=['('+sql_literal(qid)+','+sql_literal(payload)+'::jsonb)' for qid,payload in payloads.items()]
+        values.append('with question_payloads(question_id,payload) as (values\n'+',\n'.join(payload_rows)+'),\n'
+                      'group_refs(group_id,ids) as (values\n'+',\n'.join(group_refs)+')\n'
+                      'insert into gep_private.questions(module_id,version,group_id,question_id,position,kind,payload)\n'
+                      'select '+sql_literal(module)+','+sql_literal(version)+",g.group_id,q.question_id,r.position::integer,q.payload->>'type',q.payload\n"
+                      'from group_refs g cross join lateral unnest(g.ids) with ordinality r(question_id,position)\n'
+                      'join question_payloads q on q.question_id=r.question_id\n'
+                      'on conflict (module_id,version,group_id,question_id) do nothing;')
     values.append(f"do $$ begin if (select count(*) from gep_private.groups where module_id={sql_literal(module)} and version={sql_literal(version)}) <> {len(rows)} or (select count(*) from gep_private.questions where module_id={sql_literal(module)} and version={sql_literal(version)}) <> {len(questions)} then raise exception 'Incomplete module seed'; end if; end $$;")
     values.append('commit;\n')
     return '\n'.join(values)
@@ -103,6 +127,8 @@ def main():
         json_file(PUBLIC/extra_name,extra)
         versions[version]['supplement']={'path':'data/'+extra_name,'digest':hashlib.sha256((PUBLIC/extra_name).read_bytes()).hexdigest()}
     item.update(published=True,release=version,versions=versions,question_count=count,group_count=len(groups),paperFiles=pdf)
+    if master.get('format')=='word-forms':
+        item.update(format='word-forms',word_form_count=master['wordForms']['total'],rule_count=sum(g['kind']=='lesson' for g in groups))
     json_file(PUBLIC/'catalog.json',{'name':'Grammar Explanation and Practice','modules':catalog})
     seed_text=seed(module,version,digest,master)
     seed_path=PRIVATE/f'02-{module}-题库.sql';seed_path.write_text(seed_text,encoding='utf-8')

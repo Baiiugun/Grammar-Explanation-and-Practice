@@ -65,7 +65,21 @@
       "id": "W11",
       "title": "构词法",
       "category": "词法",
-      "duration": "60 分钟"
+      "duration": "60 分钟",
+      "published": true,
+      "release": "2026-12-18-v1-词形变化-7cddc45feb34",
+      "versions": {
+        "2026-12-18-v1-词形变化-7cddc45feb34": {
+          "path": "data/w11-7cddc45feb34.json",
+          "digest": "7cddc45feb34edcde5e58b674973f4998f288a08e44c41f0ff1ed79ae6754e48"
+        }
+      },
+      "question_count": 2790,
+      "group_count": 79,
+      "paperFiles": {},
+      "format": "word-forms",
+      "word_form_count": 380,
+      "rule_count": 69
     },
     {
       "id": "S01",

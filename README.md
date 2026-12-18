@@ -1,17 +1,24 @@
 # Grammar Explanation and Practice
 
-英语语法讲解与在线练习课程。总目录按词法和句法组织，首个开放板块是 S04 时态与主谓一致。
+英语语法讲解与在线练习课程。总目录按词法和句法组织，已接入 S04 时态与主谓一致，以及 W11 词形变化（时态预备）。
 
 - [课程总目录（学生）](https://baiiugun.github.io/Grammar-Explanation-and-Practice/)
+- [W11 词形变化学习与练习](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=W11)
 - [S04 学习与练习](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S04)
 - [教师工作台](https://baiiugun.github.io/Grammar-Explanation-and-Practice/%E4%BD%9C%E7%AD%94%E4%B8%8E%E4%BB%BB%E5%8A%A1-%E8%80%81%E5%B8%88%E7%99%BB%E5%BD%95%E7%89%88%E6%9C%AC.html)
 
 ## 课堂使用
 
-1. 老师进入教师工作台，以既有教师账户登录，复制课堂加入链接给学生，或按姓名拼音缩写生成个人学习链接。
-2. 学生打开对应课程，按总览、讲解、选一选、写一写的 Tab 学习。输入缩写即可凭课堂加入码首次登记，之后使用个人学习链接恢复记录。点击「提交」同步作答并查看参考答案及判断依据。
-3. 老师在「布置任务」选择学生和题组（默认回练），可填写截止时间。在「学生与进度」查看已答、已提交、任务进度及自主练习。在「批改与导出」筛选学生、批量批改写一写、添加反馈，并导出单一 Markdown 或批量 ZIP。
+1. 老师进入教师工作台，以既有教师账户登录，选择学习链接课程（W11 或 S04），复制课堂加入链接给学生，或按姓名拼音缩写生成个人学习链接。
+2. 学生打开对应课程，按总览、讲解、选一选、写一写的 Tab 学习。W11 可选择七类词形、专项规则或综合混排。输入缩写即可凭课堂加入码首次登记，之后使用个人学习链接恢复记录。点击「提交」同步作答并查看参考答案及判断依据。
+3. 老师在「布置任务」选择学生和题组（默认回练），可填写截止时间。在「学生与进度」查看已答、已提交、任务进度及自主练习。在「批改与导出」筛选学生、查看选择与写一写的自动判分、批改写一写、添加反馈，并导出单一 Markdown 或批量 ZIP。
 4. 教师试做使用教师身份，供课前核对题目及答案。教师个人试做记录与学生名册分开。
+
+## W11 词形变化（时态预备）
+
+保留课程源稿 `W11-01-词形变化-互动学习.html` 的七类词形、69 条规则、彩色可点击变形例词和 380 个词形题。每题可分别选择和独立书写，专项 69 组、综合 10 组（含 A/B、D/E 与全部词形）。综合及专项使用同一原题号，教师可分组查看两种练习的已答、已提交与逐题作答。比较级、最高级同时填写，过去式 be 接受两个正确形式的不同分隔与顺序，英美拼写变体沿用原题库。词形拼写由数据库直接判分。
+
+W11 从原互动 HTML 导出，离线源稿继续可供本机学习。公开网站只提供对应讲解、题面及选择项，学生提交后由数据库返回正确形式、解析与个人反馈。W11 纸质材料保存在本地课程材料目录。
 
 ## 现行 S04 课程
 
@@ -26,10 +33,10 @@
 
 ## 维护与发布
 
-课程项目保留含答案的全讲统一源稿。`scripts/export_module.py` 从同一主源生成 `docs/data/catalog.json`、不可变课程版本 JSON、同课堂稿导出的开场/小结补充内容、纸质学生 PDF 和本地私用题库 SQL。新课程沿用 W/S 课程编号。已有任务依赖原课程版本，保留目录中的历史版本映射。教师答案与私用 SQL 存放于课程材料或本机部署目录。
+课程项目保留含答案的全讲统一源稿。`scripts/export_module.py` 从同一主源生成 `docs/data/catalog.json`、不可变课程版本 JSON、同课堂稿导出的开场/小结补充内容、纸质学生 PDF 和本地私用题库 SQL。新课程沿用 W/S 课程编号。已有任务依赖原课程版本，保留目录中的历史版本映射。教师答案与私用 SQL 存放于课程材料或本机部署目录。W11 使用 `python3 -B scripts/export_w11.py --source <原互动HTML路径>` 提取讲解、题面、词形和解析，生成共享发布版及本机私用 SQL。
 
-Web 前端由 GitHub Pages 发布 `main` 分支的 `/docs`。浏览器配置中使用 Supabase 项目公开 anon key。数据库安装脚本 `supabase/01-grammar-platform.sql` 建立独立 `gep_private` schema 和 `gep_*` RPC，复用系统现有的 `public.is_teacher()` 权限判断。课程题库由老师执行本机生成的 `部署-老师执行/一次运行-语法平台与<板块>题库.sql`。发布前核验课程版本及 SHA-256 摘要，确认 `gep_release_status` 返回 `true`。
+Web 前端由 GitHub Pages 发布 `main` 分支的 `/docs`。浏览器配置中使用 Supabase 项目公开 anon key。数据库安装脚本 `supabase/01-grammar-platform.sql` 建立独立 `gep_private` schema 和 `gep_*` RPC，复用系统现有的 `public.is_teacher()` 权限判断。课程题库由老师执行本机生成的 `部署-老师执行/一次运行-语法平台与<板块>题库.sql`。已安装语法平台的数据库接入 W11 时只需老师运行 `部署-老师执行/W11-上线-老师执行.sql`，同一事务更新词形自动判分并导入不可变题库。启用线上提交前核验课程版本及 SHA-256 摘要，确认 `gep_release_status` 返回 `true`。
 
-本机审查运行 `npm ci` 和 `npm test`，浏览器全流程检查运行 `node tests/browser.e2e.mjs`（需要 Chrome 及本地私用题库 SQL，测试使用隔离数据库）。
+本机审查运行 `npm ci` 和 `npm test`，浏览器全流程检查运行 `node tests/browser.e2e.mjs`（需要 Chrome 及本地 S04、W11 私用题库 SQL，测试使用隔离数据库）。
 
 继续维护先读 [AGENTS.md](AGENTS.md) 与 [操作记录.md](操作记录.md)。
