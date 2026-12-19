@@ -8,10 +8,26 @@ const read=p=>readFile(new URL(p,import.meta.url),'utf8');
 const teacher='10000000-0000-4000-8000-000000000001';
 
 test('Blank writing submissions reveal every reference, preserve actual answers and progress, and survive reload',async t=>{
-  let seeds;
-  try{
-    seeds=await Promise.all(['02-S04-题库.sql','W01-W03-W11-上线-老师执行.sql','S01-S02-S03-上线-老师执行.sql'].map(name=>read('../部署-老师执行/'+name)));
-  }catch(error){if(error.code==='ENOENT'){t.skip('Private local release seeds required');return;}throw error;}
+  const catalog=JSON.parse(await read('../docs/data/catalog.json'));
+  const published=catalog.modules.filter(m=>m.published);
+  assert.ok(published.length,'Published courses required');
+  const expectedGroups=new Map(),seeds=[],missingSeeds=[];
+  const groupKey=(module,version,group)=>JSON.stringify([module,version,group]);
+  for(const entry of published){
+    const bank=JSON.parse(await read('../docs/'+entry.versions[entry.release].path));
+    assert.equal(bank.module_id,entry.id);
+    assert.equal(bank.release,entry.release);
+    for(const group of bank.groups){
+      const writes=group.questions.filter(q=>q.type==='write').map(q=>q.id).sort();
+      if(writes.length)expectedGroups.set(groupKey(entry.id,entry.release,group.id),writes);
+    }
+    try{seeds.push(await read('../部署-老师执行/02-'+entry.id+'-题库.sql'));}
+    catch(error){if(error.code!=='ENOENT')throw error;missingSeeds.push(entry.id);}
+  }
+  // A public checkout has no private seeds. A local release must include every
+  // published course; missing the latest seed must never silently reduce coverage.
+  if(missingSeeds.length===published.length){t.skip('Private local release seeds required');return;}
+  assert.deepEqual(missingSeeds,[],'Missing private seed for published course');
   const db=new PGlite();
   const q=(sql,args=[])=>db.query(sql,args);
   const scalar=async(sql,args=[])=>Object.values((await q(sql,args)).rows[0])[0];
@@ -29,6 +45,8 @@ test('Blank writing submissions reveal every reference, preserve actual answers 
     await db.exec(migration);
     const groups=(await q(`select module_id,version,group_id,jsonb_object_agg(question_id,payload->'answer') as answers
       from gep_private.questions where kind='write' group by module_id,version,group_id order by module_id,group_id`)).rows;
+    const installedGroups=new Map(groups.map(g=>[groupKey(g.module_id,g.version,g.group_id),Object.keys(g.answers).sort()]));
+    assert.deepEqual(installedGroups,expectedGroups,'Every published writing group and question must exist in the current seed');
     const mixed=groups.find(g=>g.module_id==='S03'&&g.group_id==='B01');
     const choices=await scalar("select jsonb_object_agg(question_id,payload->'correct') from gep_private.questions where module_id=$1 and version=$2 and group_id=$3 and kind='choice'",[mixed.module_id,mixed.version,mixed.group_id]);
     await as('authenticated',teacher);
@@ -40,10 +58,11 @@ test('Blank writing submissions reveal every reference, preserve actual answers 
     await as('anon');
     assert.equal(await rpc('gep_write_blank_status'),true);
     assert.equal(await rpc('gep_management_status'),true);
-    const modules=new Set();
+    for(const entry of published){
+      assert.equal(await rpc('gep_release_status',entry.id,entry.release,entry.versions[entry.release].digest),true,entry.id+' release');
+    }
     let total=0;
     for(const group of groups){
-      modules.add(group.module_id);
       const before=await state(group);
       assert.deepEqual(before.feedback,{});
       const result=await submit(group,'write',{});
@@ -58,8 +77,7 @@ test('Blank writing submissions reveal every reference, preserve actual answers 
       assert.deepEqual(restored.feedback,result.feedback);
       assert.deepEqual(restored.drafts.write,{});
     }
-    assert.deepEqual([...modules].sort(),['S01','S02','S03','S04','W01','W03','W11']);
-    assert.ok(groups.length>100&&total>1000);
+    assert.equal(total,[...expectedGroups.values()].reduce((sum,ids)=>sum+ids.length,0));
     await assert.rejects(submit(mixed,'choice',{},assignment),/Submit at least one answer/);
     const nonce=randomUUID(),blank=await submit(mixed,'write',{},assignment,nonce);
     assert.equal((await submit(mixed,'write',{},assignment,nonce)).attempt_id,blank.attempt_id);
@@ -100,6 +118,6 @@ test('Blank writing submissions reveal every reference, preserve actual answers 
     await assert.rejects(submit(mixed,'write',{},assignment),/Learning progress was reset/);
     const retried=await submit(mixed,'write',{},assignment,randomUUID(),reset.progress_token);
     assert.equal(Object.keys(retried.feedback).length,Object.keys(mixed.answers).length);
-    t.diagnostic('All '+groups.length+' writing groups and '+total+' group-question references across seven courses passed.');
+    t.diagnostic('All '+groups.length+' writing groups and '+total+' group-question references in '+published.length+' published courses passed.');
   }finally{await db.close();}
 });

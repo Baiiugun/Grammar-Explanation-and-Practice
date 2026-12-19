@@ -7,25 +7,25 @@ import {join,resolve,extname} from 'node:path';
 import assert from 'node:assert/strict';
 
 // Manual integration test. Uses an isolated local database, never the live backend.
-// Requires the locally generated S04, syntax and combined word-course seeds and Chrome (CHROME_BIN may override).
+// Requires private seeds for every published course and Chrome (CHROME_BIN may override).
 const db=new PGlite(),uid='10000000-0000-4000-8000-000000000001';
-const docs=resolve('docs'),catalog=JSON.parse(await readFile(join(docs,'data/catalog.json'))),moduleEntry=catalog.modules.find(m=>m.id==='S04');
-const module=JSON.parse(await readFile(join(docs,moduleEntry.versions[moduleEntry.release].path)));
+const docs=resolve('docs'),catalog=JSON.parse(await readFile(join(docs,'data/catalog.json')));
+const published=catalog.modules.filter(m=>m.published);
+const publishedBanks=new Map(await Promise.all(published.map(async entry=>[entry.id,JSON.parse(await readFile(join(docs,entry.versions[entry.release].path)))])));
+const module=publishedBanks.get('S04');
 await db.exec(`create role anon; create role authenticated; create schema auth;
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
 grant usage on schema auth to anon,authenticated;
 create function public.is_teacher() returns boolean language sql stable as $$ select auth.uid()='${uid}'::uuid $$;
 grant execute on function public.is_teacher() to authenticated;`);
 await db.exec(await readFile('supabase/01-grammar-platform.sql','utf8'));
-await db.exec(await readFile('部署-老师执行/02-S04-题库.sql','utf8'));
-await db.exec(await readFile('部署-老师执行/W01-W03-W11-上线-老师执行.sql','utf8'));
-await db.exec(await readFile('部署-老师执行/S01-S02-S03-上线-老师执行.sql','utf8'));
+for(const entry of published)await db.exec(await readFile('部署-老师执行/02-'+entry.id+'-题库.sql','utf8'));
 await db.exec(await readFile('supabase/02-teacher-management.sql','utf8'));
-const syntaxModules=Object.fromEntries(await Promise.all(['S01','S02','S03'].map(async id=>{const m=catalog.modules.find(m=>m.id===id);return [id,JSON.parse(await readFile(join(docs,m.versions[m.release].path)))];})));
+const syntaxModules=Object.fromEntries(['S01','S02','S03'].map(id=>[id,publishedBanks.get(id)]));
 const syntaxAnswers=Object.fromEntries((await db.query("select question_id,payload from gep_private.questions where module_id in ('S01','S02','S03')")).rows.map(r=>[r.question_id,r.payload]));
-const lexicalModules=Object.fromEntries(await Promise.all(['W01','W03'].map(async id=>{const entry=catalog.modules.find(m=>m.id===id);return [id,JSON.parse(await readFile(join(docs,entry.versions[entry.release].path)))];})));
+const lexicalModules=Object.fromEntries(['W01','W03'].map(id=>[id,publishedBanks.get(id)]));
 const lexicalAnswers=Object.fromEntries((await db.query("select question_id,payload from gep_private.questions where module_id in ('W01','W03') and group_id='all'")).rows.map(r=>[r.question_id,r.payload]));
-const wEntry=catalog.modules.find(m=>m.id==='W11'),wModule=JSON.parse(await readFile(join(docs,wEntry.versions[wEntry.release].path)));
+const wModule=publishedBanks.get('W11');
 const wAnswers=Object.fromEntries((await db.query("select question_id,payload from gep_private.questions where module_id='W11' and group_id='ALL'")).rows.map(r=>[r.question_id,r.payload]));
 const answerRows=(await db.query("select question_id,payload from gep_private.questions where group_id='B03' and module_id='S04' order by position")).rows;
 const answers=Object.fromEntries(answerRows.map(r=>[r.question_id,r.payload]));
@@ -75,7 +75,7 @@ try{
  const trial=()=>send('Page.captureScreenshot',{format:'png'}).then(x=>Buffer.from(x.data,'base64'));
  await send('Runtime.enable');await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:1360,height:920,deviceScaleFactor:1,mobile:false});
  await send('Page.setDownloadBehavior',{behavior:'allow',downloadPath:downloads});
- await open('');await wait('document.querySelectorAll(".module").length===24','course index');assert.equal(await ev('document.querySelectorAll(".module.active").length'),catalog.modules.filter(m=>m.published).length);
+ await open('');await wait('document.querySelectorAll(".module").length==='+catalog.modules.length,'course index');assert.equal(await ev('document.querySelectorAll(".module.active").length'),published.length);
  await writeFile('/tmp/gep-home.png',await trial());
  const teacher='作答与任务-老师登录版本.html';await open(teacher);await wait('!!document.querySelector("#login-form")');
  await value('#email','test@example.org');await value('#password','offline-test');await click('#login-form button[type=submit]');await wait('!document.querySelector("#workspace").hidden','teacher login');
@@ -89,7 +89,7 @@ try{
  await click('[data-tab=assign]');await click('[data-pick-student]');await click('[data-pick-group=B03]');await value('#assign-title','板块回练测试');await value('#assign-due','2026-12-20T19:30');await click('#assign-submit');await wait('document.querySelector("#site-message").textContent.includes("已布置 1 个任务")','assignment');
  await writeFile('/tmp/gep-teacher-assign.png',await trial());
  await open(studentLink);await wait('document.querySelector("#catalog-account-status")?.textContent.includes("HZY")','all-course personal link authentication');
- assert.equal(await ev('document.querySelectorAll(".module.active").length'),7);
+ assert.equal(await ev('document.querySelectorAll(".module.active").length'),published.length);
  assert.equal(await ev('location.hash'),'','personal token removed after authentication');
  await click('.module.active[data-module=S04]');await wait('document.querySelector("#account-btn")?.textContent.includes("HZY")','student authentication');await wait('document.querySelectorAll(".group-row").length===36','course groups');
  assert.equal(await ev('document.querySelectorAll(".nav-link").length'),36);assert.ok(await ev('document.querySelector("#panel").textContent.includes("时态与语态部分的十个难点")'));assert.equal(await ev('document.querySelectorAll(".lecture tbody tr").length'),10);await writeFile('/tmp/gep-student-overview.png',await trial());
@@ -283,19 +283,26 @@ try{
    await ev("Array.from(document.querySelectorAll('[data-student-review]')).find(b=>b.closest('tr').innerText.includes('W11T')).click()");
    await wait('document.querySelector("#teacher-panel").textContent.includes("'+id+' ·")',id+' teacher sees submitted exercise');
  }
- // Blank writing submissions work in all three renderers and all seven courses.
- const blankScopes=[
-   [syntaxModules.S01,'B01'],[syntaxModules.S02,'B01'],[syntaxModules.S03,'B01'],[module,'B04'],
-   [lexicalModules.W01,'all'],[lexicalModules.W03,'all'],[wModule,'ALL']
- ];
+ // Every newly published course is automatically included in the shared catalog
+ // and blank-writing checks. Existing courses use representative untouched groups.
+ const representativeGroups={S01:'B01',S02:'B01',S03:'B01',S04:'B04',W01:'all',W03:'all',W11:'ALL'};
+ const blankScopes=[];
  const visibleReference='.feedback .reference,.feedback .answer-text,.feedback-cell.graded .feedback-answer';
- for(const [course,id] of blankScopes){
-   const group=course.groups.find(g=>g.id===id),n=group.questions.filter(q=>q.type==='write').length;
+ for(const course of publishedBanks.values()){
+   await open('');
+   await wait('document.querySelector("#catalog-account-status")?.textContent.includes("W11T")',course.module_id+' shared identity at catalog');
+   await click('.module.active[data-module="'+course.module_id+'"]');
+   await wait('document.querySelector("#module-code")?.textContent==='+JSON.stringify(course.module_id)+'&&document.querySelector("#account-btn")?.textContent.includes("W11T")',course.module_id+' accessible from general catalog');
+   const writingGroups=course.groups.filter(g=>g.questions.some(q=>q.type==='write'));
+   const group=writingGroups.find(g=>g.id===representativeGroups[course.module_id])||writingGroups[0];
+   if(!group)continue; // A course may have only selection exercises.
+   const n=group.questions.filter(q=>q.type==='write').length;
    assert.ok(n,course.module_id+' writing group');
+   blankScopes.push([course.module_id,group.id]);
    const url='study.html?module='+course.module_id+'#g'+group.id+'/write';
    const rendered='document.querySelector("#module-code")?.textContent==='+JSON.stringify(course.module_id)+'&&document.querySelector(".tab[aria-selected=true]")?.dataset.view==="write"&&document.querySelectorAll(".question").length==='+n;
-   await open(url);await wait(rendered,course.module_id+' blank writing');
-   await wait('document.querySelector("#account-btn")?.textContent.includes("W11T")');
+   await ev('location.hash='+JSON.stringify('#g'+group.id+'/write'));
+   await wait(rendered,course.module_id+' blank writing');
    assert.ok(await ev('[...document.querySelectorAll("textarea[data-qid],input[data-qid]")].every(e=>!e.value)'),course.module_id+' no input');
    assert.equal(await ev('document.querySelectorAll('+JSON.stringify(visibleReference)+').length'),0);
    await click('[data-submit]');await wait('document.querySelector("#submit-message")?.textContent.includes("提交成功")',course.module_id+' blank writing submitted');
@@ -305,6 +312,10 @@ try{
    await open(url);await wait(rendered);await wait('document.querySelectorAll('+JSON.stringify(visibleReference)+').length==='+n,course.module_id+' restored reference answers');
  }
  await open(teacher);await wait('!document.querySelector("#workspace").hidden&&!!document.querySelector("#link-module")');
+ for(const [course,group] of blankScopes){
+   const selector='[...document.querySelectorAll("[data-remove=practice]")].some(b=>{const [,module,version,id]=JSON.parse(b.dataset.target);return module==='+JSON.stringify(course)+'&&id==='+JSON.stringify(group)+'&&b.closest("tr").textContent.includes("W11T")&&!b.disabled;})';
+   await wait(selector,course+' teacher has progress removal permission');
+ }
  await ev("Array.from(document.querySelectorAll('[data-student-review]')).find(b=>b.closest('tr').innerText.includes('W11T')).click()");
  await wait('document.querySelector("#teacher-panel").textContent.includes("未作答")','teacher sees skipped writing');
  assert.ok(await ev('document.querySelector("#teacher-panel").textContent.includes("（空白）")'));
@@ -315,7 +326,7 @@ try{
  await wait('!document.querySelector("#catalog-signin")?.hidden&&document.querySelector("#catalog-secret-field")?.hidden','class invite only asks for initials');
  await value('#catalog-student-code','ALLJ');await click('#catalog-register');
  await wait('document.querySelector("#catalog-account-status")?.textContent.includes("ALLJ")','general classroom registration');
- assert.equal(await ev('document.querySelectorAll(".module.active").length'),7);
+ assert.equal(await ev('document.querySelectorAll(".module.active").length'),published.length);
  await ev('Object.defineProperty(navigator,"clipboard",{value:{writeText:async value=>window.copiedLink=value},configurable:true})');
  await click('#catalog-copy-personal');await wait('!!window.copiedLink');
  const allPersonal=await ev('window.copiedLink');assert.equal(new URL(allPersonal).pathname,'/');
@@ -376,5 +387,5 @@ try{
  await open(teacher);await wait('!document.querySelector("#workspace").hidden');
  await click('#trial-link');await wait('document.querySelector("#catalog-account-status").textContent.includes("教师试做")','all-course teacher trial');
  await click('.module.active[data-module=S02]');await wait('document.querySelector("#account-btn").textContent==="教师试做"');
- assert.equal(errors.length,0,JSON.stringify(errors));console.log(JSON.stringify({index:24,groups:36,choice:c,write:w,student:'HZY mock',task:'completed',grading:'partial',exports:files,teacherTrial:true,W11:{rules:69,wordForms:380,task:'18/18',teacherProgress:true,mobile:true},W01:{choice:103,write:9,task:"6/6"},W03:{choice:50,write:45,audio:18,variants:true},teacherManagement:true,blankWritingCourses:7,successfulRPC:requests.filter(x=>x.ok).length,mobile:true}));
+ assert.equal(errors.length,0,JSON.stringify(errors));console.log(JSON.stringify({index:catalog.modules.length,groups:36,choice:c,write:w,student:'HZY mock',task:'completed',grading:'partial',exports:files,teacherTrial:true,W11:{rules:69,wordForms:380,task:'18/18',teacherProgress:true,mobile:true},W01:{choice:103,write:9,task:"6/6"},W03:{choice:50,write:45,audio:18,variants:true},teacherManagement:true,allCourseLinks:published.length,blankWritingCourses:blankScopes.length,successfulRPC:requests.filter(x=>x.ok).length,mobile:true}));
 }finally{socket?.close();chrome.kill();await new Promise(r=>server.close(r));await queue;await db.close();await sleep(200);await rm(profile,{recursive:true,force:true}).catch(()=>{});}

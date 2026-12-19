@@ -69,8 +69,8 @@ S04 纯讲解修订使用 `python3 -B scripts/export_module.py --module S04 --le
 
 Web 前端由 GitHub Pages 发布 `main` 分支的 `/docs`。浏览器配置中使用 Supabase 项目公开 anon key。数据库安装脚本 `supabase/01-grammar-platform.sql` 建立独立 `gep_private` schema 和 `gep_*` RPC，复用系统现有的 `public.is_teacher()` 权限判断。课程题库由老师执行本机生成的 `部署-老师执行/一次运行-语法平台与<板块>题库.sql`。已安装语法平台的数据库一次接入 W01、W03、W11 时，请老师运行 `部署-老师执行/W01-W03-W11-上线-老师执行.sql`。同一事务更新词形自动判分并导入三个不可变题库。启用线上提交前核验课程版本及 SHA-256 摘要，确认 `gep_release_status` 返回 `true`。
 
-2026-12-19 平台功能更新使用 `supabase/02-teacher-management.sql`，在已安装语法平台的现行数据库中由老师执行 `部署-老师执行/教师管理与写一写空白提交-老师执行.sql`。它集成教师名册与进度删除、写一写空白提交与进度统计，重复执行不会删除原有记录。新装平台的全量 SQL 已包含该迁移。正式启用由公共只读 `gep_management_status()` 与 `gep_write_blank_status()` 核验，见[操作记录](操作记录.md)。
+2026-12-19 平台功能更新使用 `supabase/02-teacher-management.sql`，在已安装语法平台的现行数据库中由老师执行 `部署-老师执行/教师管理与写一写空白提交-老师执行.sql`。它集成教师名册与进度删除、写一写空白提交与进度统计，重复执行不会删除原有记录。新装平台的全量 SQL 已包含该迁移。正式启用由公共只读 `gep_management_status()` 与 `gep_write_blank_status()` 核验。老师已执行合并迁移，两个接口及七门现行 release 正式回读均为 true，见[操作记录](操作记录.md)。以上课堂使用方式为老师确认的长期默认功能，后续新课程直接复用。
 
-本机审查运行 `npm ci`（需安装依赖时）、`npm test` 或 `node --test tests/*.test.mjs`。浏览器全流程检查运行 `node tests/browser.e2e.mjs`，需要 Chrome、本地 S04、S01–S03 合并 SQL 及 W01/W03/W11 合并 SQL；全部使用隔离数据库。
+本机审查运行 `npm ci`（需安装依赖时）、`npm test` 或 `node --test tests/*.test.mjs`。浏览器全流程检查运行 `node tests/browser.e2e.mjs`，需要 Chrome 及当前所有已发布课程的私用 `部署-老师执行/02-<课程>-题库.sql`。公共课程目录驱动测试，自动纳入新打开的课程，逐组验证写一写空白提交及参考答案，逐课验证全部课程目录访问、学生身份、恢复及教师进度管理。缺少新课私用种子应在发布前补齐；全部操作使用隔离数据库。
 
 继续维护先读 [AGENTS.md](AGENTS.md) 与 [操作记录.md](操作记录.md)。
