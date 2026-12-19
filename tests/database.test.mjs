@@ -49,6 +49,7 @@ test('Isolated database, teacher access, student codes, drafts, idempotent submi
   assert.equal(await rpc('gep_release_status','TEST','v1','digest'),true);
   assert.equal(await rpc('gep_release_status','TEST','v1','wrong'),false);
   await assert.rejects(q('select * from gep_private.questions'),/permission denied/);
+  await assert.rejects(q('select * from gep_private.student_links'),/permission denied/);
   await assert.rejects(rpc('gep_teacher_overview'),/permission denied/);
   await as('authenticated',other);
   await assert.rejects(rpc('gep_teacher_overview'),/Teacher login required/);
@@ -105,10 +106,37 @@ test('Isolated database, teacher access, student codes, drafts, idempotent submi
   const state=await rpc('gep_state','HZY',a.key,'TEST','v1','01',id);
   assert.equal(state.feedback.Q2.status,'partial');assert.equal(state.feedback.Q2.teacher_feedback,'检查三单');
   await assert.rejects(rpc('gep_state','HZY',b.key,'TEST','v1','01',id),/Invalid student access code/);
+  await assert.rejects(rpc('gep_teacher_student_links',[a.student_id],false),/permission denied/);
+
+  // Reinstall over a populated database, then issue links for the existing roster.
+  await db.exec('reset role');
+  await db.exec(schema);
+  await as('authenticated',teacher2);
+  await assert.rejects(rpc('gep_teacher_student_links',[a.student_id],false),/not in your roster/);
+  await as('authenticated',teacher1);
+  const links=await rpc('gep_teacher_student_links',[a.student_id,b.student_id],false);
+  const [personal,copy]=[links.find(link=>link.student_id===a.student_id),(await rpc('gep_teacher_student_links',[a.student_id],false))[0]];
+  const otherLink=links.find(link=>link.student_id===b.student_id);
+  assert.equal(links.length,2);
+  await as('anon');
+  for(const link of [personal,copy]){
+   assert.equal((await rpc('gep_me','',link.token)).student_id,a.student_id);
+   assert.equal((await rpc('gep_student_tasks','',link.token))[0].status,'completed');
+  }
+  assert.deepEqual(await rpc('gep_student_tasks','',otherLink.token),[]);
+  assert.equal((await rpc('gep_me','HZY',a.key)).student_id,a.student_id);
+  await as('authenticated',teacher1);
+  const [replacement]=await rpc('gep_teacher_student_links',[a.student_id],true);
+  await as('anon');
+  await assert.rejects(rpc('gep_me','',personal.token),/Invalid student access code/);
+  await assert.rejects(rpc('gep_me','',copy.token),/Invalid student access code/);
+  await assert.rejects(rpc('gep_me','HZY',a.key),/Invalid student access code/);
+  assert.equal((await rpc('gep_me','',otherLink.token)).student_id,b.student_id);
+  assert.equal((await rpc('gep_student_tasks','',replacement.token))[0].submitted,2);
   await as('authenticated',teacher1);
   const issued=await rpc('gep_teacher_issue_student','HZY',true);
   await as('anon');
-  await assert.rejects(rpc('gep_me','HZY',a.key),/Invalid student access code/);
+  await assert.rejects(rpc('gep_me','',replacement.token),/Invalid student access code/);
   assert.equal((await rpc('gep_student_tasks','HZY',issued.key))[0].status,'completed');
  }finally{await db.close();}
 });

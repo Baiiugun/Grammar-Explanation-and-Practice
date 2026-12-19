@@ -67,6 +67,21 @@ try{
  async function trustedClick(selector){await wait('!!document.querySelector('+JSON.stringify(selector)+')');const point=await ev(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);await send('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});await send('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});}
  async function value(selector,text){await ev(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.value=${JSON.stringify(text)};e.dispatchEvent(new Event('input',{bubbles:true}));})()`);}
  async function open(path){await send('Page.navigate',{url:new URL(path,base).href});await wait('document.readyState==="complete"');}
+ async function addStudent(code){
+   await value('#new-code',code);await click('#add-student button');
+   await wait(`document.querySelector('#site-message').textContent.includes(${JSON.stringify('已添加 '+code)})`,'teacher adds '+code);
+ }
+ async function copyStudentLink(code){
+   await ev(`Array.from(document.querySelectorAll('[data-student-link]')).find(button=>button.closest('tr').innerText.includes(${JSON.stringify(code)})).click()`);
+   const field=JSON.stringify('#student-link-box input[aria-label="'+code+' 的学习链接"]');
+   await wait(`!!document.querySelector(${field})`,'teacher creates a personal link');
+   return ev(`document.querySelector(${field}).value`);
+ }
+ const clearStudent=()=>ev(`localStorage.removeItem('gep-student-access-v1');sessionStorage.removeItem('gep-student-access-v1');`);
+ async function assertNoStudentForm(){
+   assert.equal(await ev(`!!document.querySelector('#student-code,#student-secret,#join-form') || /首次加入|个人登录/.test(document.body.innerText)`),false);
+   assert.ok(await ev(`!new URLSearchParams(location.hash.slice(1)).has('access')`));
+ }
  const route=async(id,view)=>{await ev('location.hash='+JSON.stringify('#g'+id+'/'+view));await wait(`document.querySelector('.nav-link[aria-current]')?.dataset.group===${JSON.stringify(id)}&&document.querySelector('.tab[aria-selected=true]')?.dataset.view===${JSON.stringify(view)}`,id+' '+view);};
  const trial=()=>send('Page.captureScreenshot',{format:'png'}).then(x=>Buffer.from(x.data,'base64'));
  await send('Runtime.enable');await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:1360,height:920,deviceScaleFactor:1,mobile:false});
@@ -75,14 +90,26 @@ try{
  await writeFile('/tmp/gep-home.png',await trial());
  const teacher='作答与任务-老师登录版本.html';await open(teacher);await wait('!!document.querySelector("#login-form")');
  await value('#email','test@example.org');await value('#password','offline-test');await click('#login-form button[type=submit]');await wait('!document.querySelector("#workspace").hidden','teacher login');
- await value('#new-code','HZY');await click('#issue-student');await wait('!!document.querySelector("#student-link-box .linkbox")','issue student');
- const studentLink=await ev('document.querySelector("#student-link-box .linkbox").textContent');
+ await addStudent('HZY');
+ const studentLink=await copyStudentLink('HZY');
+ assert.equal(new URL(studentLink).pathname,'/');
  await click('[data-tab=assign]');await click('[data-pick-student]');await click('[data-pick-group=B03]');await value('#assign-title','板块回练测试');await value('#assign-due','2026-12-20T19:30');await click('#assign-submit');await wait('document.querySelector("#site-message").textContent.includes("已布置 1 个任务")','assignment');
+ await click('[data-task-link]');await wait('!!document.querySelector("#task-link-box .linkbox")','teacher creates direct task link');
+ const taskLink=await ev('document.querySelector("#task-link-box .linkbox").value');
+ assert.ok(new URLSearchParams(new URL(taskLink).hash.slice(1)).has('task'));
  await writeFile('/tmp/gep-teacher-assign.png',await trial());
- await open(studentLink);await wait('document.querySelector("#account-btn")?.textContent.includes("HZY")','student authentication');await wait('document.querySelectorAll(".group-row").length===36','course groups');
+ await clearStudent();await open(studentLink);await wait('document.querySelector("#student-access")?.textContent==="当前学生 HZY"','personal link opens the catalog');
+ await assertNoStudentForm();
+ await click('.module[href$="module=S04"]');await wait('document.querySelector("#account-btn")?.textContent.includes("HZY")','student authentication');await wait('document.querySelectorAll(".group-row").length===36','course groups');
  assert.equal(await ev('document.querySelectorAll(".nav-link").length'),36);assert.ok(await ev('document.querySelector("#panel").textContent.includes("时态与语态部分的十个难点")'));assert.equal(await ev('document.querySelectorAll(".lecture tbody tr").length'),10);await writeFile('/tmp/gep-student-overview.png',await trial());
  await click('#account-btn');await wait('!document.querySelector("#account-overlay").hidden');await click('#account-close');
- await click('[data-view=tasks]');await wait('!!document.querySelector(".task-card")','task visibility');await click('.task-card a');await wait('document.querySelectorAll(".question").length===6','task choice');
+ await click('[data-view=tasks]');await wait('!!document.querySelector(".task-card")','task visibility');
+ await clearStudent();
+ await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await open(taskLink);await wait('document.querySelectorAll(".question").length===6','direct task opens at phone width without student identity');
+ await wait('document.querySelector("#account-btn")?.textContent.includes("HZY")','task link identifies its student');
+ await assertNoStudentForm();
+ assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth'),'direct task on mobile');
  const assigned=module.groups.find(g=>g.id==='B03');const choices=assigned.questions.filter(q=>q.type==='choice'),writes=assigned.questions.filter(q=>q.type==='write');
  for(const [i,q] of choices.entries()){const n=i===0?(answers[q.id].correct+1)%q.options.length:answers[q.id].correct;await click(`input[data-qid="${q.id}"][value="${n}"]`);}
  await sleep(800);await click('[data-submit]');await wait('document.querySelector("#submit-message")?.textContent.includes("提交成功")','choice submit');assert.equal(await ev('document.querySelectorAll(".feedback.good").length'),5);assert.equal(await ev('document.querySelectorAll(".feedback.bad").length'),1);
@@ -90,6 +117,7 @@ try{
  for(const [i,q] of writes.entries())await value(`textarea[data-qid="${q.id}"]`,i===0?'I works here.':answers[q.id].answer);
  await click('[data-submit]');await wait('document.querySelector("#submit-message")?.textContent.includes("提交成功")','writing submit');assert.equal(await ev('document.querySelectorAll(".feedback.good").length'),5);assert.equal(await ev('document.querySelectorAll(".feedback.review").length'),1);await writeFile('/tmp/gep-student-write.png',await trial());
  const assignedURL=await ev('location.href');await click('[data-view=tasks]');await wait('document.querySelector(".task-chip")?.textContent==="已完成"','task completed');
+ await send('Emulation.setDeviceMetricsOverride',{width:1360,height:920,deviceScaleFactor:1,mobile:false});
  await open(teacher);await wait('!document.querySelector("#workspace").hidden','teacher session restored');await wait('document.querySelector("#teacher-panel").textContent.includes("已完成")','teacher progress');await click('[data-student-review]');await wait('document.querySelectorAll(".answer-row").length===12','student answers');
  await click('[data-review-filter=pending]');await wait('document.querySelectorAll("[data-write-key]").length===1','pending writing');await click('[data-write-key]');await value('[data-feedback-key]','检查第三人称单数');await click('[data-grade=partial]');await wait('document.querySelector("#site-message").textContent.includes("已批改 1")','batch grade');
  await click('[data-review-filter=all]');await wait('document.querySelectorAll(".answer-row").length===12');assert.ok(await ev('document.querySelector("#teacher-panel").textContent.includes("部分正确")'));
@@ -109,17 +137,22 @@ try{
  // W11 uses the same identity, draft, submission and teacher APIs while retaining
  // the original categories, rule cards, batches and two-field spelling exercise.
  await send('Emulation.setDeviceMetricsOverride',{width:1360,height:920,deviceScaleFactor:1,mobile:false});
- await open(teacher+'?module=W11');await wait('!document.querySelector("#workspace").hidden&&!!document.querySelector("#link-module")');
- assert.equal(await ev('document.querySelector("#link-module").value'),'W11');
+ await open(teacher+'?module=W11');await wait('!document.querySelector("#workspace").hidden&&!!document.querySelector("#trial-module")');
+ assert.equal(await ev('document.querySelector("#trial-module").value'),'W11');
  assert.ok(await ev('document.querySelector("#trial-link").href.includes("module=W11")'));
- await value('#new-code','W11T');await click('#issue-student');await wait('document.querySelector("#student-link-box .linkbox")?.textContent.includes("module=W11")','W11 link');
- const wordLink=await ev('document.querySelector("#student-link-box .linkbox").textContent');
+ await addStudent('W11T');
+ await click('#select-roster');await click('#issue-roster');
+ await wait('document.querySelectorAll("#student-link-box .linkbox").length===2','one link per student from a batch');
+ const wordLink=await ev('document.querySelector(\'#student-link-box input[aria-label="W11T 的学习链接"]\').value');
  await click('[data-tab=assign]');await click('[data-assign-type=lesson]');
  await click('[data-pick-group=F-plain]');await click('input[data-pick-student]');
  // Select precisely the new W11 student (the roster also contains HZY).
  await ev(`for(const e of document.querySelectorAll('[data-pick-student]')){const wanted=e.closest('label').innerText.includes('W11T');if(e.checked!==wanted)e.click();}`);
  await click('#assign-submit');await wait('document.querySelector("#site-message").textContent.includes("已布置 1 个任务")','W11 assigned');
- await open(wordLink);await wait('document.querySelector("#account-btn")?.textContent.includes("W11T")','W11 student login');
+ await open(studentLink);await wait('document.querySelector("#student-access")?.textContent==="当前学生 HZY"','HZY is active on the catalog');
+ await open(wordLink);await wait('document.querySelector("#student-access")?.textContent==="当前学生 W11T"','the new link takes priority on the same page');
+ await click('.module[href$="module=W11"]');
+ await wait('document.querySelector("#account-btn")?.textContent.includes("W11T")','W11 student login');
  await wait('!!document.querySelector(".word-forms-content .overview-table")','W11 overview');
  await writeFile('/tmp/gep-w11-overview.png',await trial());
  const wRoute=async(hash,expected)=>{await ev('location.hash='+JSON.stringify(hash));await wait(expected,hash);};
@@ -165,7 +198,7 @@ try{
  assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth'),'W11 practice fits mobile');await writeFile('/tmp/gep-w11-mobile.png',await trial());
  await wRoute('#lesson/F','document.querySelectorAll(".rule-card").length===6');assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth'),'W11 lesson fits mobile');
  await send('Emulation.setDeviceMetricsOverride',{width:1360,height:920,deviceScaleFactor:1,mobile:false});
- await open(teacher+'?module=W11');await wait('!document.querySelector("#workspace").hidden&&!!document.querySelector("#link-module")');await wait('document.querySelector("#teacher-panel").textContent.includes("W11T")');
+ await open(teacher+'?module=W11');await wait('!document.querySelector("#workspace").hidden&&!!document.querySelector("#trial-module")');await wait('document.querySelector("#teacher-panel").textContent.includes("W11T")');
  assert.ok(await ev('document.querySelector("#teacher-panel").textContent.includes("18/18")'),'teacher sees W11 task progress');
  await ev(`Array.from(document.querySelectorAll('[data-student-review]')).find(b=>b.closest('tr').innerText.includes('W11T')).click()`);
  await wait('document.querySelectorAll(".answer-row").length>=23','teacher sees W11 responses');
@@ -190,7 +223,7 @@ try{
  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await wRoute('#choose/mixed','document.querySelectorAll(".qcard").length===30');assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth'),'W01 mobile');
  await send('Emulation.setDeviceMetricsOverride',{width:1360,height:920,deviceScaleFactor:1,mobile:false});
- await open(teacher+'?module=W01');await wait('!document.querySelector("#workspace").hidden&&!!document.querySelector("#link-module")');
+ await open(teacher+'?module=W01');await wait('!document.querySelector("#workspace").hidden&&!!document.querySelector("#trial-module")');
  await click('[data-tab=assign]');await click('[data-assign-type=lesson]');await click('[data-pick-group=n7]');
  await ev(`Array.from(document.querySelectorAll('[data-pick-student]')).find(x=>x.closest('label').innerText.includes('W11T')).click()`);
  await click('#assign-submit');await wait('document.querySelector("#site-message").textContent.includes("已布置 1 个任务")','W01 writing assignment');
@@ -220,7 +253,7 @@ try{
  await wRoute('#write/all','document.querySelectorAll(".qcard").length===45');
  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await wRoute('#write/mixed','document.querySelectorAll(".write-input").length===16');assert.ok(await ev('document.documentElement.scrollWidth<=innerWidth'),'W03 mobile');
  await send('Emulation.setDeviceMetricsOverride',{width:1360,height:920,deviceScaleFactor:1,mobile:false});
- await open(teacher+'?module=W03');await wait('!document.querySelector("#workspace").hidden&&!!document.querySelector("#link-module")');
+ await open(teacher+'?module=W03');await wait('!document.querySelector("#workspace").hidden&&!!document.querySelector("#trial-module")');
  assert.ok(await ev('document.querySelector("#teacher-panel").textContent.includes("W01")&&document.querySelector("#teacher-panel").textContent.includes("W03")&&document.querySelector("#teacher-panel").textContent.includes("6/6")'));
  await ev(`Array.from(document.querySelectorAll('[data-student-review]')).find(b=>b.closest('tr').innerText.includes('W11T')).click()`);
  await wait('document.querySelector("#teacher-panel").textContent.includes("more polite / the most polite")','teacher sees W03 accepted variant');
