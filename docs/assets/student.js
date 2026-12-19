@@ -501,7 +501,12 @@ async function submitCurrent(){
    Object.assign(e.feedback,result.feedback);delete e.pending[kind];
    if(same(answers,selectedAnswers(ctx,e)))e.dirty[kind]=false;save();setStatus('已提交');
    if(ctx.assignment&&actor===ctx.actor)await refreshTasks().catch(()=>{});
-   if(actor===ctx.actor&&current.id===g.id&&current.view===kind&&current.assignment===ctx.assignment){sending.delete(token);renderPanel();message(kind==='write'?'提交成功，未作答的题目也已显示参考答案。':'提交成功，老师可以查看这次作答。');updateNavProgress();}
+   if(actor===ctx.actor&&current.id===g.id&&current.view===kind&&current.assignment===ctx.assignment){
+     sending.delete(token);renderPanel();
+     const allReferences=kind==='write'&&g.questions.filter(q=>q.type==='write').every(q=>Object.hasOwn(result.feedback,q.id));
+     message(kind==='write'?(allReferences?'提交成功，已显示本组参考答案。':'提交成功，空白题的参考答案待数据库更新后可查看。'):'提交成功，老师可以查看这次作答。');
+     updateNavProgress();
+   }
  }catch(error){sending.delete(token);if(!await handleContextError(ctx,e,error)){setStatus('本机草稿 · 待提交');if(isCurrentScope(ctx)){renderPanel();message(kind==='write'&&/Submit at least one answer/i.test(String(error?.message||error))?'空白提交等待数据库更新，请稍后重试。':errorText(error)+'。草稿已保存，可以重试提交。',true);}}}
  finally{if(sending.delete(token)&&isCurrentScope(ctx)){if(local[ctx.key]!==e)showReset(ctx);else renderPanel();}}
 }
