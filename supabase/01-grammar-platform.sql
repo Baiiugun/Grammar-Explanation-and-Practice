@@ -58,6 +58,10 @@ create table if not exists gep_private.students (
   last_activity_at timestamptz not null default now(),
   unique (teacher_id,code)
 );
+create table if not exists gep_private.student_links (
+  secret_hash text primary key,
+  student_id uuid not null references gep_private.students(id) on delete cascade
+);
 create table if not exists gep_private.assignments (
   id uuid primary key default gen_random_uuid(),
   teacher_id uuid not null,
@@ -113,6 +117,7 @@ create table if not exists gep_private.responses (
   primary key (attempt_id,question_id)
 );
 create index if not exists gep_assignments_teacher_idx on gep_private.assignments(teacher_id,student_id,created_at desc);
+create index if not exists gep_student_links_student_idx on gep_private.student_links(student_id);
 create index if not exists gep_attempts_teacher_idx on gep_private.attempts(teacher_id,student_id,submitted_at desc);
 create index if not exists gep_attempts_context_idx on gep_private.attempts(actor_key,module_id,version,group_id,assignment_id,submitted_at desc);
 create index if not exists gep_attempts_assignment_idx on gep_private.attempts(assignment_id,submitted_at desc);
@@ -125,6 +130,7 @@ alter table gep_private.groups enable row level security;
 alter table gep_private.questions enable row level security;
 alter table gep_private.classes enable row level security;
 alter table gep_private.students enable row level security;
+alter table gep_private.student_links enable row level security;
 alter table gep_private.assignments enable row level security;
 alter table gep_private.drafts enable row level security;
 alter table gep_private.attempts enable row level security;
@@ -169,9 +175,16 @@ begin
     return;
   end if;
   if length(coalesce(p_key,''))<>40 then raise exception 'Invalid student access code' using errcode='42501'; end if;
-  return query select s.id,s.teacher_id,s.id,s.code
-    from gep_private.students s
-    where s.active and s.code=gep_private.clean_code(p_code) and s.secret_hash=gep_private.hash_token(p_key);
+  if coalesce(p_code,'')='' then
+    return query select s.id,s.teacher_id,s.id,s.code
+      from gep_private.student_links l
+      join gep_private.students s on s.id=l.student_id
+      where s.active and l.secret_hash=gep_private.hash_token(p_key);
+  else
+    return query select s.id,s.teacher_id,s.id,s.code
+      from gep_private.students s
+      where s.active and s.code=gep_private.clean_code(p_code) and s.secret_hash=gep_private.hash_token(p_key);
+  end if;
   if not found then raise exception 'Invalid student access code' using errcode='42501'; end if;
 end $$;
 
@@ -297,8 +310,39 @@ begin
     if not p_reset then raise exception 'Student already exists; confirm regeneration of the personal link'; end if;
     update gep_private.students set secret_hash=gep_private.hash_token(v_key),active=true
       where teacher_id=uid and code=v_code returning id into v_id;
+    delete from gep_private.student_links where student_id=v_id;
   end if;
   return jsonb_build_object('student_id',v_id,'code',v_code,'key',v_key);
+end $$;
+
+create or replace function gep_private.teacher_student_links(p_students uuid[],p_reset boolean)
+returns jsonb language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid:=gep_private.require_teacher();
+  sid uuid;
+  v_code text;
+  v_token text;
+  v_links jsonb:='[]'::jsonb;
+begin
+  if coalesce(cardinality(p_students),0)=0 or cardinality(p_students)>1000 then
+    raise exception 'Select between 1 and 1000 students';
+  end if;
+  -- Lock rows in a consistent order so issuing links and revoking them serialize.
+  for sid in select distinct unnest(p_students) order by 1
+  loop
+    select s.code into v_code from gep_private.students s
+      where s.id=sid and s.teacher_id=uid and (s.active or p_reset is true) for update;
+    if not found then raise exception 'Student is not in your roster' using errcode='42501'; end if;
+
+    if p_reset then
+      perform gep_private.teacher_issue_student(v_code,true);
+    end if;
+    v_token:=gep_private.token();
+    insert into gep_private.student_links(secret_hash,student_id)
+      values(gep_private.hash_token(v_token),sid);
+    v_links:=v_links||jsonb_build_array(jsonb_build_object('student_id',sid,'code',v_code,'token',v_token));
+  end loop;
+  return v_links;
 end $$;
 
 create or replace function gep_private.save_draft(p_code text,p_key text,p_module text,p_version text,p_group text,p_kind text,p_assignment uuid,p_answers jsonb)
@@ -506,6 +550,8 @@ create or replace function public.gep_student_register(p_join text,p_code text)
 returns jsonb language sql security invoker set search_path = '' as $$ select gep_private.student_register(p_join,p_code) $$;
 create or replace function public.gep_teacher_issue_student(p_code text,p_reset boolean)
 returns jsonb language sql security invoker set search_path = '' as $$ select gep_private.teacher_issue_student(p_code,p_reset) $$;
+create or replace function public.gep_teacher_student_links(p_students uuid[],p_reset boolean)
+returns jsonb language sql security invoker set search_path = '' as $$ select gep_private.teacher_student_links(p_students,p_reset) $$;
 create or replace function public.gep_save_draft(p_code text,p_key text,p_module text,p_version text,p_group text,p_kind text,p_assignment uuid,p_answers jsonb)
 returns jsonb language sql security invoker set search_path = '' as $$ select gep_private.save_draft(p_code,p_key,p_module,p_version,p_group,p_kind,p_assignment,p_answers) $$;
 create or replace function public.gep_submit(p_code text,p_key text,p_module text,p_version text,p_group text,p_kind text,p_assignment uuid,p_answers jsonb,p_request_id uuid)
@@ -529,8 +575,8 @@ do $$
 declare f record; role_list text;
 begin
   for f in select n.nspname as schema_name,p.proname,p.oid::regprocedure as signature from pg_proc p join pg_namespace n on n.oid=p.pronamespace
-    where (n.nspname='public' and p.proname in ('gep_release_status','gep_me','gep_teacher_class','gep_student_register','gep_teacher_issue_student','gep_save_draft','gep_submit','gep_state','gep_student_tasks','gep_teacher_assign','gep_teacher_overview','gep_teacher_attempts','gep_teacher_grade'))
-       or (n.nspname='gep_private' and p.proname in ('release_status','me','teacher_class','student_register','teacher_issue_student','save_draft','submit','state','student_tasks','teacher_assign','teacher_overview','teacher_attempts','teacher_grade'))
+    where (n.nspname='public' and p.proname in ('gep_release_status','gep_me','gep_teacher_class','gep_student_register','gep_teacher_issue_student','gep_teacher_student_links','gep_save_draft','gep_submit','gep_state','gep_student_tasks','gep_teacher_assign','gep_teacher_overview','gep_teacher_attempts','gep_teacher_grade'))
+       or (n.nspname='gep_private' and p.proname in ('release_status','me','teacher_class','student_register','teacher_issue_student','teacher_student_links','save_draft','submit','state','student_tasks','teacher_assign','teacher_overview','teacher_attempts','teacher_grade'))
   loop
     execute format('revoke execute on function %s from public, anon, authenticated',f.signature);
     if f.proname like 'gep_teacher_%' or f.proname like 'teacher_%' then
@@ -539,4 +585,5 @@ begin
     execute format('grant execute on function %s to %s',f.signature,role_list);
   end loop;
 end $$;
+notify pgrst, 'reload schema';
 commit;

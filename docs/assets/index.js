@@ -1,7 +1,19 @@
-import { getCatalog,escapeHTML,releaseIsReady } from './cloud.js';
+import { getCatalog,escapeHTML,releaseIsReady,openStudentAccess,hasStudentLink } from './cloud.js?v=student-links-1';
 const target=document.querySelector('#catalog');
+const status=document.querySelector('#student-access'),homeAction=document.querySelector('#home-action'),tasksLink=document.querySelector('#my-tasks');
+if(hasStudentLink()){
+  homeAction.hidden=true;tasksLink.hidden=true;
+  status.textContent='正在打开你的学习入口…';status.hidden=false;
+}
+window.addEventListener('hashchange',()=>{if(hasStudentLink())location.reload();});
+const access=openStudentAccess().then(({student,notice})=>{
+  status.textContent=student?'当前学生 '+student.code:notice;
+  status.hidden=!status.textContent;
+  if(student){homeAction.href=tasksLink.href;homeAction.textContent='查看我的任务 →';}
+  homeAction.hidden=false;tasksLink.hidden=false;
+});
 try{
-  const catalog=await getCatalog();
+  const [catalog]=await Promise.all([getCatalog(),access]);
   target.innerHTML=['词法','句法'].map(category=>{
     const modules=catalog.modules.filter(m=>m.category===category);
     return '<section class="catalog-section"><div class="section-header"><h2>'+category+'</h2><span class="small">'+modules.filter(m=>m.published).length+' / '+modules.length+' 个板块已开放</span></div><div class="catalog-grid">'+modules.map(m=>{

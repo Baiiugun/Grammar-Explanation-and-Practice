@@ -1,15 +1,15 @@
-import {escapeHTML as esc,readLocal,saveLocal,getCatalog,getModule,releaseIsReady,getStudent,loginStudent,registerStudent,logoutStudent,getTeacherSession,studentRPC,practiceArgs,rpc,fmtTime,groupLink,inviteLink,copyText,downloadBlob,errorText,uuid} from './cloud.js';
+import {escapeHTML as esc,readLocal,saveLocal,getCatalog,getModule,releaseIsReady,openStudentAccess,hasStudentLink,logoutStudent,getTeacherSession,studentRPC,practiceArgs,rpc,fmtTime,groupLink,studentLink,studentLinkRequired,copyText,downloadBlob,errorText,uuid} from './cloud.js?v=student-links-1';
 import {isWordForms,defaultMixed,firstRule,oldWordRoute,installWordStyles,wordLesson,wireWordExamples,wordOrder,isPair,fromWordAnswer,toWordAnswer,pairComplete,wordPractice,updateWordProgress} from './word-forms.js';
 import {isLexical,oldLexicalRoute,installLexicalStyles,lexicalContent,wireLexicalContent,lexicalPractice,updateLexicalProgress} from './lexical.js';
 const params=new URLSearchParams(location.search);
-const panel=document.querySelector('#panel'),sidebar=document.querySelector('#sidebar'),mobile=document.querySelector('#mobile-group'),joinOverlay=document.querySelector('#join-overlay'),joinForm=document.querySelector('#join-form'),accountButton=document.querySelector('#account-btn'),statusLine=document.querySelector('#save');
+const panel=document.querySelector('#panel'),sidebar=document.querySelector('#sidebar'),mobile=document.querySelector('#mobile-group'),accountButton=document.querySelector('#account-btn'),statusLine=document.querySelector('#save');
 const TEACHER_TRIAL=params.get('teacher')==='1';
 const teacherUrl=()=> '作答与任务-老师登录版本.html?module='+encodeURIComponent(module?.module_id||params.get('module')||'S04');
 const accountOverlay=document.querySelector('#account-overlay');
 const LOCAL_KEY='gep-learning-drafts-v1';
 const typeLabel={lecture:'讲解',choice:'选一选',write:'写一写'},letters='ABCDEFGH';
 let module,groups=[],byId=new Map(),actor=null,ready=false,tasks=[],taskRequest=null;
-let local=readLocal(LOCAL_KEY,{})||{},current={id:'01',view:'overview',assignment:null},routeSerial=0,pendingJoin=null,pendingSubmit=false;
+let local=readLocal(LOCAL_KEY,{})||{},current={id:'01',view:'overview',assignment:null},routeSerial=0,accessNotice='',taskNotice='';
 const loadedStates=new Set(),timers=new Map(),queues=new Map(),contexts=new Map(),sending=new Set();
 const mark=s=>esc(s).replace(/&lt;(\/?)(v|s|t|k)&gt;/g,(_,close,k)=>close?'</span>':'<span class="'+({v:'red',s:'blue',t:'orange',k:'gray'}[k])+'">');
 const counts=g=>({choice:g.questions.filter(q=>q.type==='choice').length,write:g.questions.filter(q=>q.type==='write').length});
@@ -72,43 +72,11 @@ function parseRoute(){
 function route(id,view,assignment=null){const hash=navHash(id,view,assignment);if(location.hash===hash)renderRoute();else location.hash=hash;}
 function setStatus(text){statusLine.textContent=text;}
 function updateAccount(){
+  accountButton.hidden=!actor&&!TEACHER_TRIAL;
   if(actor?.role==='teacher'){accountButton.textContent='教师试做';setStatus('教师试做记录');return;}
   if(actor){accountButton.textContent=actor.code+' · 学生';setStatus('本机草稿 · 云端提交');}
-  else{accountButton.textContent='学生登记';setStatus('本机草稿');}
+  else{accountButton.textContent=TEACHER_TRIAL?'教师入口':'';setStatus('本机草稿');}
 }
-function showJoin(message='',invitation=null){
-  if(TEACHER_TRIAL){if(!actor)location.href=teacherUrl();return;}
-  joinOverlay.hidden=false;
-  document.querySelector('#join-message').textContent=message;
-  if(invitation){document.querySelector('#student-secret').value=invitation;document.querySelector('#join-intro').textContent='老师的加入码已填写。输入你的姓名拼音缩写，点击首次加入。';}
-  else document.querySelector('#join-intro').textContent='输入姓名拼音缩写和老师发来的加入码，或使用个人学习码登录。';
-  document.querySelector('#student-code').focus();
-}
-function hideJoin(){joinOverlay.hidden=true;}
-function migrateGuestDrafts(g,assignment,student){
-  const oldKey=scopeKey(g,assignment,null),newKey=scopeKey(g,assignment,student);
-  if(local[oldKey]&&!local[newKey]){
-    local[newKey]={...local[oldKey],answers:{...local[oldKey].answers},feedback:{},pending:{},dirty:{choice:true,write:true}};
-    delete local[oldKey];save();
-  }
-}
-async function onJoined(student){
-  const g=byId.get(current.id);
-  if(g&&!current.assignment)migrateGuestDrafts(g,null,student);
-  actor={role:'student',...student};loadedStates.clear();tasks=[];updateAccount();hideJoin();
-  await renderRoute();
-  if(pendingSubmit){pendingSubmit=false;if(['choice','write'].includes(current.view))await submitCurrent();}
-}
-document.querySelector('#join-close').addEventListener('click',hideJoin);
-joinForm.addEventListener('submit',async e=>{
-  e.preventDefault();
-  const mode=e.submitter?.value||'register',code=document.querySelector('#student-code').value,secret=document.querySelector('#student-secret').value;
-  const buttons=[...joinForm.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);
-  document.querySelector('#join-message').textContent='正在登记…';
-  try{const student=mode==='register'?await registerStudent(code,secret):await loginStudent(code,secret);pendingJoin=null;await onJoined(student);if(mode==='register')showAccount();}
-  catch(error){document.querySelector('#join-message').textContent=errorText(error);}
-  finally{buttons.forEach(b=>b.disabled=false);}
-});
 function showAccount(){
   document.querySelector('#account-detail').textContent='当前学生：'+actor.code;
   document.querySelector('#account-message').textContent='';
@@ -116,17 +84,19 @@ function showAccount(){
 }
 accountButton.addEventListener('click',()=>{
   if(TEACHER_TRIAL){location.href=teacherUrl();return;}
-  if(actor)showAccount();else showJoin('',pendingJoin);
+  if(actor)showAccount();
 });
 document.querySelector('#account-close').addEventListener('click',()=>accountOverlay.hidden=true);
 document.querySelector('#copy-personal').addEventListener('click',async()=>{
   if(!actor)return;
-  await copyText(inviteLink({code:actor.code,key:actor.key,module:module.module_id}));
-  document.querySelector('#account-message').textContent='个人学习链接已复制，请妥善保存。';
+  const status=document.querySelector('#account-message');
+  try{await copyText(studentLink(actor));status.textContent='已复制学习链接。';}
+  catch{status.textContent='复制失败，请用老师发来的原链接。';}
 });
 document.querySelector('#switch-student').addEventListener('click',async()=>{
-  if(!confirm('切换学生？本机已保存的作答仍按原学生保留。'))return;
-  await flushDrafts();logoutStudent();actor=null;tasks=[];taskRequest=null;loadedStates.clear();contexts.clear();queues.clear();updateAccount();accountOverlay.hidden=true;await renderRoute();showJoin('',pendingJoin);
+  await flushDrafts();
+  logoutStudent();actor=null;tasks=[];taskRequest=null;loadedStates.clear();contexts.clear();queues.clear();
+  updateAccount();accountOverlay.hidden=true;await renderRoute();
 });
 async function refreshTasks(){
   if(!actor||actor.role==='teacher')return [];
@@ -228,12 +198,12 @@ function updateNavProgress(){
 }
 function banner(){
   if(!ready)return '<div class="cloud-banner error"><span>课堂数据库尚未启用。你可以先看讲解并保留本机草稿，启用后再提交。</span><button class="btn" data-refresh>刷新连接</button></div>';
-  if(!actor)return '<div class="cloud-banner"><span>登记姓名缩写后提交，老师就能看到你的作答与进度。</span><button class="btn primary" data-join>学生登记</button></div>';
+  if(!actor)return '<div class="cloud-banner"><span>'+esc(accessNotice||studentLinkRequired)+'</span></div>';
   if(TEACHER_TRIAL)return '<div class="cloud-banner"><span>教师试做 · 本次作答不会计入学生进度。</span></div>';
   if(current.assignment){const task=tasks.find(t=>t.id===current.assignment);if(task)return '<div class="cloud-banner"><span>老师布置：'+esc(task.title)+' · 已提交 '+task.submitted+'/'+task.total+' 题</span><a href="#tasks" class="btn">我的任务</a></div>';}
   return '';
 }
-function wireBanner(){panel.querySelector('[data-join]')?.addEventListener('click',()=>showJoin('',pendingJoin));panel.querySelector('[data-refresh]')?.addEventListener('click',async()=>{const h=new URLSearchParams(location.hash.slice(1));if(h.has('key')||h.has('join')){location.reload();return;}await checkRelease();await renderRoute();});}
+function wireBanner(){panel.querySelector('[data-refresh]')?.addEventListener('click',async()=>{await checkRelease();await renderRoute();});}
 async function checkRelease(){try{ready=await releaseIsReady(module)===true;}catch{ready=false;}return ready;}
 function header(g,view){return '<div class="section-head"><div class="breadcrumb"><a href="./">课程目录</a><span>›</span><a href="#overview">全讲总览</a><span>›</span>'+esc(module.parts[g.part].title)+'<span>›</span>'+esc(g.label)+'</div><h1>'+esc(g.title)+(view==='lecture'?'':' · '+typeLabel[view])+'</h1><p class="lead">'+esc(g.goal)+(paperLabel(g)?' · '+esc(paperLabel(g)):'')+'</p></div>';}
 function simpleCell(id,title,formula,reading=false){return '<td'+(reading?' class="reading"':'')+'><a href="#g'+id+'/lecture"><b>'+title+'</b></a><small>'+formula+'</small></td>';}
@@ -391,7 +361,7 @@ async function submitCurrent(){
  if(!g||!['choice','write'].includes(kind))return;
  let ctx=context(g,kind),e=local[ctx.key],answers=selectedAnswers(ctx,e);
  if(!Object.keys(answers).length){message('请先完成一道题。',true);return;}
- if(!actor){pendingSubmit=true;showJoin();return;}
+ if(!actor){message(accessNotice||studentLinkRequired,true);return;}
  if(!ready&&!await checkRelease()){message('课堂数据库尚未连接，已保留本机草稿。',true);return;}
  const token=ctx.key+'|'+kind;
  if(sending.has(token))return;
@@ -410,9 +380,9 @@ async function submitCurrent(){
 }
 async function showTasks(){
  const serial=routeSerial;
- panel.innerHTML='<div class="section-head"><div class="breadcrumb"><a href="./">课程目录</a></div><h1>我的任务</h1><p class="lead">'+(isWordForms(module)?'按老师布置的专项或综合练习完成提交。':'按老师布置的课堂精练或回练完成提交。')+'</p></div>'+banner()+'<div id="task-list" class="task-list"></div>';wireBanner();
+ panel.innerHTML='<div class="section-head"><div class="breadcrumb"><a href="./">课程目录</a></div><h1>我的任务</h1></div>'+banner()+(taskNotice?'<p class="cloud-banner error" role="status">'+esc(taskNotice)+'</p>':'')+'<div id="task-list" class="task-list"></div>';wireBanner();
  const list=document.querySelector('#task-list');
- if(!actor||actor.role==='teacher'){list.innerHTML='<div class="card empty"><h2>'+(!actor?'请先登记学生':'教师试做')+'</h2><p>'+(!actor?'登记后就能查看老师布置的任务。':'老师可以在教师入口布置任务与查看学生进度。')+'</p><button class="btn primary" id="task-login">'+(!actor?'学生登记':'教师入口')+'</button></div>';document.querySelector('#task-login').onclick=()=>!actor?showJoin('',pendingJoin):location.href=teacherUrl();return;}
+ if(!actor||actor.role==='teacher')return;
  list.innerHTML='<p class="loading">正在读取任务…</p>';
  try{
    await refreshTasks();if(serial!==routeSerial||current.view!=='tasks'||!list.isConnected)return;
@@ -421,11 +391,11 @@ async function showTasks(){
 }
 function renderPanel(){updateNav();if(current.view==='overview')overview();else if(current.view==='tasks')showTasks();else if(current.view==='lecture')lecture(byId.get(current.id));else renderPractice(byId.get(current.id),current.view);}
 async function renderRoute(){
- const serial=++routeSerial;let next=parseRoute();
+ const serial=++routeSerial,next=parseRoute();
+ taskNotice='';
  if(next.assignment){
    if(!actor||actor.role==='teacher'){
-     current={...next,id:current.id||groups[0].id};updateNav();
-     panel.innerHTML='<div class="section-head"><h1>老师布置的任务</h1></div><div class="card empty"><h2>请先登记学生</h2><p>使用个人学习码或课堂加入码后即可开始任务。</p><button class="btn primary" data-join>学生登记</button></div>';wireBanner();showJoin('登记后即可打开老师布置的任务。',pendingJoin);return;
+     current={...next,view:'tasks',assignment:null};renderPanel();return;
    }
    try{
      if(!tasks.find(t=>t.id===next.assignment))await refreshTasks();
@@ -435,7 +405,7 @@ async function renderRoute(){
      if(t.module_id!==module.module_id||t.version!==module.release){location.href=groupLink({module_id:t.module_id,release:t.version},t.group_id,next.view,t.id);return;}
      next.id=t.group_id;
      const assigned=byId.get(next.id);if(next.view!=='lecture'&&!assigned.questions.some(q=>q.type===next.view))next.view=next.view==='choice'?'write':'choice';
-   }catch(error){if(serial===routeSerial){current={...next,view:'tasks',assignment:null};renderPanel();}return;}
+   }catch(error){if(serial===routeSerial){taskNotice=errorText(error);current={...next,view:'tasks',assignment:null};renderPanel();}return;}
  }
  if(serial!==routeSerial)return;
  current=next;renderPanel();window.scrollTo({top:0,behavior:'instant'});
@@ -458,32 +428,25 @@ mobile.addEventListener('change',()=>{
  }
  route(target.id,navView(target));
 });
-window.addEventListener('hashchange',renderRoute);
 async function init(){
  try{
+   const access=TEACHER_TRIAL?null:openStudentAccess();
    module=await getModule(params.get('module')||'S04',params.get('version'));
    groups=module.groups;byId=new Map(groups.map(g=>[g.id,g]));current.id=isWordForms(module)?'A':isLexical(module)?'all':groups[0].id;
    if(isWordForms(module))installWordStyles(module);
    if(isLexical(module))installLexicalStyles(module);
-   const teacherEntry=joinOverlay.querySelector('a[href*="老师登录版本"]');if(teacherEntry)teacherEntry.href=teacherUrl();
    document.title=module.title+' · Grammar Explanation and Practice';
    document.querySelector('#module-code').textContent=module.module_id;
    document.querySelector('#brand-title').innerHTML=esc(module.title.replace(/^[WS]\d+\s*/,''))+'<small>Grammar · Practice</small>';
-   await checkRelease();
-   const h=new URLSearchParams(location.hash.slice(1)),key=h.get('key'),code=h.get('student'),join=h.get('join'),task=h.get('task');
-   if(key&&code&&ready){
-     history.replaceState(null,'',location.pathname+location.search+(task?'#task='+encodeURIComponent(task):'#overview'));
-     try{actor={role:'student',...await loginStudent(code,key)};}catch(error){showJoin(errorText(error));}
-   }else if(join&&ready){
-     pendingJoin=join;history.replaceState(null,'',location.pathname+location.search+(task?'#task='+encodeURIComponent(task):'#overview'));
-   }
+   const [,studentAccess]=await Promise.all([checkRelease(),access]);
    if(TEACHER_TRIAL&&getTeacherSession()){
      try{const me=await rpc('gep_me',{p_code:'',p_key:''},{teacher:true});if(me.role==='teacher')actor={role:'teacher',code:'TEACHER'};}catch{}
-   }else if(!TEACHER_TRIAL&&!actor){
-     const saved=getStudent();if(saved&&ready)try{actor={role:'student',...await loginStudent(saved.code,saved.key)};}catch{}
+   }else if(studentAccess){
+     actor=studentAccess.student;accessNotice=studentAccess.notice;
    }
-   updateAccount();await renderRoute();
-   if(pendingJoin&&!actor)showJoin('',pendingJoin);
+   updateAccount();
+   window.addEventListener('hashchange',()=>hasStudentLink()?location.reload():renderRoute());
+   await renderRoute();
  }catch(error){panel.innerHTML='<div class="card empty"><h2>课程读取失败</h2><p>'+esc(errorText(error))+'</p><a class="btn" href="./">返回课程目录</a></div>';}
 }
 init();
