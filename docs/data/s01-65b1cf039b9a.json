@@ -1,0 +1,3088 @@
+{
+  "module_id": "S01",
+  "title": "S01 主系表结构",
+  "version": "2026-12-19-v1-全讲与板块回练",
+  "format": "syntax-blocks",
+  "introduction": "从「人在北京」这样的中文短句开始，先找到英语句子的谓语动词，再用 be 和其他系动词把身份、状态或位置说完整。",
+  "parts": [
+    {
+      "id": "S01-B01",
+      "title": "英文中必须有谓语动词",
+      "goal": "把一句话当作完整的英语陈述句来读，判断有没有谓语动词，并区分说明位置、状态的 be 和已有的实义动词。"
+    },
+    {
+      "id": "S01-B02",
+      "title": "用 be 说身份 状态和位置",
+      "goal": "先凭时间和主语选择 am、is、are、was 或 were，再辨认 be 后面的身份、特征和位置。"
+    },
+    {
+      "id": "S01-B03",
+      "title": "其他常见系动词",
+      "goal": "看动词在句中表达什么，判断它后面描述主语的成分是否为表语，并用感官、保持、变化类系动词写句。"
+    }
+  ],
+  "pdf": {
+    "groups": {
+      "B01": [
+        3,
+        6
+      ],
+      "B02": [
+        7,
+        10
+      ],
+      "B03": [
+        11,
+        14
+      ]
+    }
+  },
+  "units": {
+    "U001": [
+      "am/is/are、肯定否定、缩略式与自我介绍",
+      13,
+      14
+    ],
+    "U002": [
+      "be 的疑问句、疑问词语序与简答",
+      15,
+      16
+    ],
+    "U010": [
+      "was/were、今昔对照、过去时的问答",
+      31,
+      32
+    ],
+    "U056": [
+      "get 加形容词表示变化",
+      123,
+      124
+    ],
+    "U085": [
+      "look/feel/smell/taste/sound 加形容词",
+      181,
+      182
+    ]
+  },
+  "release": "2026-12-19-v1-全讲与板块回练-65b1cf039b9a",
+  "digest": "65b1cf039b9ab8466a198be5ca2272d32d29230e517a21d3002c76fa2689ea10",
+  "groups": [
+    {
+      "part": 0,
+      "title": "为何要学习主干句型",
+      "goal": "把一句话当作完整的英语陈述句来读，判断有没有谓语动词，并区分说明位置、状态的 be 和已有的实义动词。",
+      "questions": [
+        {
+          "id": "S01-01-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "临时拿掉时间、地点和伴随的细节，读出原课跑步句的主干。",
+          "english": "",
+          "options": [
+            "She likes to run.",
+            "The bakery opens.",
+            "The quiet street leads to the water."
+          ]
+        },
+        {
+          "id": "S01-01-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "新闻例句中，主句做了什么判断？",
+          "english": "",
+          "options": [
+            "The troops left.",
+            "The decisions have imperiled the coalition.",
+            "The party had an election."
+          ]
+        },
+        {
+          "id": "S01-01-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "哪一个动词把女孩和她的身份连起来？",
+          "english": "The girl in the dark blue coat who waited outside the station is my sister.",
+          "options": [
+            "waited",
+            "is",
+            "waited outside"
+          ]
+        },
+        {
+          "id": "S01-01-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "下列哪一项是名词 the boy 的修饰语？",
+          "english": "The boy in the red scarf waved as soon as his sister saw him.",
+          "options": [
+            "waved",
+            "the boy",
+            "in the red scarf"
+          ]
+        },
+        {
+          "id": "S01-01-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "用四个单词写出主干。她喜欢每天早晨沿小街跑步。",
+          "words": [
+            "she / like / run"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-01-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "用五个单词写出主干。穿深蓝外套、昨晚在站外等了很久的女孩是我姐姐。",
+          "words": [
+            "the girl / my sister"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-01-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "保留说明核心事件的三部分，写一个完整短句。那些决定危及了那个联盟。",
+          "words": [
+            "the decisions / have imperilled / the coalition"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-01-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "写出主干。戴红围巾的那个小男孩一看到姐姐就挥了挥手。",
+          "words": [
+            "the little boy / wave（过去）"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-01-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "写出主干。那只戴蓝项圈的小狗当时仍在水边追浪花。",
+          "words": [
+            "the little dog / chase / the waves（过去正在）"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "01",
+      "label": "S01-01",
+      "kind": "lesson",
+      "lecture": "<p>先问「她到底喜欢做什么？如果英文里只留四个词，你留哪四个？」</p>\n<p>每天早晨，趁着街角的面包店刚刚开门、河面上的最后一缕薄雾开始散去，她喜欢迎着和煦的阳光，任微风拂过发梢，沿着那条从老车站一直通往河边的安静小街跑步。</p>\n<blockquote>\n<p>Every morning, just as the bakery on the corner opens its doors and\nthe last of the mist begins to lift from the river, <strong>she likes to\nrun</strong> along the quiet street that leads from the old station to\nthe water, with the warm sun on her face and a gentle breeze in her\nhair.</p>\n</blockquote>\n<p>先读 <strong>She likes to run.</strong>\n再回答「每天什么时候跑」「沿哪条街跑」。沿路和风景告诉我们怎样跑，主干告诉我们她喜欢做什么。原稿还把中文语序逐词排成\n<em>She along the street every morning with the warm sunshine and breeze\nin her face likes to run</em>。把 <strong>she likes to run</strong>\n接在一起，再放回时间、地点和伴随细节，读者就容易抓到英文的重点。</p>\n<p>再读原课的新闻例句。读到 <em>Afghanistan</em>\n先停一下，前面这么长一段都在交代哪两个决定。接着找出 <strong>have\nimperiled</strong>，问「什么危及了什么？」</p>\n<blockquote>\n<p>President Trump’s near-simultaneous <strong>decisions</strong> this\nweek to force a government shutdown over his demand to fund a border\nwall and withdraw American troops from Syria and Afghanistan\n<strong>have imperiled</strong> the fragile Republican\n<strong>coalition</strong>, exacerbating the party’s fears about what\nmay become of his presidency — and its own electoral prospects in\n2020.</p>\n</blockquote>\n<p>只看 <strong>decisions / have imperiled / coalition</strong>\n四个词，就能抓到「决定危及联盟」。补回冠词，读作 <strong>The decisions\nhave imperiled the coalition.</strong>\n再把哪两项决定、哪个联盟、共和党后来担忧什么补回来。遇到生词优先查真正影响主干的\n<strong>imperiled</strong>，先弄清是「危及」还是「帮助」。修饰部分里的\n<strong>exacerbating</strong>\n稍后再查，也能先读懂大意。这样读能理解作者要说的事、减少来回翻译、降低长句的阅读难度。</p>\n<p>把方法迁移到原课的蓝外套长句。</p>\n<blockquote>\n<p>The girl in the dark blue coat who waited outside the station in the\npouring rain for nearly an hour last night, long after the last bus had\nleft and most of the shops across the street had closed for the evening,\nis my sister.</p>\n</blockquote>\n<p>45 个词里找 <strong>waited / had left / had closed /\nis</strong>。<strong>is</strong> 连接女孩和她的身份，主句读成\n<strong>The girl is my sister.</strong> <strong>waited</strong>\n交代女孩做什么，<strong>had left</strong> 和 <strong>had closed</strong>\n提供时间背景。把 <strong>in the dark blue coat</strong>\n放回主语，说明是哪一个女孩。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>五种主干句型</th>\n<th>简例</th>\n<th>找到主语和谓语之后看什么</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>主系表</td>\n<td>The soup is cold.</td>\n<td>cold 描述主语</td>\n</tr>\n<tr class=\"even\">\n<td>主谓</td>\n<td>Birds fly.</td>\n<td>主语和谓语已经说完整</td>\n</tr>\n<tr class=\"odd\">\n<td>主谓宾</td>\n<td>I love you.</td>\n<td>you 是 love 的对象</td>\n</tr>\n<tr class=\"even\">\n<td>主谓双宾</td>\n<td>She gave me a book.</td>\n<td>me 是接收者，a book 是所给的东西</td>\n</tr>\n<tr class=\"odd\">\n<td>主谓宾补</td>\n<td>They made me captain.</td>\n<td>captain 说明宾语 me 的身份</td>\n</tr>\n</tbody>\n</table></div>\n",
+      "lecture_source": "审阅稿 00 · 原分节 01"
+    },
+    {
+      "part": 0,
+      "title": "中英差异与谓语动词",
+      "goal": "把一句话当作完整的英语陈述句来读，判断有没有谓语动词，并区分说明位置、状态的 be 和已有的实义动词。",
+      "questions": [
+        {
+          "id": "S01-02-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "把选项都当作完整陈述句，哪一句缺少谓语动词？",
+          "english": "",
+          "options": [
+            "I like music.",
+            "You very beautiful.",
+            "She works here."
+          ]
+        },
+        {
+          "id": "S01-02-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "要说「你在北京」，哪一句完整？",
+          "english": "",
+          "options": [
+            "You in Beijing.",
+            "You are Beijing.",
+            "You are in Beijing."
+          ]
+        },
+        {
+          "id": "S01-02-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "哪个词在句中承担谓语动词的工作？",
+          "english": "My brother loves dogs.",
+          "options": [
+            "loves",
+            "my brother",
+            "dogs"
+          ]
+        },
+        {
+          "id": "S01-02-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "very beautiful 中的 very 是什么词类？",
+          "english": "",
+          "options": [
+            "副词",
+            "谓语动词",
+            "名词"
+          ]
+        },
+        {
+          "id": "S01-02-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "你很漂亮。",
+          "words": [
+            "very /  beautiful"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-02-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "你在北京。",
+          "words": [
+            "Beijing"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-02-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "我的手很冰凉。",
+          "words": [
+            "hand /  cold"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-02-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "补齐这个英语陈述句。你的书在桌上。",
+          "words": [
+            "your book / on the desk"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-02-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "我喜欢音乐。",
+          "words": [
+            "I / like / music"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-02-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "把句子说完整。我的同桌今天很忙。",
+          "words": [
+            "my deskmate / very busy / today"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "02",
+      "label": "S01-02",
+      "kind": "lesson",
+      "lecture": "<p>先把「你很漂亮」「你在北京」当作完整的话来听。中文里，形容性的成分可以直接说明主语的位置或状态。把英文只按字面拼起来，会出现\n<strong>You very beautiful.</strong> 和 <strong>You in Beijing.</strong>\n两种缺谓语动词的说法。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>中文</th>\n<th>只按字面拼出的片段</th>\n<th>补足后的英语陈述句</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>你很漂亮。</td>\n<td>You very beautiful.</td>\n<td>You <strong>are</strong> very beautiful.</td>\n</tr>\n<tr class=\"even\">\n<td>你在北京。</td>\n<td>You in Beijing.</td>\n<td>You <strong>are</strong> in Beijing.</td>\n</tr>\n<tr class=\"odd\">\n<td>Jack 在纽约。</td>\n<td>Jack in New York.</td>\n<td>Jack <strong>is</strong> in New York.</td>\n</tr>\n</tbody>\n</table></div>\n<p>看词性，再看成分。<strong>you</strong>\n是人称代词，在这句作主语。<strong>very</strong> 是副词，修饰形容词\n<strong>beautiful</strong>。<strong>in</strong> 是介词，<strong>in\nBeijing</strong>\n整体说明位置。词法问「这个词是哪一类」，句法问「这部分在整句中做什么」。把两者分开，就能看到前两条片段缺的是谓语动词。</p>\n<p>本节针对完整的普通英语陈述句。先圈主语，再找谓语动词。<strong>I like\nmusic.</strong> 里 <strong>like</strong>\n已经作谓语，即使喜欢并非可见的身体动作。对照 <strong>Jack is in New\nYork.</strong> 和 <strong>Jack works in New York.</strong>\n前句说他在哪儿，后句说他在哪儿工作。第二句已经用了\n<strong>works</strong>。</p>\n",
+      "lecture_source": "审阅稿 00② · 原分节 02"
+    },
+    {
+      "part": 0,
+      "title": "系动词的功能与组成",
+      "goal": "把一句话当作完整的英语陈述句来读，判断有没有谓语动词，并区分说明位置、状态的 be 和已有的实义动词。",
+      "questions": [
+        {
+          "id": "S01-03-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "在这句里，哪一项是系动词？",
+          "english": "You are a student.",
+          "options": [
+            "You",
+            "are",
+            "a student"
+          ]
+        },
+        {
+          "id": "S01-03-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "哪一项说明主语的位置？",
+          "english": "Yuan Longping is in Beijing.",
+          "options": [
+            "Yuan Longping",
+            "is",
+            "in Beijing"
+          ]
+        },
+        {
+          "id": "S01-03-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "词典在 be 的这个义项旁写 [L]，提示什么？",
+          "english": "",
+          "options": [
+            "这里作系动词",
+            "这里作地点介词",
+            "这里作名词"
+          ]
+        },
+        {
+          "id": "S01-03-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "只换表语，让句子交代位置。",
+          "english": "You are a student.",
+          "options": [
+            "You are a teacher.",
+            "You are at school.",
+            "You are tired."
+          ]
+        },
+        {
+          "id": "S01-03-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "你是一名学生。",
+          "words": [
+            "student"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-03-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "我来自芝加哥。",
+          "words": [
+            "Chicago"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-03-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "我的名字叫罗伯特。",
+          "words": [
+            "name /  Robert"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-03-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "巴西是一个非常大的国家。",
+          "words": [
+            "Brazil /  very /  big /  country"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-03-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "你准备好了。",
+          "words": [
+            "you / be / ready"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-03-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "只换表语，说「你在学校」。",
+          "words": [
+            "you / be / at school"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "03",
+      "label": "S01-03",
+      "kind": "lesson",
+      "lecture": "<p>当一句话要说明身份、特征、状态或位置，可以用 <strong>主语 + 系动词 +\n表语</strong>。在 <strong>You are a student.</strong>\n中，<strong>You</strong> 是说的那个人，<strong>are</strong>\n是句中的谓语动词，<strong>a student</strong> 说明身份。把末尾换成\n<strong>in Beijing</strong>，同一句型就改为说位置。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>主语</th>\n<th>系动词</th>\n<th>表语</th>\n<th>句意</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>You</td>\n<td>are</td>\n<td>very beautiful</td>\n<td>你很漂亮。</td>\n</tr>\n<tr class=\"even\">\n<td>You</td>\n<td>are</td>\n<td>in Beijing</td>\n<td>你在北京。</td>\n</tr>\n<tr class=\"odd\">\n<td>Yuan Longping</td>\n<td>is</td>\n<td>in Beijing</td>\n<td>袁隆平在北京。原课用这个人名单独演示单数主语。</td>\n</tr>\n<tr class=\"even\">\n<td>You</td>\n<td>are</td>\n<td>a student</td>\n<td>你是一名学生。</td>\n</tr>\n</tbody>\n</table></div>\n<p>说「你很漂亮」「你在北京」时，汉语通常没有与 are\n单独对应的词。说「你是一名学生」时，are\n可译成「是」。先读整句的意思，再考虑中文怎样说自然。词典标注\n<strong>[L]</strong> 或 <strong>linking verb</strong>\n时，查看它作系动词的用法。</p>\n<p><img\nsrc=\"data:image/png;base64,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\"\nalt=\"原课词典截图 be 的系动词标记\" /></p>\n<p>换两个表语当场读。<strong>You are a student.</strong> 先换成\n<strong>You are at school.</strong>，再换成 <strong>You are\nready.</strong> 每次指出说的是身份、位置还是状态。</p>\n",
+      "lecture_source": "审阅稿 01 · 原分节 03"
+    },
+    {
+      "part": 0,
+      "title": "主系表与主谓宾的区别",
+      "goal": "把一句话当作完整的英语陈述句来读，判断有没有谓语动词，并区分说明位置、状态的 be 和已有的实义动词。",
+      "questions": [
+        {
+          "id": "S01-04-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "哪个成分说明 Lily 本人就是歌手？",
+          "english": "Lily is a singer.",
+          "options": [
+            "Lily",
+            "is",
+            "a singer"
+          ]
+        },
+        {
+          "id": "S01-04-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "下面哪一句里的 a singer 是动词的对象？",
+          "english": "",
+          "options": [
+            "Lily knows a singer.",
+            "Lily is a singer.",
+            "Lily became a singer."
+          ]
+        },
+        {
+          "id": "S01-04-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "哪一项说的是「他的位置」？",
+          "english": "Steve is ill. He's in bed.",
+          "options": [
+            "ill",
+            "in bed",
+            "Steve"
+          ]
+        },
+        {
+          "id": "S01-04-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "哪一项是 dislike 的宾语？",
+          "english": "I dislike the car.",
+          "options": [
+            "I",
+            "dislike",
+            "the car"
+          ]
+        },
+        {
+          "id": "S01-04-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "我的名字叫莉萨。",
+          "words": [
+            "name /  Lisa"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-04-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "我父亲是一名医生，我母亲是一名记者。",
+          "words": [
+            "father /  doctor /  mother /  journalist"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-04-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "史蒂夫生病了。他在卧床休息。",
+          "words": [
+            "ill /  bed"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-04-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "我是一名出租车司机，我姐姐是一名护士。",
+          "words": [
+            "taxi driver /  sister /  nurse"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-04-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "她就是一名老师。",
+          "words": [
+            "she / be / a teacher"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-04-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "她喜欢那位老师。",
+          "words": [
+            "she / like / the teacher"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-04-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "Lily 认识一位歌手。",
+          "words": [
+            "Lily / know / a singer"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "04",
+      "label": "S01-04",
+      "kind": "lesson",
+      "lecture": "<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>主语</th>\n<th>动词</th>\n<th>后面的成分</th>\n<th>如何判断</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>I</td>\n<td>love</td>\n<td>you</td>\n<td>you 是 love 涉及的对象，作宾语</td>\n</tr>\n<tr class=\"even\">\n<td>I</td>\n<td>dislike</td>\n<td>the car</td>\n<td>the car 是 dislike 的对象</td>\n</tr>\n<tr class=\"odd\">\n<td>She</td>\n<td>is</td>\n<td>a teacher</td>\n<td>a teacher 说明 she 本人是谁</td>\n</tr>\n<tr class=\"even\">\n<td>She</td>\n<td>likes</td>\n<td>the teacher</td>\n<td>the teacher 是她喜欢的对象</td>\n</tr>\n<tr class=\"odd\">\n<td>Lily</td>\n<td>is / knows</td>\n<td>a singer</td>\n<td>is 后说 Lily 就是歌手。knows 后说她认识一位歌手</td>\n</tr>\n</tbody>\n</table></div>\n<p>原课用以下几句说明中文怎样译。<strong>My name is Lisa.</strong> 的 is\n可译成「叫」。<strong>Steve is ill. He’s in bed.</strong>\n两句都在说史蒂夫，前句是身体状态，后句是位置。<strong>I am a taxi\ndriver. My sister is a nurse.</strong>\n是两句独立的话，各用自己的主语。职业通常用带冠词的单数名词短语，<strong>a\ntaxi driver</strong>、<strong>a nurse</strong> 整体作表语。</p>\n<p>让学生回答「后面这部分说的是主语本人，还是动词所涉及的对象？」对\n<strong>You are in Beijing.</strong>，可以请学生补充「在北京」告诉了我们\nYou 的什么信息。</p>\n",
+      "lecture_source": "审阅稿 01-a · U001 · 原分节 04"
+    },
+    {
+      "part": 0,
+      "title": "开场精练",
+      "goal": "把一句话当作完整的英语陈述句来读，判断有没有谓语动词，并区分说明位置、状态的 be 和已有的实义动词。",
+      "questions": [
+        {
+          "id": "S01-B01-C01",
+          "display_id": "C01",
+          "type": "choice",
+          "prompt": "要完整表达「Maya 在教室里」，选出合适的一句。",
+          "english": "",
+          "options": [
+            "Maya in the classroom.",
+            "Maya is in the classroom.",
+            "Maya is the classroom."
+          ]
+        },
+        {
+          "id": "S01-B01-C02",
+          "display_id": "C02",
+          "type": "write",
+          "prompt": "我喜欢猫。",
+          "words": [
+            "I / like / cats"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "B01W",
+      "label": "S01-B01 开场精练",
+      "kind": "lesson",
+      "lesson_ids": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    {
+      "part": 0,
+      "title": "板块回练",
+      "goal": "把一句话当作完整的英语陈述句来读，判断有没有谓语动词，并区分说明位置、状态的 be 和已有的实义动词。",
+      "questions": [
+        {
+          "id": "S01-B01-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "要完整表达「Jack 在纽约」，哪一句可以用？",
+          "english": "",
+          "options": [
+            "Jack in New York.",
+            "Jack is New York.",
+            "Jack is in New York."
+          ]
+        },
+        {
+          "id": "S01-B01-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "「我喜欢音乐。」哪个词作谓语动词？",
+          "english": "I like music.",
+          "options": [
+            "like",
+            "I",
+            "music"
+          ]
+        },
+        {
+          "id": "S01-B01-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "要说「这些书在桌上」，选完整句。",
+          "english": "",
+          "options": [
+            "These books on the desk.",
+            "These books are on the desk.",
+            "These books is on the desk."
+          ]
+        },
+        {
+          "id": "S01-B01-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "暂时略去修饰 the boy 的细节。哪个词是主句的谓语动词？",
+          "english": "The boy in the red hat is my cousin.",
+          "options": [
+            "hat",
+            "the boy",
+            "is"
+          ]
+        },
+        {
+          "id": "S01-B01-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "要说「我妈妈是一名护士」，哪一句完整？",
+          "english": "",
+          "options": [
+            "My mother a nurse.",
+            "My mother is a nurse.",
+            "My mother are a nurse."
+          ]
+        },
+        {
+          "id": "S01-B01-06",
+          "display_id": "06",
+          "type": "choice",
+          "prompt": "哪一句已经有合适的谓语动词？",
+          "english": "",
+          "options": [
+            "Ben works in Beijing.",
+            "Ben very busy.",
+            "Ben at the office."
+          ]
+        },
+        {
+          "id": "S01-B01-RC-07",
+          "display_id": "07",
+          "type": "choice",
+          "prompt": "哪一句的谓语已经由实义动词承担？",
+          "english": "",
+          "options": [
+            "I like the new song.",
+            "I very tired.",
+            "I near the station."
+          ]
+        },
+        {
+          "id": "S01-B01-RC-08",
+          "display_id": "08",
+          "type": "choice",
+          "prompt": "在长句中找出主干。",
+          "english": "The woman who helped the visitors is our English teacher.",
+          "options": [
+            "The visitors helped the woman.",
+            "The woman is our English teacher.",
+            "The woman helped the English teacher."
+          ]
+        },
+        {
+          "id": "S01-B01-RC-09",
+          "display_id": "09",
+          "type": "choice",
+          "prompt": "「他是一名医生。」哪项说的是他的身份？",
+          "english": "He is a doctor.",
+          "options": [
+            "He",
+            "is",
+            "a doctor"
+          ]
+        },
+        {
+          "id": "S01-B01-RC-10",
+          "display_id": "10",
+          "type": "choice",
+          "prompt": "要完整表达「我们在教室里」，选合适的一句。",
+          "english": "",
+          "options": [
+            "We are in the classroom.",
+            "We in the classroom.",
+            "We are the classroom."
+          ]
+        },
+        {
+          "id": "S01-B01-RC-11",
+          "display_id": "11",
+          "type": "choice",
+          "prompt": "在哪一句中 the teacher 是宾语？",
+          "english": "",
+          "options": [
+            "She is the teacher.",
+            "She knows the teacher.",
+            "She was the teacher."
+          ]
+        },
+        {
+          "id": "S01-B01-RC-12",
+          "display_id": "12",
+          "type": "choice",
+          "prompt": "句中 very 的作用是什么？",
+          "english": "You are very beautiful.",
+          "options": [
+            "充当主句谓语",
+            "说明时间",
+            "修饰 beautiful"
+          ]
+        },
+        {
+          "id": "S01-B01-07",
+          "display_id": "13",
+          "type": "write",
+          "prompt": "Maya 现在在北京。",
+          "words": [
+            "Maya / in Beijing / now"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B01-08",
+          "display_id": "14",
+          "type": "write",
+          "prompt": "这些钥匙在桌上。",
+          "words": [
+            "these keys / on the table"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B01-09",
+          "display_id": "15",
+          "type": "write",
+          "prompt": "我哥哥喜欢狗。",
+          "words": [
+            "my brother / like / dogs"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B01-10",
+          "display_id": "16",
+          "type": "write",
+          "prompt": "我在深圳工作。",
+          "words": [
+            "I / work / in Shenzhen"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B01-11",
+          "display_id": "17",
+          "type": "write",
+          "prompt": "我现在很累。",
+          "words": [
+            "I / very tired / now"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B01-12",
+          "display_id": "18",
+          "type": "write",
+          "prompt": "穿蓝色外套的那个女孩是我姐姐。",
+          "words": [
+            "the girl / in the blue coat / my older sister"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B01-RW-19",
+          "display_id": "19",
+          "type": "write",
+          "prompt": "我是美国人。",
+          "words": [
+            "American"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B01-RW-20",
+          "display_id": "20",
+          "type": "write",
+          "prompt": "我是一名园丁。",
+          "words": [
+            "gardener"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B01-RW-21",
+          "display_id": "21",
+          "type": "write",
+          "prompt": "她生气了。",
+          "words": [
+            "angry"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B01-RW-22",
+          "display_id": "22",
+          "type": "write",
+          "prompt": "「我姐姐在办公室。」",
+          "words": [
+            "my older sister / at the office"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B01-RW-23",
+          "display_id": "23",
+          "type": "write",
+          "prompt": "「他喜欢那位歌手。」",
+          "words": [
+            "he / like / the singer"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B01-RW-24",
+          "display_id": "24",
+          "type": "write",
+          "prompt": "写出核心短句。「周五一直在图书馆等着我们的那个男孩是我弟弟。」",
+          "words": [
+            "the boy / my younger brother"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "B01",
+      "label": "S01-B01",
+      "kind": "board",
+      "lesson_ids": [
+        "01",
+        "02",
+        "03",
+        "04"
+      ]
+    },
+    {
+      "part": 1,
+      "title": "am is are 和缩略形式",
+      "goal": "先凭时间和主语选择 am、is、are、was 或 were，再辨认 be 后面的身份、特征和位置。",
+      "questions": [
+        {
+          "id": "S01-05-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "现在说「我对艺术感兴趣」，把 be 补足。",
+          "english": "I ___ interested in art.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ]
+        },
+        {
+          "id": "S01-05-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "哪个词要根据主语换成复数搭配？",
+          "english": "This bag is heavy. / These bags ___ heavy.",
+          "options": [
+            "am",
+            "are",
+            "is"
+          ]
+        },
+        {
+          "id": "S01-05-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "选出 I am not rich. 的正确缩略写法。",
+          "english": "",
+          "options": [
+            "I aren't rich.",
+            "I'mn't rich.",
+            "I'm not rich."
+          ]
+        },
+        {
+          "id": "S01-05-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "哪一组在这里表达同一意思？",
+          "english": "",
+          "options": [
+            "He's not ready. / He isn't ready.",
+            "He's ready. / He isn't ready.",
+            "They're ready. / They're not ready."
+          ]
+        },
+        {
+          "id": "S01-05-C-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "选合适的词。看中心词，不看衣服。",
+          "english": "The girls in blue coats ___ my friends.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ]
+        },
+        {
+          "id": "S01-05-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "我没有结婚。",
+          "words": [
+            "married"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "安和我是一对好朋友。",
+          "words": [
+            "good /  friend"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "汤姆对政治不感兴趣。他对音乐感兴趣。",
+          "words": [
+            "interested /  politics /  music"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "那些人不是英国人，他们是澳大利亚人。",
+          "words": [
+            "people /  English /  Australian"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "我不富有。",
+          "words": [
+            "rich"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "这个包很重。",
+          "words": [
+            "bag /  heavy"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "这些包很重。",
+          "words": [
+            "bag /  heavy"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "我和我哥哥是优秀的网球选手。",
+          "words": [
+            "brother /  good /  tennis /  player"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-09",
+          "display_id": "09",
+          "type": "write",
+          "prompt": "艾米莉在家，她的孩子们在学校。",
+          "words": [
+            "Emily /  home /  child /  school"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-10",
+          "display_id": "10",
+          "type": "write",
+          "prompt": "我不饿，但我口渴。",
+          "words": [
+            "hungry /  thirsty"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-11",
+          "display_id": "11",
+          "type": "write",
+          "prompt": "这些椅子并不漂亮，但坐着很舒服。",
+          "words": [
+            "chair /  beautiful /  comfortable"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-12",
+          "display_id": "12",
+          "type": "write",
+          "prompt": "凯瑟琳不在家，她在上班。",
+          "words": [
+            "home /  work"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-13",
+          "display_id": "13",
+          "type": "write",
+          "prompt": "我最喜欢的颜色是黑色和白色。",
+          "words": [
+            "favourite /  colour /  black /  white"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-14",
+          "display_id": "14",
+          "type": "write",
+          "prompt": "她口渴了。",
+          "words": [
+            "thirsty"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-15",
+          "display_id": "15",
+          "type": "write",
+          "prompt": "钻石不便宜。",
+          "words": [
+            "diamond /  cheap"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-16",
+          "display_id": "16",
+          "type": "write",
+          "prompt": "多伦多不在美国。",
+          "words": [
+            "Toronto /  the US"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-17",
+          "display_id": "17",
+          "type": "write",
+          "prompt": "我不累。",
+          "words": [
+            "tired"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-18",
+          "display_id": "18",
+          "type": "write",
+          "prompt": "我游泳游得很好。",
+          "words": [
+            "good /  swimmer"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-19",
+          "display_id": "19",
+          "type": "write",
+          "prompt": "我对足球感兴趣。",
+          "words": [
+            "interested /  football"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05-W-20",
+          "display_id": "20",
+          "type": "write",
+          "prompt": "写出缩略式。「我们准备好了。」请把 We are 缩写。",
+          "words": [
+            "we / be / ready"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "05",
+      "label": "S01-05",
+      "kind": "lesson",
+      "lecture": "<p>先只换包的数量，读 <strong>This bag is heavy. → These bags are\nheavy.</strong> 词 <strong>heavy</strong> 一样，变化来自主语。再读\n<strong>I am not rich.</strong>，检查 not 放在哪个位置。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>主语</th>\n<th>肯定式和缩略式</th>\n<th>否定式和缩略式</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>I</td>\n<td>I am / I’m</td>\n<td>I am not / I’m not</td>\n</tr>\n<tr class=\"even\">\n<td>he、she、it、单数名词短语</td>\n<td>he is / he’s，she is / she’s，it is / it’s</td>\n<td>he is not / he isn’t / he’s not，she、it 同理</td>\n</tr>\n<tr class=\"odd\">\n<td>we、you、they、复数名词短语</td>\n<td>we are / we’re，you are / you’re，they are / they’re</td>\n<td>they are not / they aren’t / they’re not，we、you 同理</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>Ann and I are good friends.</strong> 有两个人。<strong>My\nfavourite colour is blue.</strong> 说一种颜色。<strong>My favourite\nsports are football and swimming.</strong> 说多项运动。<strong>The girl\nin the blue coat is my sister.</strong> 先看完整主语的中心词\n<strong>girl</strong>，再决定用 is。</p>\n<p>教材的自我介绍连着使用 <strong>My name is Lisa. I’m 22. I’m not\nmarried. I’m American. I’m from Chicago. I’m a student. I’m interested\nin art.</strong>\n让学生把姓名、年龄、国籍或职业替换成自己的信息。原书还比较 <strong>Tom\nisn’t interested in politics. He’s interested in music.</strong> 和\n<strong>Those people aren’t English. They’re Australian.</strong></p>\n<p><strong>that’s = that is</strong>。<strong>here’s = here\nis</strong>，例如 <strong>Here’s your key.</strong>\n<strong>there’s</strong> 在 <strong>Look! There’s Chris!</strong>\n中可用于指给对方看 Chris 的位置。下一课再看 <strong>there is a\nbook</strong> 怎样引出某物。</p>\n",
+      "lecture_source": "审阅稿 01-b · U001 · 原分节 05"
+    },
+    {
+      "part": 1,
+      "title": "be 的疑问句与简答",
+      "goal": "先凭时间和主语选择 am、is、are、was 或 were，再辨认 be 后面的身份、特征和位置。",
+      "questions": [
+        {
+          "id": "S01-05Q-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "用完整的名词短语发问。",
+          "english": "Your mother is at home.",
+          "options": [
+            "Is your mother at home?",
+            "Is at home your mother?",
+            "Does your mother is at home?"
+          ]
+        },
+        {
+          "id": "S01-05Q-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "选正确的肯定简答。",
+          "english": "Are you tired?",
+          "options": [
+            "Yes, I'm.",
+            "Yes, I am.",
+            "Yes, I do."
+          ]
+        },
+        {
+          "id": "S01-05Q-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "你想问这些橙子的价格，怎么问？",
+          "english": "",
+          "options": [
+            "How old are these oranges?",
+            "What colour are these oranges?",
+            "How much are these oranges?"
+          ]
+        },
+        {
+          "id": "S01-05Q-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "「你为什么迟到？」哪种语序正确？",
+          "english": "",
+          "options": [
+            "Why are you late?",
+            "Why you are late?",
+            "Why is you late?"
+          ]
+        },
+        {
+          "id": "S01-05Q-C-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "哪一句问相机的位置？",
+          "english": "",
+          "options": [
+            "What is the camera?",
+            "Where's the camera?",
+            "Who is the camera?"
+          ]
+        },
+        {
+          "id": "S01-05Q-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "“我迟到了吗？”“没有，你很准时。”",
+          "words": [
+            "late /  time"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "“你妈妈在家吗？”“不在，她出去了。”",
+          "words": [
+            "mother /  home /  out"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "你的鞋子真好看。是新的吗？",
+          "words": [
+            "shoe /  nice /  new"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "你妈妈在家吗？",
+          "words": [
+            "mother /  home"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "“你的车是什么颜色的？”“是红色的。”",
+          "words": [
+            "colour /  car /  red"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "这些明信片挺好看的。多少钱？",
+          "words": [
+            "postcard /  nice /  much"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "“你累了吗？”“是的，我累了。”",
+          "words": [
+            "tired"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "“你饿吗？”“不，我不饿，但我口渴。”",
+          "words": [
+            "hungry /  thirsty"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-09",
+          "display_id": "09",
+          "type": "write",
+          "prompt": "“相机在哪里？”“在你的包里。”",
+          "words": [
+            "camera /  bag"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-10",
+          "display_id": "10",
+          "type": "write",
+          "prompt": "“琳达来自伦敦吗？”“不，她是美国人。”",
+          "words": [
+            "London /  American"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-11",
+          "display_id": "11",
+          "type": "write",
+          "prompt": "你的工作有趣吗？",
+          "words": [
+            "job /  interesting"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-12",
+          "display_id": "12",
+          "type": "write",
+          "prompt": "今天商店开门营业吗？",
+          "words": [
+            "shop /  open /  today"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-13",
+          "display_id": "13",
+          "type": "write",
+          "prompt": "你对体育运动感兴趣吗？",
+          "words": [
+            "interested /  sport"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-14",
+          "display_id": "14",
+          "type": "write",
+          "prompt": "邮局在这附近吗？",
+          "words": [
+            "post office /  near /  here"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-15",
+          "display_id": "15",
+          "type": "write",
+          "prompt": "你的孩子们在学校上课吗？",
+          "words": [
+            "child /  school"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-16",
+          "display_id": "16",
+          "type": "write",
+          "prompt": "“公交车站在哪里？”“在街道的尽头。”",
+          "words": [
+            "bus stop /  end /  street"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-17",
+          "display_id": "17",
+          "type": "write",
+          "prompt": "“这些橙子多少钱？”“一公斤1.5英镑。”",
+          "words": [
+            "much /  orange /  kilo"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-18",
+          "display_id": "18",
+          "type": "write",
+          "prompt": "“这张照片里的男人是谁？”“那是我父亲。”",
+          "words": [
+            "man /  photograph /  father"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-19",
+          "display_id": "19",
+          "type": "write",
+          "prompt": "“你的新鞋是什么颜色的？”“黑色的。”",
+          "words": [
+            "colour /  new /  shoe /  black"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-20",
+          "display_id": "20",
+          "type": "write",
+          "prompt": "“你多大了？”“我30岁。”",
+          "words": [
+            "old /  30"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-21",
+          "display_id": "21",
+          "type": "write",
+          "prompt": "“你结婚了吗？”“是的，我结婚了。”",
+          "words": [
+            "married"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-22",
+          "display_id": "22",
+          "type": "write",
+          "prompt": "“你口渴吗？”“不，我不渴。”",
+          "words": [
+            "thirsty"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-23",
+          "display_id": "23",
+          "type": "write",
+          "prompt": "“你的手冷吗？”“不，不冷。”",
+          "words": [
+            "hand /  cold"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-05Q-W-24",
+          "display_id": "24",
+          "type": "write",
+          "prompt": "把 Your grandparents are at home. 改成问句。",
+          "words": [
+            "your grandparents / at home"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "05Q",
+      "label": "S01-05Q",
+      "kind": "lesson",
+      "lecture": "<p>普通陈述句变一般疑问句时，把 <strong>am、is、are</strong>\n提到完整主语之前。原书特地把代词和名词短语并排。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>陈述</th>\n<th>提问</th>\n<th>简答示例</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>I am late.</td>\n<td>Am I late?</td>\n<td>No, you aren’t.</td>\n</tr>\n<tr class=\"even\">\n<td>Your mother is at home.</td>\n<td>Is your mother at home?</td>\n<td>No, she isn’t.</td>\n</tr>\n<tr class=\"odd\">\n<td>Your shoes are new.</td>\n<td>Are your shoes new?</td>\n<td>Yes, they are.</td>\n</tr>\n<tr class=\"even\">\n<td>The children are at school.</td>\n<td>Are the children at school?</td>\n<td>Yes, they are.</td>\n</tr>\n</tbody>\n</table></div>\n<p>主语 <strong>your mother</strong> 作为整体放在 is\n后面。<strong>you</strong> 换成问答里的 <strong>I</strong> 时，用\n<strong>Are you tired? — Yes, I am. / No, I’m not.</strong>\n肯定简答最后保留完整的 <strong>am、is、are</strong>。否定简答可缩略，如\n<strong>No, he isn’t.</strong> 或 <strong>No, he’s not.</strong></p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>要问什么</th>\n<th>例句</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>地点、来源</td>\n<td>Where is your mother? Where are you from?</td>\n</tr>\n<tr class=\"even\">\n<td>身份、颜色</td>\n<td>Who’s that man? What colour is your car?</td>\n</tr>\n<tr class=\"odd\">\n<td>年龄、身体、价格</td>\n<td>How old is Joe? How are your parents? How much are these\npostcards?</td>\n</tr>\n<tr class=\"even\">\n<td>原因</td>\n<td>Why is this hotel so expensive?</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>what’s / who’s / how’s / where’s</strong> 可还原为\n<strong>what is / who is / how is / where is</strong>。提问\n<strong>What’s the time?</strong> 时，下一课还会练 <strong>What time is\nit?</strong>\n教材练习有看答案写问题、把散放的词排成问句、根据实际情况作简答。练的时候保留题目的提问目的。</p>\n",
+      "lecture_source": "U002 A–D · 审阅稿 02 例 7"
+    },
+    {
+      "part": 1,
+      "title": "was were 与现在过去对照",
+      "goal": "先凭时间和主语选择 am、is、are、was 或 were，再辨认 be 后面的身份、特征和位置。",
+      "questions": [
+        {
+          "id": "S01-06-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "问「凯特昨天在哪里？」",
+          "english": "Where ___ Kate yesterday?",
+          "options": [
+            "is",
+            "were",
+            "was"
+          ]
+        },
+        {
+          "id": "S01-06-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "选出能同时说清去年和现在的一组。",
+          "english": "Last year Rachel ___ 22, so she ___ 23 now.",
+          "options": [
+            "was / is",
+            "is / was",
+            "were / are"
+          ]
+        },
+        {
+          "id": "S01-06-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "选出合适的否定。",
+          "english": "They ___ here last Sunday.",
+          "options": [
+            "isn't",
+            "weren't",
+            "aren't"
+          ]
+        },
+        {
+          "id": "S01-06-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "用肯定简答回应。",
+          "english": "Was Ted at work yesterday?",
+          "options": [
+            "Yes, he is.",
+            "Yes, he did.",
+            "Yes, he was."
+          ]
+        },
+        {
+          "id": "S01-06-C-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "你昨天迟到了。哪一句符合时间和主语？",
+          "english": "",
+          "options": [
+            "You were late yesterday.",
+            "You was late yesterday.",
+            "You are late yesterday."
+          ]
+        },
+        {
+          "id": "S01-06-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "罗伯特现在正在上班。",
+          "words": [
+            "work /  now"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "昨晚午夜时，他不在上班。",
+          "words": [
+            "midnight /  last night /  work"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "他睡着了。",
+          "words": [
+            "asleep"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "昨天凯特在哪里？",
+          "words": [
+            "Kate /  yesterday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "你昨天迟到了。",
+          "words": [
+            "late /  yesterday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "上周日他们不在这里。",
+          "words": [
+            "here /  last Sunday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "去年雷切尔22岁，所以她现在23岁。",
+          "words": [
+            "last year /  22 /  23 /  now"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "我小时候很怕狗。",
+          "words": [
+            "child /  afraid /  dog"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-09",
+          "display_id": "09",
+          "type": "write",
+          "prompt": "旅途结束后我们很饿，但并不累。",
+          "words": [
+            "hungry /  journey /  tired"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-10",
+          "display_id": "10",
+          "type": "write",
+          "prompt": "这家酒店很舒适，但并不贵。",
+          "words": [
+            "hotel /  comfortable /  expensive"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-11",
+          "display_id": "11",
+          "type": "write",
+          "prompt": "你度假时天气好吗？",
+          "words": [
+            "weather /  nice /  holiday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-12",
+          "display_id": "12",
+          "type": "write",
+          "prompt": "你今天早上为什么迟到了？",
+          "words": [
+            "late /  this morning"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-13",
+          "display_id": "13",
+          "type": "write",
+          "prompt": "“你迟到了吗？”“没有，我没迟到。”",
+          "words": [
+            "late"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-14",
+          "display_id": "14",
+          "type": "write",
+          "prompt": "“苏和史蒂夫参加聚会了吗？”“没有，他们没去。”",
+          "words": [
+            "Sue /  Steve /  party"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-15",
+          "display_id": "15",
+          "type": "write",
+          "prompt": "杰克和凯特当时在电影院。",
+          "words": [
+            "Jack /  Kate /  cinema"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-16",
+          "display_id": "16",
+          "type": "write",
+          "prompt": "苏当时在火车站。",
+          "words": [
+            "Sue /  station"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-17",
+          "display_id": "17",
+          "type": "write",
+          "prompt": "本当时在海滩上。",
+          "words": [
+            "Ben /  beach"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-18",
+          "display_id": "18",
+          "type": "write",
+          "prompt": "上周五上午11点你在哪里？",
+          "words": [
+            "11 o'clock /  last Friday morning"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-19",
+          "display_id": "19",
+          "type": "write",
+          "prompt": "“孩子们在哪里？”“我不知道。几分钟前他们还在这里。”",
+          "words": [
+            "child /  know /  here /  few minutes ago"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-20",
+          "display_id": "20",
+          "type": "write",
+          "prompt": "我们对那家酒店不满意。我们的房间很小，而且不干净。",
+          "words": [
+            "happy /  hotel /  room /  very /  small /  clean"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-21",
+          "display_id": "21",
+          "type": "write",
+          "prompt": "昨天是公共假日，所以银行都关门了。它们今天营业。",
+          "words": [
+            "yesterday /  public holiday /  bank /  closed /  open /  today"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-22",
+          "display_id": "22",
+          "type": "write",
+          "prompt": "你昨晚不在家。你去哪儿了？",
+          "words": [
+            "home /  last night"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-23",
+          "display_id": "23",
+          "type": "write",
+          "prompt": "“你的新相机多少钱买的？”“60英镑。”",
+          "words": [
+            "much /  new /  camera /  sixty pounds"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-06-W-24",
+          "display_id": "24",
+          "type": "write",
+          "prompt": "用过去式改写 They are busy now.，把 now 换成 yesterday。",
+          "words": [
+            "they / busy / yesterday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "06",
+      "label": "S01-06",
+      "kind": "lesson",
+      "lecture": "<p>先看原课 Robert 的两幅图。现在八点，他在上班 <strong>Robert is at\nwork now.</strong> 昨晚午夜 <strong>He wasn’t at work. He was in bed. He\nwas asleep.</strong> 图里的人相同，时间不同。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>现在</th>\n<th>过去</th>\n<th>过去的否定</th>\n<th>过去的提问</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>I am / she is / the room is</td>\n<td>I was / she was / the room was</td>\n<td>was not / wasn’t</td>\n<td>Was she …?</td>\n</tr>\n<tr class=\"even\">\n<td>you are / they are / the rooms are</td>\n<td>you were / they were / the rooms were</td>\n<td>were not / weren’t</td>\n<td>Were they …?</td>\n</tr>\n</tbody>\n</table></div>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>对照</th>\n<th>观察</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>I am tired now. / I was tired last night.</td>\n<td>只换时间</td>\n</tr>\n<tr class=\"even\">\n<td>You are late now. / You were late yesterday.</td>\n<td>you 的过去式用 were</td>\n</tr>\n<tr class=\"odd\">\n<td>They aren’t here now. / They weren’t here last Sunday.</td>\n<td>保留否定，换成过去式</td>\n</tr>\n<tr class=\"even\">\n<td>Where is Kate now? / Where was Kate yesterday?</td>\n<td>疑问词的顺序保留，be 换时间</td>\n</tr>\n<tr class=\"odd\">\n<td>Last year Rachel was 22, so she is 23 now.</td>\n<td>同一句可以有过去与现在</td>\n</tr>\n<tr class=\"even\">\n<td>Were you late? — No, I wasn’t. / Was Ted at work yesterday? — Yes,\nhe was.</td>\n<td>用问句对应的过去式简答</td>\n</tr>\n</tbody>\n</table></div>\n<p>原课 <strong>When I was a child, I was afraid of dogs.</strong> 里的\nwhen 从句只是时间背景。读出主句 <strong>I was afraid of\ndogs.</strong>，圈出整个 <strong>afraid of dogs</strong>。</p>\n",
+      "lecture_source": "审阅稿 02 例 8 · U010 · 原分节 06"
+    },
+    {
+      "part": 1,
+      "title": "三种常见表语与整块判断",
+      "goal": "先凭时间和主语选择 am、is、are、was 或 were，再辨认 be 后面的身份、特征和位置。",
+      "questions": [
+        {
+          "id": "S01-07-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "选出整个表语。",
+          "english": "He is at work.",
+          "options": [
+            "at work",
+            "work",
+            "is at work"
+          ]
+        },
+        {
+          "id": "S01-07-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "哪一项是名词短语作表语？",
+          "english": "He is a doctor. / He is very tired. / He is at work.",
+          "options": [
+            "very tired",
+            "a doctor",
+            "at work"
+          ]
+        },
+        {
+          "id": "S01-07-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "哪一段是完整的表语？",
+          "english": "You are very beautiful.",
+          "options": [
+            "very",
+            "beautiful",
+            "very beautiful"
+          ]
+        },
+        {
+          "id": "S01-07-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "哪一处说明女孩现在的位置？",
+          "english": "The girl in the blue coat is in the classroom.",
+          "options": [
+            "in the classroom",
+            "in the blue coat",
+            "the girl"
+          ]
+        },
+        {
+          "id": "S01-07-C-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "哪一项是 not 之后的表语？",
+          "english": "I'm not hungry.",
+          "options": [
+            "not hungry",
+            "hungry",
+            "I'm not"
+          ]
+        },
+        {
+          "id": "S01-07-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "我是一名学生。",
+          "words": [
+            "student"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-07-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "我最喜欢的颜色是蓝色。",
+          "words": [
+            "favourite /  colour /  blue"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-07-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "我最喜欢的运动是足球和游泳。",
+          "words": [
+            "favourite /  sport /  football /  swim"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-07-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "我对艺术感兴趣。",
+          "words": [
+            "interested /  art"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-07-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "我母亲是一位非常保守的女性。",
+          "words": [
+            "mother /  very /  old-fashioned /  woman"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-07-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "你的钥匙在桌子上。",
+          "words": [
+            "key /  table"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-07-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "我很累，但我不饿。",
+          "words": [
+            "tired /  hungry"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-07-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "托马斯先生是一位年纪很大的老人。他98岁了。",
+          "words": [
+            "old /  man /  98"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-07-W-09",
+          "display_id": "09",
+          "type": "write",
+          "prompt": "我来自澳大利亚。",
+          "words": [
+            "Australia"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-07-W-10",
+          "display_id": "10",
+          "type": "write",
+          "prompt": "我对植物很感兴趣。",
+          "words": [
+            "interested /  plant"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-07-W-11",
+          "display_id": "11",
+          "type": "write",
+          "prompt": "固定 We are，说「我们在教室里」。",
+          "words": [
+            "we / be / in the classroom"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-07-W-12",
+          "display_id": "12",
+          "type": "write",
+          "prompt": "说「他非常累」。",
+          "words": [
+            "he / be / very tired"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "07",
+      "label": "S01-07",
+      "kind": "lesson",
+      "lecture": "<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>形式</th>\n<th>原课例句</th>\n<th>应圈出的整块</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>形容词或形容词短语</td>\n<td>You are very beautiful.</td>\n<td>very beautiful</td>\n</tr>\n<tr class=\"even\">\n<td>名词或名词短语</td>\n<td>You are a student.</td>\n<td>a student</td>\n</tr>\n<tr class=\"odd\">\n<td>介词短语</td>\n<td>You are in Beijing.</td>\n<td>in Beijing</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>very</strong> 在 <strong>very beautiful</strong> 内部修饰\n<strong>beautiful</strong>，整块说明主语。<strong>a</strong> 是\n<strong>a student</strong> 的一部分。<strong>in</strong> 和\n<strong>Beijing</strong> 连起来告诉我们位置。讲义还用了 <strong>I’m\ntired, but I’m not hungry.</strong>、<strong>My father is a doctor and\nmy mother is a journalist.</strong>、<strong>Your keys are on the\ntable.</strong>。分句各自找主语和动词。<strong>Is your mother at\nhome?</strong> 的 is 到了句首，<strong>at home</strong>\n仍说母亲的位置。</p>\n<p>对照 <strong>The girl in the blue coat is in the classroom.</strong>\n<strong>in the blue coat</strong> 修饰 girl，<strong>in the\nclassroom</strong>\n才是句子交代的位置。在运输地点、职业或国籍的练习里，写完可问「说的是谁？关于谁交代了什么？」</p>\n",
+      "lecture_source": "审阅稿 02 · U001、U002、U010 · 原分节 07"
+    },
+    {
+      "part": 1,
+      "title": "基础回练与纠错",
+      "goal": "先凭时间和主语选择 am、is、are、was 或 were，再辨认 be 后面的身份、特征和位置。",
+      "questions": [
+        {
+          "id": "S01-08-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "选出完整表达「她喜欢音乐」的一句。",
+          "english": "",
+          "options": [
+            "She is like music.",
+            "She likes music.",
+            "She like music."
+          ]
+        },
+        {
+          "id": "S01-08-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "哪一句已经正确？",
+          "english": "",
+          "options": [
+            "Emily at home.",
+            "These bags is heavy.",
+            "Those people aren't English."
+          ]
+        },
+        {
+          "id": "S01-08-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "把错误句子改对。",
+          "english": "He is doctor.",
+          "options": [
+            "He is a doctor.",
+            "He a doctor.",
+            "He is doctors."
+          ]
+        },
+        {
+          "id": "S01-08-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "哪一句正确用了过去式？",
+          "english": "",
+          "options": [
+            "The students are tired yesterday.",
+            "The students were tired yesterday.",
+            "The students was tired yesterday."
+          ]
+        },
+        {
+          "id": "S01-08-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "纠错并写完整句。These bags is heavy.",
+          "words": [
+            "these bags / heavy"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-08-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "纠错并写完整句。My sister very tired.",
+          "words": [
+            "my sister / very tired"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-08-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "纠错并写完整句。The student were tired yesterday.",
+          "words": [
+            "the student / tired / yesterday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-08-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "纠错并写完整句。They are like music.",
+          "words": [
+            "they / like / music"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-08-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "纠错并写完整句。Are new your shoes?",
+          "words": [
+            "your shoes / new"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "08",
+      "label": "S01-08",
+      "kind": "lesson",
+      "lecture": "<p>原笔记的小结有两项。第一项是把英文陈述句所需的谓语动词补齐，如\n<strong>You are very beautiful.</strong>\n第二项是交代主语的身份、状态、特征或位置，如 <strong>You are in\nBeijing.</strong>。</p>\n<p>用原分节里的三句话核对。<strong>She is a student.</strong>\n说身份。<strong>She is tired.</strong> 说状态。<strong>She likes\nmusic.</strong>\n说她喜欢的东西。先找主语和现有动词，再看后项的用途，最后核对时间、人称和数。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>易错写法</th>\n<th>看哪里</th>\n<th>改写</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>Jack in New York.</td>\n<td>缺谓语动词</td>\n<td>Jack is in New York.</td>\n</tr>\n<tr class=\"even\">\n<td>My brother is likes music.</td>\n<td>likes 已作谓语</td>\n<td>My brother likes music.</td>\n</tr>\n<tr class=\"odd\">\n<td>These bags is heavy.</td>\n<td>主语是 bags</td>\n<td>These bags are heavy.</td>\n</tr>\n<tr class=\"even\">\n<td>The student were tired yesterday.</td>\n<td>单数，过去</td>\n<td>The student was tired yesterday.</td>\n</tr>\n<tr class=\"odd\">\n<td>He is doctor.</td>\n<td>身份是一个可数名词短语</td>\n<td>He is a doctor.</td>\n</tr>\n<tr class=\"even\">\n<td>Is at home your mother?</td>\n<td>be 后先接完整主语</td>\n<td>Is your mother at home?</td>\n</tr>\n</tbody>\n</table></div>\n",
+      "lecture_source": "审阅稿 Part 1 小结 · 原分节 08"
+    },
+    {
+      "part": 1,
+      "title": "开场精练",
+      "goal": "先凭时间和主语选择 am、is、are、was 或 were，再辨认 be 后面的身份、特征和位置。",
+      "questions": [
+        {
+          "id": "S01-B02-C01",
+          "display_id": "C01",
+          "type": "choice",
+          "prompt": "「这些盒子昨天是空的。」选出合适的 be。",
+          "english": "These boxes ___ empty yesterday.",
+          "options": [
+            "was",
+            "are",
+            "were"
+          ]
+        },
+        {
+          "id": "S01-B02-C02",
+          "display_id": "C02",
+          "type": "write",
+          "prompt": "我现在在家。",
+          "words": [
+            "I / be / at home / now"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "B02W",
+      "label": "S01-B02 开场精练",
+      "kind": "lesson",
+      "lesson_ids": [
+        "05",
+        "05Q",
+        "06",
+        "07",
+        "08"
+      ]
+    },
+    {
+      "part": 1,
+      "title": "板块回练",
+      "goal": "先凭时间和主语选择 am、is、are、was 或 were，再辨认 be 后面的身份、特征和位置。",
+      "questions": [
+        {
+          "id": "S01-B02-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "「我现在准备好了。」选合适的 be。",
+          "english": "I ___ ready now.",
+          "options": [
+            "is",
+            "am",
+            "are"
+          ]
+        },
+        {
+          "id": "S01-B02-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "「这家商店昨天很忙。」选合适的 be。",
+          "english": "The shop ___ very busy yesterday.",
+          "options": [
+            "was",
+            "is",
+            "were"
+          ]
+        },
+        {
+          "id": "S01-B02-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "换成「这些包很重」，选正确的句子。",
+          "english": "",
+          "options": [
+            "These bags is heavy.",
+            "These bags heavy.",
+            "These bags are heavy."
+          ]
+        },
+        {
+          "id": "S01-B02-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "画出整个表语，应该选哪一段？",
+          "english": "Lina is very tired.",
+          "options": [
+            "very",
+            "very tired",
+            "is very tired"
+          ]
+        },
+        {
+          "id": "S01-B02-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "哪一句里 be 后面的内容说明主语的身份？",
+          "english": "",
+          "options": [
+            "Ken is a cook.",
+            "Ken is in the kitchen.",
+            "Ken is tired."
+          ]
+        },
+        {
+          "id": "S01-B02-06",
+          "display_id": "06",
+          "type": "choice",
+          "prompt": "「你昨天在学校。」选出合适的 be。",
+          "english": "You ___ at school yesterday.",
+          "options": [
+            "are",
+            "was",
+            "were"
+          ]
+        },
+        {
+          "id": "S01-B02-RC-07",
+          "display_id": "07",
+          "type": "choice",
+          "prompt": "选出「我还没准备好」的正确缩略写法。",
+          "english": "",
+          "options": [
+            "I aren't ready.",
+            "I'm not ready.",
+            "I'mn't ready."
+          ]
+        },
+        {
+          "id": "S01-B02-RC-08",
+          "display_id": "08",
+          "type": "choice",
+          "prompt": "哪一句问的是价格？",
+          "english": "",
+          "options": [
+            "How much are the postcards?",
+            "How old are the postcards?",
+            "Where are the postcards?"
+          ]
+        },
+        {
+          "id": "S01-B02-RC-09",
+          "display_id": "09",
+          "type": "choice",
+          "prompt": "选出正确的简答。",
+          "english": "Are the shops open today?",
+          "options": [
+            "Yes, they do.",
+            "Yes, they're.",
+            "Yes, they are."
+          ]
+        },
+        {
+          "id": "S01-B02-RC-10",
+          "display_id": "10",
+          "type": "choice",
+          "prompt": "根据语境选择正确的顺序。",
+          "english": "My hands ___ cold now, but they ___ warm an hour ago.",
+          "options": [
+            "are / were",
+            "were / are",
+            "is / was"
+          ]
+        },
+        {
+          "id": "S01-B02-RC-11",
+          "display_id": "11",
+          "type": "choice",
+          "prompt": "哪一项是完整的地点表语？",
+          "english": "The keys are on the desk.",
+          "options": [
+            "the keys",
+            "on the desk",
+            "the desk"
+          ]
+        },
+        {
+          "id": "S01-B02-RC-12",
+          "display_id": "12",
+          "type": "choice",
+          "prompt": "选「为什么你昨天不在家？」",
+          "english": "___ at home yesterday?",
+          "options": [
+            "Why are you not",
+            "Why was you not",
+            "Why weren't you"
+          ]
+        },
+        {
+          "id": "S01-B02-07",
+          "display_id": "13",
+          "type": "write",
+          "prompt": "我是这个班的新学生。",
+          "words": [
+            "I / be / a new student / in this class"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B02-08",
+          "display_id": "14",
+          "type": "write",
+          "prompt": "这个房间很安静。",
+          "words": [
+            "this room / be / very quiet"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B02-09",
+          "display_id": "15",
+          "type": "write",
+          "prompt": "我们的书在书包里。",
+          "words": [
+            "our books / be / in the schoolbag"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B02-10",
+          "display_id": "16",
+          "type": "write",
+          "prompt": "Lily 昨天很开心。",
+          "words": [
+            "Lily / be / very happy / yesterday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B02-11",
+          "display_id": "17",
+          "type": "write",
+          "prompt": "我们昨晚在家。",
+          "words": [
+            "we / be / at home / last night"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B02-12",
+          "display_id": "18",
+          "type": "write",
+          "prompt": "那两把椅子上周在门边。",
+          "words": [
+            "those two chairs / be / by the door / last week"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B02-RW-19",
+          "display_id": "19",
+          "type": "write",
+          "prompt": "简不是老师，她是一名学生。",
+          "words": [
+            "teacher /  student"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B02-RW-20",
+          "display_id": "20",
+          "type": "write",
+          "prompt": "他们很冷。",
+          "words": [
+            "cold"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B02-RW-21",
+          "display_id": "21",
+          "type": "write",
+          "prompt": "“你父母身体好吗？”“他们身体非常好。”",
+          "words": [
+            "parent /  very /  well"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B02-RW-22",
+          "display_id": "22",
+          "type": "write",
+          "prompt": "「今天银行营业吗？」",
+          "words": [
+            "the bank / be / open / today"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B02-RW-23",
+          "display_id": "23",
+          "type": "write",
+          "prompt": "「我们上星期天不在这儿。」",
+          "words": [
+            "we / be / here / last Sunday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B02-RW-24",
+          "display_id": "24",
+          "type": "write",
+          "prompt": "「昨晚那家餐馆很安静。」",
+          "words": [
+            "the restaurant / be / very quiet / last night"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "B02",
+      "label": "S01-B02",
+      "kind": "board",
+      "lesson_ids": [
+        "05",
+        "05Q",
+        "06",
+        "07",
+        "08"
+      ]
+    },
+    {
+      "part": 2,
+      "title": "兼职系动词怎样判断",
+      "goal": "看动词在句中表达什么，判断它后面描述主语的成分是否为表语，并用感官、保持、变化类系动词写句。",
+      "questions": [
+        {
+          "id": "S01-09-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "哪一句中 look 表示看起来？",
+          "english": "",
+          "options": [
+            "They look at the picture.",
+            "They look happy.",
+            "They look for their keys."
+          ]
+        },
+        {
+          "id": "S01-09-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "哪一句的 taste 表示实际品尝的动作？",
+          "english": "",
+          "options": [
+            "The cook tastes the soup.",
+            "The soup tastes salty.",
+            "The juice tastes sweet."
+          ]
+        },
+        {
+          "id": "S01-09-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "在 go blind 里，go 的义项是什么？",
+          "english": "",
+          "options": [
+            "走向某个地点",
+            "使别人看不见",
+            "进入一种状态"
+          ]
+        },
+        {
+          "id": "S01-09-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "后项为形容词且描述主语。选出符合这条分析的一句。",
+          "english": "",
+          "options": [
+            "I dislike the car.",
+            "The child smells the flower.",
+            "The flower smells nice."
+          ]
+        },
+        {
+          "id": "S01-09-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "今天早上我感觉良好，但昨晚我很累。",
+          "words": [
+            "feel /  fine /  this morning /  very /  tired /  last night"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-09-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "你看起来很漂亮。",
+          "words": [
+            "look /  beautiful"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-09-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "她看起来很高兴。",
+          "words": [
+            "she / look / happy"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-09-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "她看向我。",
+          "words": [
+            "she / look / at me"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-09-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "厨师正在品尝汤。",
+          "words": [
+            "the cook / taste / the soup（正在）"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-09-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "他后来失明了。",
+          "words": [
+            "he / go / blind（过去）"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "09",
+      "label": "S01-09",
+      "kind": "lesson",
+      "lecture": "<p>原课对照 <strong>I love you. / I dislike the car.</strong> 和\n<strong>You look beautiful. / I go blind.</strong>\n用逐字翻译法，会把后两句讲成「你看漂亮」「我去瞎」。先看\n<strong>beautiful</strong> 和 <strong>blind</strong>\n都在说明主语，再查词典 <strong>[L]</strong>\n的义项。<strong>look</strong> 在此表示「看起来」，<strong>go</strong>\n在此表示「变得」。</p>\n<p><img\nsrc=\"data:image/png;base64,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\"\nalt=\"原课词典截图 look 的系动词义项\" /></p>\n<p><img\nsrc=\"data:image/png;base64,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\"\nalt=\"原课词典截图 go 的系动词义项\" /></p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>系动词用法</th>\n<th>同一词的另一种用法</th>\n<th>观察后项</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>She looks happy.</td>\n<td>She looks at me.</td>\n<td>happy 描写 she，at me 交代看的对象</td>\n</tr>\n<tr class=\"even\">\n<td>The flower smells nice.</td>\n<td>The child smells the flower.</td>\n<td>nice 是气味，the flower 是闻的对象</td>\n</tr>\n<tr class=\"odd\">\n<td>The soup tastes salty.</td>\n<td>The cook tastes the soup.</td>\n<td>salty 描写汤，the soup 是品尝的对象</td>\n</tr>\n<tr class=\"even\">\n<td>I feel fine this morning.</td>\n<td>She feels the fabric.</td>\n<td>fine 是状态，the fabric 是触摸的对象</td>\n</tr>\n<tr class=\"odd\">\n<td>I go blind.</td>\n<td>I go to school.</td>\n<td>blind 是变化后的状态，to school 表方向</td>\n</tr>\n</tbody>\n</table></div>\n<p>教材 U085 C 把 <strong>He is / feels / looks\ntired.</strong>、<strong>They are / look / sound\nhappy.</strong>、<strong>It is / smells / tastes good.</strong>\n并在一起比较。看后面在描述谁，再选形容词。例如 <strong>The soup tastes\ngood.</strong> 说明汤的味道。原稿的 <strong>I feel fine this morning,\nbut I was very tired last night.</strong> 同时使用 feel 和 was\n来说两个时间的状态。</p>\n",
+      "lecture_source": "审阅稿 05 · U085 C · 原分节 09"
+    },
+    {
+      "part": 2,
+      "title": "感官保持变化及结果",
+      "goal": "看动词在句中表达什么，判断它后面描述主语的成分是否为表语，并用感官、保持、变化类系动词写句。",
+      "questions": [
+        {
+          "id": "S01-10-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "「这汤闻起来很好。」选词。",
+          "english": "The soup smells ___.",
+          "options": [
+            "well",
+            "good",
+            "nicely"
+          ]
+        },
+        {
+          "id": "S01-10-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "请用 get 表示液体在变冷。",
+          "english": "Drink your coffee. It is ___.",
+          "options": [
+            "staying cold",
+            "getting cold",
+            "keeping cold"
+          ]
+        },
+        {
+          "id": "S01-10-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "哪一句说商店保持营业到九点？",
+          "english": "",
+          "options": [
+            "The shop opens at nine.",
+            "The shop becomes open at nine.",
+            "The shop stays open until nine."
+          ]
+        },
+        {
+          "id": "S01-10-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "这里的 prove 表达结果。",
+          "english": "The task proved difficult.",
+          "options": [
+            "任务最后证明很难。",
+            "任务证明了一项主张。",
+            "任务让人变难。"
+          ]
+        },
+        {
+          "id": "S01-10-C-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "哪一组能表达「牛奶变质了」？",
+          "english": "",
+          "options": [
+            "The milk went bad.",
+            "The milk went to the shop.",
+            "The milk got a ticket."
+          ]
+        },
+        {
+          "id": "S01-10-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "「你听起来很累。」",
+          "words": [
+            "you / sound / tired"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-10-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "「我觉得累。」",
+          "words": [
+            "I / feel / tired"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-10-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "「开灯吧。天正在变黑。」",
+          "words": [
+            "turn on / the light / get / dark"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-10-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "「别在雨中出去，你会淋湿的。」",
+          "words": [
+            "go out / rain / get / wet"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-10-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "「我哥哥去年结婚了。」请用 get。",
+          "words": [
+            "my brother / get / married / last year"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-10-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "「事实证明这项任务很难。」",
+          "words": [
+            "the task / prove / difficult（过去）"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-10-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "「结果这条消息是真的。」请用 turn out。",
+          "words": [
+            "the news / turn out / true（过去）"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-10-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "「这个房间一直很安静。」请用 stay。",
+          "words": [
+            "the room / stay / quiet（一般现在时）"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "10",
+      "label": "S01-10",
+      "kind": "lesson",
+      "lecture": "<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>类别</th>\n<th>原讲义中的词</th>\n<th>可直接带学生说的搭配</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>系动词基本用法和判断</td>\n<td>be、seem</td>\n<td>be ready、seem tired</td>\n</tr>\n<tr class=\"even\">\n<td>感官和表象</td>\n<td>look、appear、sound、smell、taste、feel</td>\n<td>look cold、appear calm、sound interesting、smell fresh、taste\nsweet、feel soft</td>\n</tr>\n<tr class=\"odd\">\n<td>保持</td>\n<td>keep、remain、stay</td>\n<td>keep quiet、remain open、stay calm</td>\n</tr>\n<tr class=\"even\">\n<td>变化</td>\n<td>become、grow、get、turn、go</td>\n<td>become a teacher、grow dark、get hungry、turn red、go bad</td>\n</tr>\n<tr class=\"odd\">\n<td>最终证明或结果</td>\n<td>prove、turn out、turn out to be</td>\n<td>prove difficult、turn out well、turn out to be useful</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>The drink stays cold.</strong> 说温度保持低，<strong>The\ndrink gets cold.</strong> 说温度降下来。原稿的 <strong>look\nbeautiful</strong>、<strong>go blind</strong> 放回各自用法中练，再换上\n<strong>turn red</strong>、<strong>grow dark</strong>、<strong>go\nbad</strong>。U056 用 <strong>get + 形容词</strong> 说变化，例子有\n<strong>get hungry、get wet、get lost、get angry、get old、get\nbetter、get married</strong>。对照 <strong>get a\nticket</strong>（取得票）和 <strong>get hungry</strong>（变饿）。</p>\n<p><strong>The task proved difficult.</strong>\n说事实证明任务很难。<strong>She proved the claim.</strong>\n说她证实了这一主张。<strong>The rumour turned out to be true.</strong>\n说结果证明传闻是真的。单独用 <strong>turn out</strong>\n还可说事情进展，<strong>Everything turned out\nwell.</strong>，或说到场，<strong>A lot of people turned out for the\nparade.</strong>。学生先从搭配读懂结果用法。</p>\n",
+      "lecture_source": "审阅稿 05-a · U056、U085 · 原分节 10"
+    },
+    {
+      "part": 2,
+      "title": "从中文独立造句",
+      "goal": "看动词在句中表达什么，判断它后面描述主语的成分是否为表语，并用感官、保持、变化类系动词写句。",
+      "questions": [
+        {
+          "id": "S01-11-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "「她看起来很高兴」选完整句。",
+          "english": "",
+          "options": [
+            "She is look happy.",
+            "She looks happily.",
+            "She looks happy."
+          ]
+        },
+        {
+          "id": "S01-11-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "「穿白衬衫的那两个男孩是我弟弟。」主句的谓语是哪一个？",
+          "english": "The two boys in white shirts are my younger brothers.",
+          "options": [
+            "are",
+            "in",
+            "white shirts"
+          ]
+        },
+        {
+          "id": "S01-11-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "要说「我以前在巴黎」，选出完整主系表。",
+          "english": "",
+          "options": [
+            "I am in Paris last year.",
+            "I was in Paris last year.",
+            "I went Paris last year."
+          ]
+        },
+        {
+          "id": "S01-11-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "哪个说法用感官印象而不是已确定的身份？",
+          "english": "",
+          "options": [
+            "Sonia is a nurse.",
+            "Sonia looks relaxed.",
+            "Sonia likes her job."
+          ]
+        },
+        {
+          "id": "S01-11-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "「穿白衬衫的那两个男孩是我的弟弟。」",
+          "words": [
+            "the two boys / in white shirts / my younger brothers"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-11-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "「昨天我在学校。」",
+          "words": [
+            "I / be / at school / yesterday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-11-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "「过了一会儿，孩子们安静下来了。」请用 get。",
+          "words": [
+            "the children / get / quiet / after a while（过去）"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-11-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "「那件夹克好看。买的时候贵吗？」",
+          "words": [
+            "the jacket / look / nice / be / expensive（过去问）"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-11-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "「那个汤闻起来很好，不过尝起来太咸。」",
+          "words": [
+            "the soup / smell / good / taste / too salty"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "11",
+      "label": "S01-11",
+      "kind": "lesson",
+      "lecture": "<p>先用中文明确是说身份、状态、感官印象或动作对象。接着在 <strong>She is\nhappy. / She looks happy. / She likes music.</strong>\n里选适合的骨架。最后检查三件事。主语是谁，动词形式对不对，后面说明的是主语还是动作对象。</p>\n<p>原课的收束例句 <strong>The two boys in white shirts are my younger\nbrothers.</strong> 把 <strong>in white shirts</strong>\n放在主语中帮助辨认两个人，主句仍是 <strong>The two boys are my younger\nbrothers.</strong>。把两个男孩改为一个，再说一遍并核对\n<strong>is</strong>。练完以后请学生从原句里找回必要的细节，解释为什么要取舍。</p>\n",
+      "lecture_source": "审阅稿 总结第 1、2、6、7 项 · 原分节 11"
+    },
+    {
+      "part": 2,
+      "title": "开场精练",
+      "goal": "看动词在句中表达什么，判断它后面描述主语的成分是否为表语，并用感官、保持、变化类系动词写句。",
+      "questions": [
+        {
+          "id": "S01-B03-C01",
+          "display_id": "C01",
+          "type": "choice",
+          "prompt": "哪一句的 looks 表示「看起来」？",
+          "english": "",
+          "options": [
+            "Lily looks at the photo.",
+            "Lily looks tired.",
+            "Lily looks for her keys."
+          ]
+        },
+        {
+          "id": "S01-B03-C02",
+          "display_id": "C02",
+          "type": "write",
+          "prompt": "这个主意听起来不错。",
+          "words": [
+            "the idea / sound / good"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "B03W",
+      "label": "S01-B03 开场精练",
+      "kind": "lesson",
+      "lesson_ids": [
+        "09",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "part": 2,
+      "title": "板块回练",
+      "goal": "看动词在句中表达什么，判断它后面描述主语的成分是否为表语，并用感官、保持、变化类系动词写句。",
+      "questions": [
+        {
+          "id": "S01-B03-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "「这汤闻起来不错。」选正确的句子。",
+          "english": "",
+          "options": [
+            "The soup is smells good.",
+            "The soup smells well.",
+            "The soup smells good."
+          ]
+        },
+        {
+          "id": "S01-B03-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "哪一句的 look 表示动作「看向」？",
+          "english": "",
+          "options": [
+            "They look at the map.",
+            "They look tired.",
+            "They look happy."
+          ]
+        },
+        {
+          "id": "S01-B03-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "哪一句表达状态保持？",
+          "english": "",
+          "options": [
+            "The sky grows dark.",
+            "The room looks bright.",
+            "The room stays warm."
+          ]
+        },
+        {
+          "id": "S01-B03-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "这棵树的叶子秋天变黄。哪个词的用法与 leaves turn red 相同？",
+          "english": "",
+          "options": [
+            "turn yellow",
+            "turn the page",
+            "turn left"
+          ]
+        },
+        {
+          "id": "S01-B03-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "选出说明 Nia 身份变化的句子。",
+          "english": "",
+          "options": [
+            "Nia seems tired.",
+            "Nia becomes a doctor.",
+            "Nia likes her job."
+          ]
+        },
+        {
+          "id": "S01-B03-06",
+          "display_id": "06",
+          "type": "choice",
+          "prompt": "这个句子里的 sweet 描写谁或什么？",
+          "english": "The juice tastes sweet.",
+          "options": [
+            "喝果汁的人",
+            "taste 这个动作",
+            "the juice"
+          ]
+        },
+        {
+          "id": "S01-B03-RC-07",
+          "display_id": "07",
+          "type": "choice",
+          "prompt": "读两句。哪一句里 taste 是动作？",
+          "english": "",
+          "options": [
+            "The cook tastes the soup.",
+            "The soup tastes sweet.",
+            "The soup tastes strange."
+          ]
+        },
+        {
+          "id": "S01-B03-RC-08",
+          "display_id": "08",
+          "type": "choice",
+          "prompt": "哪一项用 get 说慢慢进入新状态？",
+          "english": "",
+          "options": [
+            "get a letter",
+            "get hungry",
+            "get a taxi"
+          ]
+        },
+        {
+          "id": "S01-B03-RC-09",
+          "display_id": "09",
+          "type": "choice",
+          "prompt": "「在候诊室里保持安静。」选合适的说法。",
+          "english": "",
+          "options": [
+            "Get there quietly.",
+            "Sound quiet.",
+            "Keep quiet in the waiting room."
+          ]
+        },
+        {
+          "id": "S01-B03-RC-10",
+          "display_id": "10",
+          "type": "choice",
+          "prompt": "哪一句里 look 表实际的观察动作？",
+          "english": "",
+          "options": [
+            "She looks at the map.",
+            "She looks a bit tired.",
+            "She looks nervous."
+          ]
+        },
+        {
+          "id": "S01-B03-RC-11",
+          "display_id": "11",
+          "type": "choice",
+          "prompt": "哪一项说明「结果证明有用」？",
+          "english": "",
+          "options": [
+            "The book looked useful in the shop.",
+            "The book turned out to be useful.",
+            "She proved a theorem using the book."
+          ]
+        },
+        {
+          "id": "S01-B03-RC-12",
+          "display_id": "12",
+          "type": "choice",
+          "prompt": "选合适的表语。",
+          "english": "The fish smells ___.",
+          "options": [
+            "nicely",
+            "well",
+            "bad"
+          ]
+        },
+        {
+          "id": "S01-B03-07",
+          "display_id": "13",
+          "type": "write",
+          "prompt": "这条毯子摸起来很软。",
+          "words": [
+            "this blanket / feel / very soft"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B03-08",
+          "display_id": "14",
+          "type": "write",
+          "prompt": "这个消息听起来不错。",
+          "words": [
+            "the news / sound / good"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B03-09",
+          "display_id": "15",
+          "type": "write",
+          "prompt": "这牛奶尝起来有点酸。",
+          "words": [
+            "the milk / taste / a little sour"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B03-10",
+          "display_id": "16",
+          "type": "write",
+          "prompt": "这家商店一直营业到九点。",
+          "words": [
+            "the shop / stay / open / until nine"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B03-11",
+          "display_id": "17",
+          "type": "write",
+          "prompt": "秋天这些叶子变黄。",
+          "words": [
+            "these leaves / turn / yellow / in autumn"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B03-12",
+          "display_id": "18",
+          "type": "write",
+          "prompt": "当时我变得很紧张。",
+          "words": [
+            "I / get / very nervous / then"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B03-RW-19",
+          "display_id": "19",
+          "type": "write",
+          "prompt": "「这个房间慢慢变暗了。」请用 grow。",
+          "words": [
+            "the room / grow / dark（过去）"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B03-RW-20",
+          "display_id": "20",
+          "type": "write",
+          "prompt": "「牛奶变质了。」用 go 的过去式。",
+          "words": [
+            "the milk / go / bad"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B03-RW-21",
+          "display_id": "21",
+          "type": "write",
+          "prompt": "「这件外套看起来不新。」",
+          "words": [
+            "this coat / not look / new"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B03-RW-22",
+          "display_id": "22",
+          "type": "write",
+          "prompt": "「这些袋子看起来不重。」",
+          "words": [
+            "these bags / not look / heavy"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B03-RW-23",
+          "display_id": "23",
+          "type": "write",
+          "prompt": "「没有雨伞，你会淋湿的。」用 get。",
+          "words": [
+            "without an umbrella / you / get / wet"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S01-B03-RW-24",
+          "display_id": "24",
+          "type": "write",
+          "prompt": "「那本书结果证明很有用。」用 turn out。",
+          "words": [
+            "the book / turn out / useful（过去）"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "B03",
+      "label": "S01-B03",
+      "kind": "board",
+      "lesson_ids": [
+        "09",
+        "10",
+        "11"
+      ]
+    }
+  ],
+  "paperFiles": {
+    "board": "data/s01-65b1cf039b9a-board.pdf"
+  }
+}

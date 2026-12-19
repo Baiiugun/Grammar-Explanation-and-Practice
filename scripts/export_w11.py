@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from export_module import PRIVATE, ROOT, canonical, json_file, write_word_seed
+from export_module import PRIVATE, ROOT, canonical, json_file, write_course_seed
 
 
 MIXED = [('ALL', '全部词形', 'ABCDEFG'), ('AB', '名词复数 + 动词三单', 'AB'),
@@ -136,7 +136,7 @@ def main():
     if args.map:
         command.extend(['--map',str(args.map)])
     subprocess.run(command,check=True)
-    write_word_seed(['W11'],PRIVATE/'W11-上线-老师执行.sql')
+    write_course_seed(['W11'],PRIVATE/'W11-上线-老师执行.sql')
 
 if __name__=='__main__':
     main()

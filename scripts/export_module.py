@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 PUBLIC=ROOT/'docs'/'data'
 PRIVATE=ROOT/'部署-老师执行'
-ANSWER_FIELDS={'correct','answer','variants','explanation','target','source','origin_id'}
+ANSWER_FIELDS={'correct','answer','variants','explanation','target','source','origin_id','source_row'}
 
 def canonical(value):
     return json.dumps(value,ensure_ascii=False,separators=(',',':'),sort_keys=True)
@@ -37,7 +37,10 @@ def validate(bank):
     seen=set()
     word_forms=bank.get('format')=='word-forms'
     lexical=bank.get('format')=='lexical'
+    syntax_blocks=bank.get('format')=='syntax-blocks'
+    syntax_sections=bank.get('format')=='syntax-sections'
     for group in bank['groups']:
+        assert re.fullmatch(r'[A-Za-z0-9-]+',group['id'])
         assert group['id'] not in seen
         seen.add(group['id'])
         assert group['questions']
@@ -47,10 +50,13 @@ def validate(bank):
             question_ids.add(q['id'])
             if word_forms:
                 assert q['id']==f'W11-{q["display_id"]}-{"C" if q["type"]=="choice" else "W"}'
-            elif lexical:
+            elif lexical or syntax_sections:
                 assert q['id']==f'{bank["module_id"]}-{q["display_id"]}'
+            elif syntax_blocks:
+                assert q['id'].startswith(bank['module_id']+'-') and q['display_id']
             else:
                 assert q['id'].endswith(f'-{group["id"]}-{i:02}')
+            assert re.fullmatch(r'[A-Za-z0-9-]+',q['id'])
             if q['type']=='choice':
                 assert 0<=q['correct']<len(q['options'])
             else:
@@ -86,11 +92,12 @@ def seed(module,version,digest,bank):
     values.append(f"do $$ begin if (select count(*) from gep_private.groups where module_id={sql_literal(module)} and version={sql_literal(version)}) <> {len(rows)} or (select count(*) from gep_private.questions where module_id={sql_literal(module)} and version={sql_literal(version)}) <> {len(questions)} then raise exception 'Incomplete module seed'; end if; end $$;")
     values.append('commit;\n')
     return '\n'.join(values)
-def write_word_seed(modules, output):
-    """Install word-form grading and existing release seeds atomically."""
+def write_course_seed(modules, output):
+    """Install the current grading functions and release seeds atomically."""
     schema=(ROOT/'supabase'/'01-grammar-platform.sql').read_text()
     grading=schema[schema.index('create or replace function gep_private.word_form_normalize'):schema.index('create or replace function gep_private.feedback')]
     grading+='revoke execute on function gep_private.word_form_normalize(text,text) from public, anon, authenticated;\n'
+    grading+='revoke execute on function gep_private.syntax_sentence_normalize(text,text) from public, anon, authenticated;\n'
     grading+='revoke execute on function gep_private.auto_status(jsonb,jsonb) from public, anon, authenticated;\n'
     bodies=[]
     for module in modules:
@@ -99,6 +106,46 @@ def write_word_seed(modules, output):
         assert body.endswith('commit;')
         bodies.append(comment+body[:-len('commit;')])
     output.write_text('begin;\n'+grading+'\n'.join(bodies)+'commit;\n',encoding='utf-8')
+
+def public_bank(master,module,version,digest):
+    groups=[dict(g,questions=[{k:v for k,v in q.items() if k not in ANSWER_FIELDS} for q in g['questions']]) for g in master['groups']]
+    public={k:v for k,v in master.items() if k not in ('groups','legacy_excluded')}
+    public.update(module_id=module,release=version,digest=digest,groups=groups)
+    return public
+
+def without_lectures(bank):
+    return dict(bank,groups=[{k:v for k,v in g.items() if k!='lecture'} for g in bank['groups']])
+
+def publish_lecture_only(args,master,module):
+    """Keep the installed question release when only its classroom text changes."""
+    catalog=load_catalog(None)
+    item=next(i for i in catalog if i['id']==module and i.get('published'))
+    version=item['release']
+    entry=item['versions'][version]
+    existing=json.loads((ROOT/'docs'/entry['path']).read_text(encoding='utf-8'))
+    candidate=public_bank(master,module,version,entry['digest'])
+    candidate['paperFiles']=existing['paperFiles']
+    assert without_lectures(candidate)==without_lectures(existing), 'Non-lecture public content changed'
+    seed_path=PRIVATE/f'02-{module}-题库.sql'
+    assert seed(module,version,entry['digest'],master)==seed_path.read_text(encoding='utf-8'), 'Private question bank changed'
+    for key,file in [('review',args.review_pdf),('board',args.board_pdf),('lecture',args.lecture_pdf)]:
+        if file:
+            assert file.read_bytes()==(ROOT/'docs'/existing['paperFiles'][key]).read_bytes(), f'{key} PDF changed'
+    supplement=args.supplement or args.source.with_name('全讲课堂补充.json')
+    extra=json.loads(supplement.read_text(encoding='utf-8'))
+    revision=dict(module_id=module,release=version,
+                  source_digest=hashlib.sha256(canonical(master).encode()).hexdigest(),
+                  lectures={g['id']:g.get('lecture','') for g in master['groups']},supplement=extra)
+    content=(json.dumps(revision,ensure_ascii=False,indent=2)+'\n').encode()
+    digest=hashlib.sha256(content).hexdigest()
+    name=f'{module.lower()}-{digest[:12]}-lecture.json'
+    (PUBLIC/name).write_bytes(content)
+    entry['lecture']={'path':'data/'+name,'digest':digest}
+    json_file(PUBLIC/'catalog.json',{'name':'Grammar Explanation and Practice','modules':catalog})
+    json_file(PRIVATE/f'{module}-讲解发布核对.json',dict(module_id=module,version=version,question_digest=entry['digest'],
+                  source_digest=revision['source_digest'],lecture_digest=digest,public_file='data/'+name,
+                  groups=len(master['groups']),questions=sum(len(g['questions']) for g in master['groups'])))
+    print(module,'lecture revision',digest[:12],'retains question release',version)
 
 def main():
     p=argparse.ArgumentParser()
@@ -109,18 +156,21 @@ def main():
     p.add_argument('--board-pdf',type=Path)
     p.add_argument('--lecture-pdf',type=Path)
     p.add_argument('--supplement',type=Path,help='Unnumbered lecture material exported from the same classroom source')
+    p.add_argument('--lecture-only',action='store_true',help='Publish verified lecture-only changes without replacing the installed question release')
     args=p.parse_args()
     module=args.module.upper()
     master=json.loads(args.source.read_text())
     validate(master)
+    if 'module_id' in master:
+        assert master['module_id']==module
+    if args.lecture_only:
+        publish_lecture_only(args,master,module)
+        return
     digest=hashlib.sha256(canonical(master).encode()).hexdigest()
     version=master['version']+'-'+digest[:12]
     PUBLIC.mkdir(parents=True,exist_ok=True);PRIVATE.mkdir(parents=True,exist_ok=True)
-    groups=[]
-    for g in master['groups']:
-        groups.append(dict(g,questions=[{k:v for k,v in q.items() if k not in ANSWER_FIELDS} for q in g['questions']]))
-    public={k:v for k,v in master.items() if k not in ('groups','legacy_excluded')}
-    public.update(module_id=module,release=version,digest=digest,groups=groups)
+    public=public_bank(master,module,version,digest)
+    groups=public['groups']
     stem=module.lower()+'-'+digest[:12]
     pdf={}
     for key,path in [('review',args.review_pdf),('board',args.board_pdf),('lecture',args.lecture_pdf)]:
@@ -149,6 +199,8 @@ def main():
         item.update(format='word-forms',word_form_count=master['wordForms']['total'],rule_count=sum(g['kind']=='lesson' for g in groups))
     elif master.get('format')=='lexical':
         item.update(format='lexical',course_title=master['title'].split(' ',1)[1],question_count=len({q['id'] for g in groups for q in g['questions']}),knowledge_count=sum(g['kind']=='lesson' for g in groups))
+    elif master.get('format') in ('syntax-blocks','syntax-sections'):
+        item.update(format=master['format'],knowledge_count=sum(bool(g.get('lecture')) and g['kind']=='lesson' for g in groups))
     json_file(PUBLIC/'catalog.json',{'name':'Grammar Explanation and Practice','modules':catalog})
     seed_text=seed(module,version,digest,master)
     seed_path=PRIVATE/f'02-{module}-题库.sql';seed_path.write_text(seed_text,encoding='utf-8')

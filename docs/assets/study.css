@@ -37,3 +37,54 @@ body.lexical-course .lexical-content{--top:var(--gep-header-height)}
 .lexical-content .option.wrong:has(input:checked){background:var(--red-soft);border-color:#c99286;color:var(--red)}
 .lexical-content .option.right:has(input:checked) .opt-letter{background:var(--green)}
 .lexical-content .option.wrong:has(input:checked) .opt-letter{background:var(--red)}
+
+/* S01/S03 keep the original continuous, per-block teaching text and source numbers. */
+.syntax-topics{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 0 16px;border-bottom:1px solid var(--line)}
+.syntax-topics a{font-size:14px;font-weight:650}
+.syntax-topic{padding:20px 0;border-bottom:1px solid var(--line);scroll-margin-top:calc(var(--top) + 15px)}
+.syntax-topic:last-child{border:0;padding-bottom:0}
+.syntax-topic h2{margin:0 0 12px}
+.syntax-topic h3{margin:20px 0 6px}
+.syntax-topic p{margin:8px 0 12px;line-height:1.75}
+.syntax-topic blockquote{margin:10px 0 13px;padding:4px 14px;border-left:3px solid #a4bde2;overflow-wrap:anywhere}
+.syntax-topic strong{color:#203e6b}
+.syntax-topic .table-scroll{max-width:100%;overflow:auto;margin:12px 0 15px}
+.syntax-topic img{max-width:min(100%,420px);height:auto}
+.syntax-topic .source{font-size:13px;color:var(--muted)}
+.syntax-topic .practice-action{margin:16px 0 0}
+.q-no.q-no-full{width:auto;min-width:34px;max-width:100%;padding:0 7px;white-space:nowrap}
+.word-chip{max-width:100%;overflow-wrap:anywhere}
+
+/* S02 retains the instructor's colored sentence components, tables and illustrations. */
+.s02-lecture{color:#1f2d40}
+.s02-lecture h4{font-size:1.02em;margin:1.25em 0 .45em}
+.s02-lecture p,.s02-overview p{margin:.6em 0;line-height:1.75}
+.s02-lecture ol,.s02-lecture ul{padding-inline-start:1.5em}
+.s02-lecture .col-ex,.s02-lecture .col-tx{min-width:0}
+.s02-table{max-width:100%;overflow-x:auto;margin:.55em 0 1em}
+.s02-lecture table,.s02-overview table{font-size:.92em;line-height:1.55;margin:.5em 0}
+.s02-overview table{min-width:0}
+.s02-lecture th,.s02-lecture td,.s02-overview th,.s02-overview td{border:1px solid #dce3ed;padding:.5em .58em;text-align:start}
+.s02-lecture th,.s02-overview th{background:#edf2fa;color:#213b62}
+.s02-lecture .col-ex img{margin:.85em 0 .25em;max-width:100%;height:auto}
+.s02-lecture .col-ex table img{margin:0}
+.s02-lecture .cap,.s02-lecture .src,.s02-lecture .rl{color:#53647b;font-size:.87em}
+.s02-lecture .src{padding-inline-start:.35em}
+.s02-lecture .idx{color:#52667e;font-size:.82em;font-weight:700;padding-inline-end:.2em}
+.s02-lecture .s{color:#164eb3}
+.s02-lecture .v,.s02-lecture .wrong{color:#a52c29}
+.s02-lecture .o,.s02-lecture .right{color:#186145}
+.s02-lecture .c{color:#6a288f}
+.s02-lecture .nf{color:#865016}
+.s02-lecture .it{color:#606873}
+.s02-lecture .pn{color:#216866}
+.s02-lecture .key,.s02-lecture .warn{padding:.65em .8em;border-inline-start:3px solid #ac8552;background:#faf6ed;margin-block:.65em}
+.s02-lecture .forms{display:flex;gap:1em;flex-wrap:wrap;margin:.75em 0}
+.s02-lecture .forms span{display:block;font-size:.87em}
+.s02-overview table{margin-top:1em}
+.s02-lecture figure{margin:1em 0}
+.s02-lecture .full table td:first-child{width:2.25em}
+
+.lesson-figure{margin:17px 0 21px;text-align:center}
+.lecture .lesson-figure img{margin:0 auto 8px}
+.lesson-figure .action{min-height:36px}

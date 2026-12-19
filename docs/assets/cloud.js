@@ -14,8 +14,18 @@ export function errorText(error){const msg=String(error?.message||error||'操作
 export function hasBackend(){return Boolean(config.url&&config.anonKey);}
 let catalogPromise;
 export async function getCatalog(){
- if(!catalogPromise)catalogPromise=fetch('data/catalog.json').then(r=>{if(!r.ok)throw Error('课程目录加载失败');return r.json();}).catch(e=>{catalogPromise=null;throw e;});
+ if(!catalogPromise)catalogPromise=fetch('data/catalog.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('课程目录加载失败');return r.json();}).catch(e=>{catalogPromise=null;throw e;});
  return catalogPromise;
+}
+async function verifiedLecture(file){
+ const response=await fetch(file.path);
+ if(!response.ok)throw Error('课堂讲解加载失败');
+ const bytes=await response.arrayBuffer();
+ if(globalThis.crypto?.subtle){
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+   if(hash!==file.digest)throw Error('课堂讲解版本校验失败，请刷新');
+ }
+ return JSON.parse(new TextDecoder().decode(bytes));
 }
 export async function getModule(moduleId,release=null){
  const catalog=await getCatalog(),entry=catalog.modules.find(m=>m.id===moduleId?.toUpperCase()&&m.published);
@@ -26,15 +36,15 @@ export async function getModule(moduleId,release=null){
  if(!response.ok)throw Error('课程内容加载失败');
  const data=await response.json();
  if(data.release!==selected||data.digest!==version.digest)throw Error('课程版本校验失败，请刷新');
- if(version.supplement){
-   const response=await fetch(version.supplement.path);
-   if(!response.ok)throw Error('课堂开场内容加载失败');
-   const bytes=await response.arrayBuffer();
-   if(globalThis.crypto?.subtle){
-     const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-     if(hash!==version.supplement.digest)throw Error('课堂开场内容版本校验失败，请刷新');
-   }
-   data.supplement=JSON.parse(new TextDecoder().decode(bytes));
+ if(version.lecture){
+   const revision=await verifiedLecture(version.lecture);
+   if(revision.module_id!==data.module_id||revision.release!==selected||
+     Object.keys(revision.lectures).length!==data.groups.length||
+     data.groups.some(g=>typeof revision.lectures[g.id]!=='string'))throw Error('课堂讲解与题组不一致，请刷新');
+   for(const group of data.groups)group.lecture=revision.lectures[group.id];
+   data.supplement=revision.supplement;
+ }else if(version.supplement){
+   data.supplement=await verifiedLecture(version.supplement);
  }
  return data;
 }

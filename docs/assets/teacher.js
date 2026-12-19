@@ -1,4 +1,4 @@
-import {escapeHTML as esc,getCatalog,getModule,releaseIsReady,getTeacherSession,loginTeacher,logoutTeacher,rpc,fmtTime,fileStamp,toISODate,groupLink,inviteLink,copyText,downloadBlob,errorText} from './cloud.js';
+import {escapeHTML as esc,getCatalog,getModule,releaseIsReady,getTeacherSession,loginTeacher,logoutTeacher,rpc,fmtTime,fileStamp,toISODate,groupLink,inviteLink,copyText,downloadBlob,errorText} from './cloud.js?v=20261219-syntax';
 import {zipMarkdown} from './zip.js';
 import {isWordForms} from './word-forms.js';
 import {isLexical} from './lexical.js';

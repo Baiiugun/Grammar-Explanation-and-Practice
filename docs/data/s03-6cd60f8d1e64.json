@@ -1,0 +1,3722 @@
+{
+  "module_id": "S03",
+  "title": "S03 存现句与空主语",
+  "version": "2026-12-19-v1-全讲与板块回练",
+  "format": "syntax-blocks",
+  "introduction": "先判断想交代「某处有什么」「某人拥有什么」还是「周围的环境怎样」，再选择 there、it 或有具体指代的主语。",
+  "parts": [
+    {
+      "id": "S03-B01",
+      "title": "存现句与中文里的有",
+      "goal": "分清引出某处的人或物与说明已知事物的位置，按意思选择 there be、have、be 或 with。"
+    },
+    {
+      "id": "S03-B02",
+      "title": "there be 的数量 时间和句式",
+      "goal": "看名词数量和时间选 be，再把同一存现句变成否定、问句、简答或将来表达。"
+    },
+    {
+      "id": "S03-B03",
+      "title": "空主语 it",
+      "goal": "用 it 说天气、温度、日期、时间和距离，分清空主语 it、指代 it 和存现句 there。"
+    }
+  ],
+  "pdf": {
+    "groups": {
+      "B01": [
+        3,
+        6
+      ],
+      "B02": [
+        7,
+        10
+      ],
+      "B03": [
+        11,
+        14
+      ]
+    }
+  },
+  "units": {
+    "U009": [
+      "have / have got 的肯定、否定、疑问与互换",
+      29,
+      30
+    ],
+    "U037": [
+      "there is/are、数量、肯否疑、there is 与 it is",
+      85,
+      86
+    ],
+    "U038": [
+      "there was/were、there has/have been、there will be",
+      87,
+      88
+    ],
+    "U039": [
+      "天气、时间、日期、距离、空主语与形式主语",
+      89,
+      90
+    ],
+    "U048": [
+      "How long does it take 与 It took",
+      107,
+      108
+    ],
+    "U077": [
+      "not any、no 与 none",
+      165,
+      166
+    ],
+    "U078": [
+      "anything/anybody 与 nothing/nobody",
+      167,
+      168
+    ]
+  },
+  "release": "2026-12-19-v1-全讲与板块回练-6cd60f8d1e64",
+  "digest": "6cd60f8d1e64e7787a28fb92f8141f9fe6b481df30043ace06a18664ec559147",
+  "groups": [
+    {
+      "part": 0,
+      "title": "中文「有」的四种表达",
+      "goal": "分清引出某处的人或物与说明已知事物的位置，按意思选择 there be、have、be 或 with。",
+      "questions": [
+        {
+          "id": "S03-03-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "「我有一部手机」里的「有」表示个人拥有。选英文。",
+          "english": "",
+          "options": [
+            "I am a cell phone.",
+            "There is a cell phone in the room.",
+            "I have a cell phone."
+          ]
+        },
+        {
+          "id": "S03-03-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "「教室里有四把椅子」，想先介绍那里存在什么。",
+          "english": "",
+          "options": [
+            "There are four chairs in the classroom.",
+            "I have four chairs in the classroom.",
+            "The four chairs are in the classroom."
+          ]
+        },
+        {
+          "id": "S03-03-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "「我有五岁了」里的「有」用哪个结构？",
+          "english": "",
+          "options": [
+            "have + 年龄",
+            "be + 年龄",
+            "with + 年龄"
+          ]
+        },
+        {
+          "id": "S03-03-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "哪个词补充蛋糕带有什么？",
+          "english": "I like cakes with candles.",
+          "options": [
+            "like",
+            "cakes",
+            "with"
+          ]
+        },
+        {
+          "id": "S03-03-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "教室里有四把椅子。",
+          "words": [
+            "four /  chair /  classroom"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-03-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "我喜欢有蜡烛的蛋糕。",
+          "words": [
+            "like /  cake /  candle"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-03-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "我有一部手机。请用 have。",
+          "words": [
+            "I / a cell phone"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-03-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "我五岁了。请写出 years old。",
+          "words": [
+            "I / five years old"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-03-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "我要一个带篮子的自行车。",
+          "words": [
+            "I / want / a bike / a basket"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-03-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "门口有一辆自行车。请用 there be。",
+          "words": [
+            "a bike / by the gate"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "03",
+      "label": "S03-03",
+      "kind": "lesson",
+      "lecture": "<p>先读原课的四句，请学生说「有」在这句话里是什么意思，再选英文结构。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>中文</th>\n<th>英文</th>\n<th>「有」的意思</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>我有一部手机。</td>\n<td>I have a cell phone.</td>\n<td>拥有一件物品</td>\n</tr>\n<tr class=\"even\">\n<td>教室里有四把椅子。</td>\n<td>There are four chairs in the classroom.</td>\n<td>某处存在某物</td>\n</tr>\n<tr class=\"odd\">\n<td>我有五岁了。</td>\n<td>I am five years old.</td>\n<td>说明年龄</td>\n</tr>\n<tr class=\"even\">\n<td>我喜欢有蜡烛的蛋糕。</td>\n<td>I like cakes with candles.</td>\n<td>蛋糕带有蜡烛</td>\n</tr>\n</tbody>\n</table></div>\n<p>对照 <strong>I have a bike. / There is a bike by the gate. / The bike\nis by the gate. / I want a bike with a basket.</strong>\n依次说明拥有者、引出一辆车、交代已知车的位置、描述想要哪种车。问「谁有？哪里有什么？有几岁？带着什么？」比逐字查「有」更容易选出句型。</p>\n",
+      "lecture_source": "审阅稿 04 · 原分节 03"
+    },
+    {
+      "part": 0,
+      "title": "have 表拥有关系与身体情况",
+      "goal": "分清引出某处的人或物与说明已知事物的位置，按意思选择 there be、have、be 或 with。",
+      "questions": [
+        {
+          "id": "S03-04-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "选「她有一份新工作」的 got 表达。",
+          "english": "",
+          "options": [
+            "She have got a new job.",
+            "She's got a new job.",
+            "She is got a new job."
+          ]
+        },
+        {
+          "id": "S03-04-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "把 Has Tom got a brother? 换成 do 或 does 的问法。",
+          "english": "",
+          "options": [
+            "Does Tom have a brother?",
+            "Does Tom has a brother?",
+            "Do Tom have a brother?"
+          ]
+        },
+        {
+          "id": "S03-04-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "把 She doesn't have a key. 改成 got 的表达。",
+          "english": "",
+          "options": [
+            "She doesn't got a key.",
+            "She haven't got a key.",
+            "She hasn't got a key."
+          ]
+        },
+        {
+          "id": "S03-04-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "这句话里的 have 表示什么？",
+          "english": "I have a sister.",
+          "options": [
+            "家人关系",
+            "年龄",
+            "某处存在事物"
+          ]
+        },
+        {
+          "id": "S03-04-C-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "「你的父亲有车吗？」要求用 got 提问。",
+          "english": "",
+          "options": [
+            "Does your father has got a car?",
+            "Has your father got a car?",
+            "Have your father got a car?"
+          ]
+        },
+        {
+          "id": "S03-04-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "「她有一份新工作。」请用 have。",
+          "words": [
+            "she / a new job"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-04-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "把 He has a new job. 改成 got 的表达。",
+          "words": [
+            "he / got / a new job"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-04-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "把 I haven't got many clothes. 改成 don't 或 doesn't 的表达。",
+          "words": [
+            "I / many clothes"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-04-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "把 Do you have an umbrella? 改用 got。",
+          "words": [
+            "you / got / an umbrella"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-04-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "「Charles 有很多问题。」请用 have。",
+          "words": [
+            "Charles / a lot of problems"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-04-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "「Sarah 没有车。」请用 got。",
+          "words": [
+            "Sarah / a car"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-04-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "「你们有多少问题？」请用 have 提问，不用 got。",
+          "words": [
+            "how many / questions / you"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-04-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "「我头疼。」请用 got。",
+          "words": [
+            "I / a headache"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-04-W-09",
+          "display_id": "09",
+          "type": "write",
+          "prompt": "「我的叔叔有两辆车。」请用 have。",
+          "words": [
+            "my uncle / two cars"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "04",
+      "label": "S03-04",
+      "kind": "lesson",
+      "lecture": "<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>原课例子</th>\n<th>have 表示什么</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>You have a cell phone.</td>\n<td>拥有手机</td>\n</tr>\n<tr class=\"even\">\n<td>You have a patent.</td>\n<td>持有专利权</td>\n</tr>\n<tr class=\"odd\">\n<td>You have a sister.</td>\n<td>有一位姐姐或妹妹，有家庭关系</td>\n</tr>\n<tr class=\"even\">\n<td>Shanghai has a lot of parks.</td>\n<td>从上海这座城市说起，介绍它有的设施</td>\n</tr>\n<tr class=\"odd\">\n<td>There are a lot of parks in Shanghai.</td>\n<td>从公园的存在说起，说明地点</td>\n</tr>\n</tbody>\n</table></div>\n<p>手机和专利这一组用来区分有形物品与权利。家人关系也能用 have。教材\nU009 还用它说 <strong>I have a headache.</strong>、<strong>She has a\nheadache.</strong>。公交、城市和书本也可以用 have\n表组成或设施。讲课时可以把上海公园的两句放在一起读，再问各自最先提到什么。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>人称和数</th>\n<th>肯定表达</th>\n<th>否定</th>\n<th>提问</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>I、you、we、they</td>\n<td>I have a key. / I’ve got a key.</td>\n<td>I don’t have a key. / I haven’t got a key.</td>\n<td>Do you have a key? / Have you got a key?</td>\n</tr>\n<tr class=\"even\">\n<td>he、she、it</td>\n<td>She has a key. / She’s got a key.</td>\n<td>She doesn’t have a key. / She hasn’t got a key.</td>\n<td>Does she have a key? / Has she got a key?</td>\n</tr>\n</tbody>\n</table></div>\n<p>U009 练习要求在两套结构之间改写，意思保持一致。<strong>Does she have\n…?</strong> 里的 <strong>does</strong> 已经标出第三人称单数，后面用原形\n<strong>have</strong>。<strong>She’s got</strong> 在这里展开为\n<strong>She has got</strong>。过去可以说 <strong>I had a bike last\nyear.</strong>。再看 <strong>have\nbreakfast</strong>，这个搭配表示吃早餐，归到教材 U058 的活动用法。</p>\n",
+      "lecture_source": "审阅稿 04-a · U009 · 原分节 04"
+    },
+    {
+      "part": 0,
+      "title": "there be 引出人或事物",
+      "goal": "分清引出某处的人或物与说明已知事物的位置，按意思选择 there be、have、be 或 with。",
+      "questions": [
+        {
+          "id": "S03-05-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "第一次介绍桌上的一本书，选最自然的开头。",
+          "english": "",
+          "options": [
+            "There's a book on the table.",
+            "The book is on the table.",
+            "It's an interesting book."
+          ]
+        },
+        {
+          "id": "S03-05-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "「杯子里有一些水」，选合适的词。",
+          "english": "There ___ some water in the glass.",
+          "options": [
+            "are",
+            "is",
+            "be"
+          ]
+        },
+        {
+          "id": "S03-05-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "「一周有七天」，选出现在时表达。",
+          "english": "",
+          "options": [
+            "There is seven days in a week.",
+            "It is seven days in a week.",
+            "There are seven days in a week."
+          ]
+        },
+        {
+          "id": "S03-05-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "「有不同种类的勇气」。这里用 there are 引出什么？",
+          "english": "There are different kinds of courage.",
+          "options": [
+            "抽象事物",
+            "一个明确地点",
+            "某人拥有的财物"
+          ]
+        },
+        {
+          "id": "S03-05-C-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "对方已经在找那本书，哪句直接交代位置？",
+          "english": "",
+          "options": [
+            "There are books on the table.",
+            "The book is on the table.",
+            "I have a book."
+          ]
+        },
+        {
+          "id": "S03-05-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "屋顶上有个男人。",
+          "words": [
+            "man /  roof"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "10点30分有一班火车。",
+          "words": [
+            "train /  10.30"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "一周有七天。",
+          "words": [
+            "seven /  day /  week"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "花园里有一些大树。",
+          "words": [
+            "big /  tree /  garden"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "这条路上经常发生交通事故。",
+          "words": [
+            "lot /  accident /  road"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "一支足球队有11名队员。",
+          "words": [
+            "11 /  player /  football team"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "10点30分有一班火车，那是一班特快列车。",
+          "words": [
+            "train /  10.30 /  fast"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "这碗汤里放了好多盐。",
+          "words": [
+            "lot /  salt /  soup"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-09",
+          "display_id": "09",
+          "type": "write",
+          "prompt": "那里有很多餐馆。",
+          "words": [
+            "lot /  restaurant"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-10",
+          "display_id": "10",
+          "type": "write",
+          "prompt": "那里有一所医院。",
+          "words": [
+            "hospital"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-11",
+          "display_id": "11",
+          "type": "write",
+          "prompt": "那里有两家电影院。",
+          "words": [
+            "two /  cinema"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-12",
+          "display_id": "12",
+          "type": "write",
+          "prompt": "有几家餐馆。",
+          "words": [
+            "few /  restaurant"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-13",
+          "display_id": "13",
+          "type": "write",
+          "prompt": "有一个大公园。",
+          "words": [
+            "big /  park"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-14",
+          "display_id": "14",
+          "type": "write",
+          "prompt": "镇上有一所大学。",
+          "words": [
+            "university /  town"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-15",
+          "display_id": "15",
+          "type": "write",
+          "prompt": "有很多大型商店。",
+          "words": [
+            "lot /  big /  shop"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-16",
+          "display_id": "16",
+          "type": "write",
+          "prompt": "看！报纸上有你哥哥的照片！",
+          "words": [
+            "look /  photograph /  brother /  newspaper"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-17",
+          "display_id": "17",
+          "type": "write",
+          "prompt": "我家有五口人：我父母、两个姐姐和我。",
+          "words": [
+            "five /  people /  family /  parent /  two /  sister"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-18",
+          "display_id": "18",
+          "type": "write",
+          "prompt": "太阳系里有八大行星。",
+          "words": [
+            "eight /  planet /  solar system"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-19",
+          "display_id": "19",
+          "type": "write",
+          "prompt": "英文字母表里有26个字母。",
+          "words": [
+            "twenty-six /  letter /  English alphabet"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-20",
+          "display_id": "20",
+          "type": "write",
+          "prompt": "九月有30天。",
+          "words": [
+            "thirty /  day /  September"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-21",
+          "display_id": "21",
+          "type": "write",
+          "prompt": "美国有50个州。",
+          "words": [
+            "fifty /  state /  USA"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-22",
+          "display_id": "22",
+          "type": "write",
+          "prompt": "上海有很多公园。",
+          "words": [
+            "lot /  park /  Shanghai"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-23",
+          "display_id": "23",
+          "type": "write",
+          "prompt": "这本书有十个章节。",
+          "words": [
+            "ten /  chapter /  book"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-24",
+          "display_id": "24",
+          "type": "write",
+          "prompt": "有不同种类的勇气。",
+          "words": [
+            "different /  kind /  courage"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-25",
+          "display_id": "25",
+          "type": "write",
+          "prompt": "「这个盒子里有一些铅笔。」",
+          "words": [
+            "some pencils / in the box"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-05-W-26",
+          "display_id": "26",
+          "type": "write",
+          "prompt": "「教室里有一盒铅笔。」",
+          "words": [
+            "a box of pencils / in the classroom"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "05",
+      "label": "S03-05",
+      "kind": "lesson",
+      "lecture": "<p>先制造两种课堂情境。刚把一本书放到桌上，可以说 <strong>There’s a book\non the table.</strong>；对方已经在找那本书，可以说 <strong>The book is\non the table.</strong>。第一句引出一本书，第二句从已确定的 <strong>the\nbook</strong> 出发说明位置。继续问那本书怎么样，可以接 <strong>It’s\ninteresting.</strong>。这时 it 指那本书。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>要表达的存在</th>\n<th>例句</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>一处地方有某人</td>\n<td>There’s a man on the roof.</td>\n</tr>\n<tr class=\"even\">\n<td>某时有一班车</td>\n<td>There’s a train at 10.30.</td>\n</tr>\n<tr class=\"odd\">\n<td>某处有许多物体</td>\n<td>There are a lot of parks in Shanghai.</td>\n</tr>\n<tr class=\"even\">\n<td>某物包含几部分</td>\n<td>There are ten chapters in this book.</td>\n</tr>\n<tr class=\"odd\">\n<td>一周有几天</td>\n<td>There are seven days in a week.</td>\n</tr>\n<tr class=\"even\">\n<td>引出抽象概念</td>\n<td>There are different kinds of courage.</td>\n</tr>\n<tr class=\"odd\">\n<td>某处有一些不可数的东西</td>\n<td>There’s some water in the bottle.</td>\n</tr>\n</tbody>\n</table></div>\n<p><strong>there is</strong> 常与单数或不可数名词搭配，<strong>there\nare</strong> 常与复数名词搭配。<strong>There is a box of pencils\nhere.</strong> 中，先引出的是 <strong>a box</strong>，of pencils\n说明盒里是什么。<strong>There are some big trees in the garden.</strong>\n引出的是复数的树。</p>\n<p>保留原教材的钱包对话。<strong>“Have you got any money?” “Yes, there’s\nsome in my bag.”</strong>\n问句问你有没有钱，回答前半句承接肯定，后半句介绍包里有钱。<strong>some</strong>\n承接前面的 <strong>money</strong>。</p>\n",
+      "lecture_source": "审阅稿 04-b · U037 A–B · 原分节 05"
+    },
+    {
+      "part": 0,
+      "title": "be 说明年龄与状态",
+      "goal": "分清引出某处的人或物与说明已知事物的位置，按意思选择 there be、have、be 或 with。",
+      "questions": [
+        {
+          "id": "S03-08-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "「我明年就有十八岁了」选一项。",
+          "english": "",
+          "options": [
+            "I will have eighteen years old next year.",
+            "I will be eighteen years old next year.",
+            "There will be eighteen years old next year."
+          ]
+        },
+        {
+          "id": "S03-08-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "「我当时有点紧张」怎么说？",
+          "english": "",
+          "options": [
+            "I was a bit nervous.",
+            "I had a bit nervous.",
+            "I was with nervous."
+          ]
+        },
+        {
+          "id": "S03-08-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "哪句是在说一座桥的年代？",
+          "english": "",
+          "options": [
+            "The bridge has fifty people.",
+            "There are fifty people on the bridge.",
+            "The bridge is fifty years old."
+          ]
+        },
+        {
+          "id": "S03-08-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "哪句是在说身体状态？",
+          "english": "",
+          "options": [
+            "She has a cat.",
+            "She's a bit tired.",
+            "She is with her sister."
+          ]
+        },
+        {
+          "id": "S03-08-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "我22岁。",
+          "words": [
+            "22"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-08-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "我25岁。",
+          "words": [
+            "25"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-08-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "我明年就有18岁了。",
+          "words": [
+            "18 years old /  next year"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-08-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "那个骨架有两百万年了。",
+          "words": [
+            "skeleton /  two million years old"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-08-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "我有一点儿紧张。",
+          "words": [
+            "bit /  nervous"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-08-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "「这座桥有五十年了。」",
+          "words": [
+            "this bridge / fifty years old"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-08-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "「我姐姐去年十八岁。」",
+          "words": [
+            "my sister / eighteen years old / last year"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-08-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "「她有一点儿累了。」请用 a bit。",
+          "words": [
+            "she / a bit / tired"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "08",
+      "label": "S03-08",
+      "kind": "lesson",
+      "lecture": "<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>原课对照</th>\n<th>说明</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>I will be eighteen years old next year.</td>\n<td>我明年就有十八岁了。年龄接在 will be 后。</td>\n</tr>\n<tr class=\"even\">\n<td>The skeleton was two million years old.</td>\n<td>那具骨架已有两百万年了。年代接在 was 后。</td>\n</tr>\n<tr class=\"odd\">\n<td>I was a bit nervous.</td>\n<td>我有一点儿紧张。a bit 修饰 nervous。</td>\n</tr>\n<tr class=\"even\">\n<td>This bridge is fifty years old.</td>\n<td>这座桥有五十年了。也能说物体的年纪。</td>\n</tr>\n<tr class=\"odd\">\n<td>She has a cat. / She’s a bit tired.</td>\n<td>第一条讲拥有，第二条描述状态。</td>\n</tr>\n</tbody>\n</table></div>\n<p>说距离的「有」也用 be。<strong>It is 100 kilometres from Beijing to\nTianjin.</strong> 以 it 作主语引出距离。<strong>From Beijing to Tianjin\nhave 100 kilometres.</strong> 是把中文直接拼成英文后留下的错误写法。用\n<strong>It is … from … to …</strong>，先报距离，再接起点、终点。</p>\n",
+      "lecture_source": "审阅稿 04-d · 原分节 08"
+    },
+    {
+      "part": 0,
+      "title": "with 补充特征与陪伴",
+      "goal": "分清引出某处的人或物与说明已知事物的位置，按意思选择 there be、have、be 或 with。",
+      "questions": [
+        {
+          "id": "S03-09-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "哪一段说明是什么样的包？",
+          "english": "I want a bag with a pocket.",
+          "options": [
+            "want a bag",
+            "with a pocket",
+            "I want"
+          ]
+        },
+        {
+          "id": "S03-09-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "哪一句说有人陪同回家？",
+          "english": "",
+          "options": [
+            "I walked home with my sister.",
+            "My sister has a house.",
+            "There is a sister at home."
+          ]
+        },
+        {
+          "id": "S03-09-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "这个句子里的谓语是哪个？",
+          "english": "I have a red bag with a zip.",
+          "options": [
+            "a zip",
+            "with",
+            "have"
+          ]
+        },
+        {
+          "id": "S03-09-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "「我有一个带盖的瓶子」选合适的一句。",
+          "english": "",
+          "options": [
+            "I have a bottle with a lid.",
+            "There is a lid have a bottle.",
+            "I am a bottle with a lid."
+          ]
+        },
+        {
+          "id": "S03-09-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "有只猫陪着我躺在床上。",
+          "words": [
+            "lie /  bed /  cat"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-09-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "「我想要一个带口袋的包。」",
+          "words": [
+            "I / want / a bag / a pocket"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-09-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "「我和我妹妹一起走回家了。」",
+          "words": [
+            "I / walk home / my sister"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-09-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "「我有一个带拉链的红色包。」",
+          "words": [
+            "I / have / a red bag / a zip"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-09-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "「他戴着眼镜坐在窗边。」请用 with 补充。",
+          "words": [
+            "he / sit / by the window / glasses（过去）"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-09-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "「她买了一个有盖子的瓶子。」",
+          "words": [
+            "she / buy / a bottle / a lid"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "09",
+      "label": "S03-09",
+      "kind": "lesson",
+      "lecture": "<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>场景</th>\n<th>原课和分节例句</th>\n<th>with 补充什么</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>有蜡烛的蛋糕</td>\n<td>I like cakes with candles.</td>\n<td>with candles 修饰 cakes，说明哪类蛋糕</td>\n</tr>\n<tr class=\"even\">\n<td>带口袋的包</td>\n<td>I want a bag with a pocket.</td>\n<td>with a pocket 修饰 bag</td>\n</tr>\n<tr class=\"odd\">\n<td>猫陪着躺在床上</td>\n<td>I am lying in bed with a cat.</td>\n<td>with a cat 交代陪伴</td>\n</tr>\n<tr class=\"even\">\n<td>和妹妹走回家</td>\n<td>I walked home with my sister.</td>\n<td>with my sister 交代和谁一道</td>\n</tr>\n<tr class=\"odd\">\n<td>带拉链的红提包</td>\n<td>I have a red bag with a zip.</td>\n<td>have 表拥有，with a zip 描述包的特征</td>\n</tr>\n</tbody>\n</table></div>\n<p>从 <strong>I have a red bag.</strong> 出发，只加 <strong>with a\nzip</strong>。让学生指出整句话的谓语动词 <strong>have</strong>，再指出\n<strong>with</strong>\n引出的附加信息。用这个方法处理中文「有个口袋的包」「有只猫陪我」两类意思。</p>\n",
+      "lecture_source": "审阅稿 04-e · 原分节 09"
+    },
+    {
+      "part": 0,
+      "title": "开场精练",
+      "goal": "分清引出某处的人或物与说明已知事物的位置，按意思选择 there be、have、be 或 with。",
+      "questions": [
+        {
+          "id": "S03-B01-C01",
+          "display_id": "C01",
+          "type": "choice",
+          "prompt": "刚看到窗边有一只猫，想把它介绍给大家，选合适的一句。",
+          "english": "",
+          "options": [
+            "The cat is by the window.",
+            "There is a cat by the window.",
+            "The window has a cat."
+          ]
+        },
+        {
+          "id": "S03-B01-C02",
+          "display_id": "C02",
+          "type": "write",
+          "prompt": "Ella 有一个带两个口袋的书包。",
+          "words": [
+            "Ella / have / a schoolbag / with two pockets"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "B01W",
+      "label": "S03-B01 开场精练",
+      "kind": "lesson",
+      "lesson_ids": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "part": 0,
+      "title": "板块回练",
+      "goal": "分清引出某处的人或物与说明已知事物的位置，按意思选择 there be、have、be 或 with。",
+      "questions": [
+        {
+          "id": "S03-B01-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "第一次告诉同学桌上有一把钥匙，选最合适的一句。",
+          "english": "",
+          "options": [
+            "The key is on the desk.",
+            "There is a key on the desk.",
+            "I have a key on the desk."
+          ]
+        },
+        {
+          "id": "S03-B01-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "你们都知道是哪把钥匙。对方问它在哪里，选最直接的一句。",
+          "english": "",
+          "options": [
+            "The key is on the desk.",
+            "There is a key on the desk.",
+            "Mia has a key."
+          ]
+        },
+        {
+          "id": "S03-B01-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "这句话里，哪个 there 表示「在那里」？",
+          "english": "There is a bike there.",
+          "options": [
+            "句首的 There",
+            "两个都表示地点",
+            "句末的 there"
+          ]
+        },
+        {
+          "id": "S03-B01-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "「Tina 有两个哥哥。」选出合适的一句。",
+          "english": "",
+          "options": [
+            "There are two brothers in Tina.",
+            "Tina has two older brothers.",
+            "Tina is two older brothers."
+          ]
+        },
+        {
+          "id": "S03-B01-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "「我妹妹有八岁了。」选合适的表达。",
+          "english": "",
+          "options": [
+            "My sister has eight years.",
+            "There are eight years.",
+            "My sister is eight years old."
+          ]
+        },
+        {
+          "id": "S03-B01-06",
+          "display_id": "06",
+          "type": "choice",
+          "prompt": "哪一段补充说明自行车带篮子？",
+          "english": "Lena rides a bike with a basket.",
+          "options": [
+            "with a basket",
+            "rides a bike",
+            "Lena rides"
+          ]
+        },
+        {
+          "id": "S03-B01-RC-07",
+          "display_id": "07",
+          "type": "choice",
+          "prompt": "「这本书有十章」，要求从十个章节的存在说起。",
+          "english": "",
+          "options": [
+            "There are ten chapters in this book.",
+            "This book is ten chapters.",
+            "It has ten chapters there are."
+          ]
+        },
+        {
+          "id": "S03-B01-RC-08",
+          "display_id": "08",
+          "type": "choice",
+          "prompt": "「孩子们有一个姐姐。」用人作主语，选合适的一句。",
+          "english": "",
+          "options": [
+            "There is an older sister in the children.",
+            "The children have an older sister.",
+            "The children are an older sister."
+          ]
+        },
+        {
+          "id": "S03-B01-RC-09",
+          "display_id": "09",
+          "type": "choice",
+          "prompt": "选出「给我一个带把手的杯子」里补充特征的词组。",
+          "english": "Give me a cup with a handle.",
+          "options": [
+            "Give me",
+            "a cup",
+            "with a handle"
+          ]
+        },
+        {
+          "id": "S03-B01-RC-10",
+          "display_id": "10",
+          "type": "choice",
+          "prompt": "选出「我有些头疼」的个人状态表达。",
+          "english": "",
+          "options": [
+            "I've got a headache.",
+            "I'm a headache.",
+            "There are my headache."
+          ]
+        },
+        {
+          "id": "S03-B01-RC-11",
+          "display_id": "11",
+          "type": "choice",
+          "prompt": "「城里有一家医院」，首次介绍这家医院，选出合适的一句。",
+          "english": "",
+          "options": [
+            "The hospital is in town.",
+            "There is a hospital in the town.",
+            "It is the hospital."
+          ]
+        },
+        {
+          "id": "S03-B01-RC-12",
+          "display_id": "12",
+          "type": "choice",
+          "prompt": "「那座桥有二十年了」。选一个完整陈述句。",
+          "english": "",
+          "options": [
+            "The bridge has twenty years old.",
+            "There is twenty years on that bridge.",
+            "That bridge is twenty years old."
+          ]
+        },
+        {
+          "id": "S03-B01-07",
+          "display_id": "13",
+          "type": "write",
+          "prompt": "学校门口有一辆自行车。",
+          "words": [
+            "a bike / by the school gate"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B01-08",
+          "display_id": "14",
+          "type": "write",
+          "prompt": "那辆自行车在学校门口。",
+          "words": [
+            "the bike / by the school gate"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B01-09",
+          "display_id": "15",
+          "type": "write",
+          "prompt": "Maya 有一把钥匙。",
+          "words": [
+            "Maya / have / a key"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B01-10",
+          "display_id": "16",
+          "type": "write",
+          "prompt": "我弟弟十岁了。请写出 years old。",
+          "words": [
+            "my younger brother / ten"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B01-11",
+          "display_id": "17",
+          "type": "write",
+          "prompt": "我有一个带两个大口袋的背包。",
+          "words": [
+            "I / have / a backpack / with two large pockets"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B01-12",
+          "display_id": "18",
+          "type": "write",
+          "prompt": "站台上有两名学生。",
+          "words": [
+            "two students / on the platform"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B01-RW-19",
+          "display_id": "19",
+          "type": "write",
+          "prompt": "「Ben 有一部新手机。」用 have。",
+          "words": [
+            "Ben / a new mobile phone"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B01-RW-20",
+          "display_id": "20",
+          "type": "write",
+          "prompt": "「妈妈没有钥匙。」用 got。",
+          "words": [
+            "Mum / a key"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B01-RW-21",
+          "display_id": "21",
+          "type": "write",
+          "prompt": "「一年有十二个月。」",
+          "words": [
+            "twelve months / in a year"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B01-RW-22",
+          "display_id": "22",
+          "type": "write",
+          "prompt": "「学校有三座新楼。」请用 there be。",
+          "words": [
+            "three new buildings / at the school"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B01-RW-23",
+          "display_id": "23",
+          "type": "write",
+          "prompt": "「他们家门前有一辆红车。它是你的吗？」",
+          "words": [
+            "a red car / outside their house / yours"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B01-RW-24",
+          "display_id": "24",
+          "type": "write",
+          "prompt": "「我跟爸爸一起走到了车站。」",
+          "words": [
+            "I / walk / to the station / my dad（过去）"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "B01",
+      "label": "S03-B01",
+      "kind": "board",
+      "lesson_ids": [
+        "03",
+        "04",
+        "05",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "part": 1,
+      "title": "there 是地点还是开头的 there",
+      "goal": "看名词数量和时间选 be，再把同一存现句变成否定、问句、简答或将来表达。",
+      "questions": [
+        {
+          "id": "S03-06-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "在原课句里，哪个 there 指位置？",
+          "english": "There is a bus over there.",
+          "options": [
+            "第一个",
+            "第二个",
+            "两个都指位置"
+          ]
+        },
+        {
+          "id": "S03-06-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "选出这句的自然译法。",
+          "english": "I look for keys.",
+          "options": [
+            "我找钥匙。",
+            "我看那边的钥匙。",
+            "我为了钥匙而看。"
+          ]
+        },
+        {
+          "id": "S03-06-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "这句开头的 there 有什么作用？",
+          "english": "There are different kinds of courage.",
+          "options": [
+            "指某个远处地点",
+            "指房间",
+            "引出某种存在"
+          ]
+        },
+        {
+          "id": "S03-06-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "Kate was there. 中的 there 指哪里？",
+          "english": "Were Kate and Bill at the party? Kate was there, but Bill wasn't.",
+          "options": [
+            "聚会那里",
+            "某个不明确的新地方",
+            "没有具体地点"
+          ]
+        },
+        {
+          "id": "S03-06-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "“凯特和比尔参加聚会了吗？”“凯特去了，但比尔没去。”",
+          "words": [
+            "party /  there"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-06-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "“我的钥匙在哪里？”“我不知道。刚才还在桌上，但现在不在那儿了。”",
+          "words": [
+            "key /  know /  table /  there /  now"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-06-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "运动场上有个人。",
+          "words": [
+            "man /  playing field"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-06-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "「那边有辆公交车。」要求写出两个 there。",
+          "words": [
+            "a bus / over there"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-06-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "「把椅子放在那儿。」",
+          "words": [
+            "put / the chair / there"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-06-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "「我可以把书带到那里。」",
+          "words": [
+            "I / can / bring / books / there"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "06",
+      "label": "S03-06",
+      "kind": "lesson",
+      "lecture": "<p>原课先用 <strong>I love you.</strong>\n举例说明有时中文和英文可以逐词对上，再用 <strong>I look for\nkeys.</strong> 提醒学生把搭配整块读。<strong>look for</strong>\n在这里表示「找」，按 <em>look = 看、for = 为了</em>\n拼接，会读成「看为了钥匙」。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>英文</th>\n<th>中文</th>\n<th>判断位置</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>I can bring books there.</td>\n<td>我可以把书带到那儿。</td>\n<td>句末 there 表地点</td>\n</tr>\n<tr class=\"even\">\n<td>Put the chair there.</td>\n<td>把椅子放在那儿。</td>\n<td>句末 there 表地点</td>\n</tr>\n<tr class=\"odd\">\n<td>There is a man on the playing field.</td>\n<td>运动场上有个人。</td>\n<td>开头的 there 引出一个人，地点是 on the playing field</td>\n</tr>\n<tr class=\"even\">\n<td>There are different kinds of courage.</td>\n<td>有不同种类的勇气。</td>\n<td>句首 there 用于引出抽象事物</td>\n</tr>\n<tr class=\"odd\">\n<td>There is a bus over there.</td>\n<td>那边有辆公交车。</td>\n<td>开头引出车，over there 指地点</td>\n</tr>\n</tbody>\n</table></div>\n<p>原课再用教材 U010 对话区别。<strong>“Were Kate and Bill at the\nparty?” “Kate was there, but Bill wasn’t.”</strong> 后一句的 there 指\n<strong>at the\nparty</strong>，可自然译成「凯特去了」，位置从对话里来。对照\n<strong>There was a party at Kate’s\nhouse.</strong>，这次是介绍发生过一场聚会。</p>\n",
+      "lecture_source": "审阅稿 04-c · U010、U037 · 原分节 06"
+    },
+    {
+      "part": 1,
+      "title": "现在的 there is are 否定提问与简答",
+      "goal": "看名词数量和时间选 be，再把同一存现句变成否定、问句、简答或将来表达。",
+      "questions": [
+        {
+          "id": "S03-07-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "问「这附近有餐馆吗？」用哪一句？",
+          "english": "",
+          "options": [
+            "Are there any restaurants near here?",
+            "Is there any restaurants near here?",
+            "There are any restaurants near here?"
+          ]
+        },
+        {
+          "id": "S03-07-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "「这附近有酒店吗？」用肯定简答。",
+          "english": "Is there a hotel near here?",
+          "options": [
+            "Yes, there's.",
+            "Yes, it is.",
+            "Yes, there is."
+          ]
+        },
+        {
+          "id": "S03-07-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "选出意思等于 There aren't any cups. 的句子。",
+          "english": "",
+          "options": [
+            "There isn't no cup.",
+            "There are no cups.",
+            "There are any cups."
+          ]
+        },
+        {
+          "id": "S03-07-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "从含 anything 的否定改成 nothing，选出正确句。",
+          "english": "There isn't anything on TV tonight.",
+          "options": [
+            "There isn't nothing on TV tonight.",
+            "There is anything on TV tonight.",
+            "There is nothing on TV tonight."
+          ]
+        },
+        {
+          "id": "S03-07-C-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "选出问人数的正确语序。",
+          "english": "",
+          "options": [
+            "How many players are there in a football team?",
+            "How many players there are in a football team?",
+            "Are there how many players in a football team?"
+          ]
+        },
+        {
+          "id": "S03-07-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "今晚电视上没什么好看的节目。",
+          "words": [
+            "nothing /  TV /  tonight"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "“你有钱吗？”“有的，我包里有一些。”",
+          "words": [
+            "money /  bag"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "“打扰一下，请问这附近有酒店吗？”“有的。”",
+          "words": [
+            "excuse me /  hotel /  near /  here"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "我们不能去滑雪了，因为一点雪都没有。",
+          "words": [
+            "go skiing /  snow"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "“这附近有餐馆吗？”“有的。”",
+          "words": [
+            "restaurant /  near /  here"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "这家餐馆非常安静。这里人不多。",
+          "words": [
+            "restaurant /  very /  quiet /  many /  people /  here"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "一支足球队有多少名队员？",
+          "words": [
+            "many /  player /  football team"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "那里没有城堡。",
+          "words": [
+            "castle"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-09",
+          "display_id": "09",
+          "type": "write",
+          "prompt": "那里没有游泳池。",
+          "words": [
+            "swimming pool"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-10",
+          "display_id": "10",
+          "type": "write",
+          "prompt": "那里没有大学。",
+          "words": [
+            "university"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-11",
+          "display_id": "11",
+          "type": "write",
+          "prompt": "那里没有任何大酒店。",
+          "words": [
+            "big /  hotel"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-12",
+          "display_id": "12",
+          "type": "write",
+          "prompt": "那里没有机场。",
+          "words": [
+            "airport"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-13",
+          "display_id": "13",
+          "type": "write",
+          "prompt": "那里没有很多工厂。",
+          "words": [
+            "many /  factory"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-14",
+          "display_id": "14",
+          "type": "write",
+          "prompt": "肯瑟姆不是一座古老的小镇，那里没有任何古老建筑。",
+          "words": [
+            "old /  town /  building"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-15",
+          "display_id": "15",
+          "type": "write",
+          "prompt": "“打扰一下，请问附近有银行吗？”“有的，在街的尽头。”",
+          "words": [
+            "excuse me /  bank /  near /  here /  end /  street"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-16",
+          "display_id": "16",
+          "type": "write",
+          "prompt": "“班里有多少名学生？”“二十个。”",
+          "words": [
+            "many /  student /  class /  twenty"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-17",
+          "display_id": "17",
+          "type": "write",
+          "prompt": "这条路通常很安静，车辆不多。",
+          "words": [
+            "road /  usually /  very /  quiet /  much /  traffic"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-18",
+          "display_id": "18",
+          "type": "write",
+          "prompt": "“有从市中心到机场的公交车吗？”“有的，每20分钟一班。”",
+          "words": [
+            "bus /  city centre /  airport /  every 20 minutes"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-19",
+          "display_id": "19",
+          "type": "write",
+          "prompt": "“有什么问题吗？”“没有，一切都好。”",
+          "words": [
+            "problem /  everything"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-20",
+          "display_id": "20",
+          "type": "write",
+          "prompt": "没有地方可以坐下，这里一张椅子都没有。",
+          "words": [
+            "nowhere /  sit down /  chair"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-21",
+          "display_id": "21",
+          "type": "write",
+          "prompt": "“今晚电视上有什么好节目吗？”“有的，8点15分有一部电影。”",
+          "words": [
+            "good /  TV /  tonight /  film /  8.15"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-22",
+          "display_id": "22",
+          "type": "write",
+          "prompt": "“这家酒店里有餐厅吗？”“恐怕没有。”",
+          "words": [
+            "restaurant /  hotel /  afraid"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-23",
+          "display_id": "23",
+          "type": "write",
+          "prompt": "没有轻松的解决方法。",
+          "words": [
+            "easy /  answer"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-24",
+          "display_id": "24",
+          "type": "write",
+          "prompt": "屋顶上没有人。",
+          "words": [
+            "nobody /  roof"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-25",
+          "display_id": "25",
+          "type": "write",
+          "prompt": "把 There are some seats left. 改成一般疑问句。",
+          "words": [
+            "there / any seats / left"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-26",
+          "display_id": "26",
+          "type": "write",
+          "prompt": "把 There isn't any water in the bottle. 改成含 no 的句子。",
+          "words": [
+            "there / no water / in the bottle"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07-W-27",
+          "display_id": "27",
+          "type": "write",
+          "prompt": "「这个城市有多少家电影院？」",
+          "words": [
+            "how many cinemas / in this city"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "07",
+      "label": "S03-07",
+      "kind": "lesson",
+      "lecture": "<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>说法</th>\n<th>单数或不可数</th>\n<th>复数</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>陈述</td>\n<td>There is a hotel near here. / There is some milk.</td>\n<td>There are some restaurants near here.</td>\n</tr>\n<tr class=\"even\">\n<td>否定</td>\n<td>There isn’t a hotel near here. / There isn’t any milk.</td>\n<td>There aren’t any restaurants near here.</td>\n</tr>\n<tr class=\"odd\">\n<td>提问</td>\n<td>Is there a hotel near here? / Is there any milk?</td>\n<td>Are there any restaurants near here?</td>\n</tr>\n<tr class=\"even\">\n<td>简答</td>\n<td>Yes, there is. / No, there isn’t.</td>\n<td>Yes, there are. / No, there aren’t.</td>\n</tr>\n</tbody>\n</table></div>\n<p>练 <strong>there’s = there is</strong>，但肯定简答用 <strong>Yes,\nthere is.</strong>。问数量 <strong>How many players are there in a\nfootball team?</strong> 时，把 <strong>how many players</strong>\n整块放到句首，再把 <strong>are</strong> 放在 there\n前。问交通量或水量可以用 <strong>How much traffic is\nthere?</strong>、<strong>How much water is there?</strong></p>\n<p>U037 和 U077–U078 的几组替换。<strong>There aren’t any cups. → There\nare no cups.</strong> <strong>There isn’t anything on TV tonight. →\nThere is nothing on TV tonight.</strong> <strong>There isn’t anybody on\nthe roof. → There is nobody on the roof.</strong> 学生写含\n<strong>no、nothing、nobody</strong> 的句子时，用肯定形态的 be。原课的\n<strong>There are no easy answers.</strong> 也属于这类结构。</p>\n<p>用教材的房屋和地点情境做问答。先问 <strong>Is there a bank near\nhere?</strong>，再回答具体位置。让学生把确定存在的银行说成 <strong>It’s\nat the end of the street.</strong>。空位的例子可以连读 <strong>Are there\nany seats left? No, there aren’t. There are no seats left.</strong></p>\n",
+      "lecture_source": "审阅稿 There be 否定例 · U037、U077–078 · 原分节 07"
+    },
+    {
+      "part": 1,
+      "title": "there be 的过去式 现在完成时和将来式",
+      "goal": "看名词数量和时间选 be，再把同一存现句变成否定、问句、简答或将来表达。",
+      "questions": [
+        {
+          "id": "S03-07T-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "「十年前这所学校有五百个学生。」",
+          "english": "___ 500 students at the school ten years ago.",
+          "options": [
+            "There are",
+            "There were",
+            "There was"
+          ]
+        },
+        {
+          "id": "S03-07T-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "警方现在站在银行外面，有人问为什么。选最合适的回答。",
+          "english": "",
+          "options": [
+            "There has been a robbery.",
+            "There will be a robbery last night.",
+            "There have been a robbery."
+          ]
+        },
+        {
+          "id": "S03-07T-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "选出能说清「昨晚发生了一次事故」的句子。",
+          "english": "",
+          "options": [
+            "There has been an accident last night.",
+            "There were an accident last night.",
+            "There was an accident last night."
+          ]
+        },
+        {
+          "id": "S03-07T-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "车站明天会有人接你。",
+          "english": "___ somebody at the station to meet you tomorrow.",
+          "options": [
+            "There will be",
+            "There were",
+            "There have been"
+          ]
+        },
+        {
+          "id": "S03-07T-C-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "哪种结构说「这里到现在已经发生过多次事故」？",
+          "english": "",
+          "options": [
+            "There has been many accidents here.",
+            "There have been many accidents here.",
+            "There was many accidents here."
+          ]
+        },
+        {
+          "id": "S03-07T-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "「上周椅子旁边有一个小桌子。」",
+          "words": [
+            "a small table / by the chair / last week"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07T-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "「昨晚电视上有一部好电影。」",
+          "words": [
+            "a good film / on TV / last night"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07T-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "「会议上人多吗？」用过去式提问。",
+          "words": [
+            "many people / at the meeting"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07T-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "钱包空的。补写「里面一点钱也没有。」",
+          "words": [
+            "any money / in it（过去）"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07T-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "「看，刚发生了一起事故！」请用现在完成时。",
+          "words": [
+            "look / there / an accident"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07T-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "「这里已经有了不少变化。」请用现在完成时。",
+          "words": [
+            "there / a lot of changes / here"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07T-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "「明天没有时间了。」请用 will 的否定形式。",
+          "words": [
+            "there / time / tomorrow"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07T-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "「明天站上会有人接你。」",
+          "words": [
+            "somebody / at the station / meet you / tomorrow"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-07T-W-09",
+          "display_id": "09",
+          "type": "write",
+          "prompt": "「明天晚上会有两场演出吗？」",
+          "words": [
+            "two shows / tomorrow evening"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "07T",
+      "label": "S03-07T",
+      "kind": "lesson",
+      "lecture": "<p>教材 U038\n分三个时间场景。先看列车时刻表，现在十一点十五分，十一点那一班刚开走，读\n<strong>There was a train at eleven\no’clock.</strong>。如果陈述班车通常每小时一班，读 <strong>There is a\ntrain every hour.</strong></p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>场景</th>\n<th>用法</th>\n<th>对照例句</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>过去的明确时点</td>\n<td>was 或 were</td>\n<td>There was nothing on TV last night. / There were 550 rooms at the\nhotel.</td>\n</tr>\n<tr class=\"even\">\n<td>问昨天有无问题</td>\n<td>Was there …? 或 Were there …?</td>\n<td>Were there any problems yesterday? — No, there weren’t.</td>\n</tr>\n<tr class=\"odd\">\n<td>发生过而与现在有关</td>\n<td>has been 或 have been</td>\n<td>There has been an accident. / There have been many accidents on this\nroad.</td>\n</tr>\n<tr class=\"even\">\n<td>将来会出现</td>\n<td>will be</td>\n<td>There will be a new manager soon. / There will be two shows next\nweek.</td>\n</tr>\n</tbody>\n</table></div>\n<p>对照 <strong>There was an accident last night.</strong> 和\n<strong>Look! There’s been an accident.</strong>\n前一句明确说昨晚。后一句让人看刚发生的事和眼前情形，<strong>there’s\nbeen</strong> 是 <strong>there has been</strong>\n的缩略形式。<strong>There have been a lot of changes.</strong>\n可以用来介绍回到老家时看到的许多变化。用 <strong>will</strong>\n时，无论引出一个人还是几个人，后面都用 <strong>be</strong>。否定\n<strong>There won’t be time tomorrow.</strong>，提问 <strong>Will there\nbe anyone at the station?</strong></p>\n<p>把 U038\n的空房间场景改成口头观察。上周墙上有钟、墙上有三张画、地上有地毯，先列单复数再写三句。然后安排车站接人和天气预报，分别练\n<strong>there will be somebody</strong> 和 <strong>there will be\nrain</strong>。明确过去时间的记录与现在有关的消息用两组句型对比。</p>\n",
+      "lecture_source": "U038 A–C · 原分节 07"
+    },
+    {
+      "part": 1,
+      "title": "开场精练",
+      "goal": "看名词数量和时间选 be，再把同一存现句变成否定、问句、简答或将来表达。",
+      "questions": [
+        {
+          "id": "S03-B02-C01",
+          "display_id": "C01",
+          "type": "choice",
+          "prompt": "「昨天池塘里有两只鸭子。」选合适的完整谓语。",
+          "english": "There ___ two ducks in the pond yesterday.",
+          "options": [
+            "is",
+            "were",
+            "was"
+          ]
+        },
+        {
+          "id": "S03-B02-C02",
+          "display_id": "C02",
+          "type": "write",
+          "prompt": "明天这儿会有一场音乐会。",
+          "words": [
+            "a concert / here / tomorrow"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "B02W",
+      "label": "S03-B02 开场精练",
+      "kind": "lesson",
+      "lesson_ids": [
+        "06",
+        "07",
+        "07T"
+      ]
+    },
+    {
+      "part": 1,
+      "title": "板块回练",
+      "goal": "看名词数量和时间选 be，再把同一存现句变成否定、问句、简答或将来表达。",
+      "questions": [
+        {
+          "id": "S03-B02-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "「玻璃杯里有一些水。」选合适的 be。",
+          "english": "There ___ some water in the glass.",
+          "options": [
+            "is",
+            "are",
+            "were"
+          ]
+        },
+        {
+          "id": "S03-B02-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "「昨天操场上有三名学生。」选合适的 be。",
+          "english": "There ___ three students on the playground yesterday.",
+          "options": [
+            "was",
+            "are",
+            "were"
+          ]
+        },
+        {
+          "id": "S03-B02-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "「屋里有椅子吗？」选出正确的问句。",
+          "english": "",
+          "options": [
+            "There are any chairs in the room?",
+            "Are there any chairs in the room?",
+            "Do there are any chairs in the room?"
+          ]
+        },
+        {
+          "id": "S03-B02-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "老师问昨天有没有牛奶。选正确的肯定简答。",
+          "english": "Was there any milk yesterday?",
+          "options": [
+            "Yes, there was.",
+            "Yes, there were.",
+            "Yes, it was."
+          ]
+        },
+        {
+          "id": "S03-B02-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "「包里没有铅笔。」选正确的否定句。",
+          "english": "",
+          "options": [
+            "There are no pencil in the bag.",
+            "There isn't any pencils in the bag.",
+            "There aren't any pencils in the bag."
+          ]
+        },
+        {
+          "id": "S03-B02-06",
+          "display_id": "06",
+          "type": "choice",
+          "prompt": "「下个月会有两场演出。」选合适的谓语。",
+          "english": "There ___ two shows next month.",
+          "options": [
+            "will are",
+            "will be",
+            "are be"
+          ]
+        },
+        {
+          "id": "S03-B02-RC-07",
+          "display_id": "07",
+          "type": "choice",
+          "prompt": "哪一个短语里的 there 是「在那边」？",
+          "english": "There is a new café over there.",
+          "options": [
+            "There is",
+            "over there",
+            "a new café"
+          ]
+        },
+        {
+          "id": "S03-B02-RC-08",
+          "display_id": "08",
+          "type": "choice",
+          "prompt": "选出与 There is no milk. 意思相同的句子。",
+          "english": "",
+          "options": [
+            "There is any milk.",
+            "There is not no milk.",
+            "There isn't any milk."
+          ]
+        },
+        {
+          "id": "S03-B02-RC-09",
+          "display_id": "09",
+          "type": "choice",
+          "prompt": "「你们昨天待的酒店有游泳池吗？」选问句。",
+          "english": "",
+          "options": [
+            "Was there a swimming pool at your hotel?",
+            "Were there a swimming pool at your hotel?",
+            "It was a swimming pool at your hotel?"
+          ]
+        },
+        {
+          "id": "S03-B02-RC-10",
+          "display_id": "10",
+          "type": "choice",
+          "prompt": "「这条路上近来已经发生很多事故。」选完成式。",
+          "english": "___ many accidents on this road recently.",
+          "options": [
+            "There has been",
+            "There have been",
+            "There will be"
+          ]
+        },
+        {
+          "id": "S03-B02-RC-11",
+          "display_id": "11",
+          "type": "choice",
+          "prompt": "选出语序正确的问句。",
+          "english": "问班里有多少名学生。",
+          "options": [
+            "How many students there are in the class?",
+            "How many students is there in the class?",
+            "How many students are there in the class?"
+          ]
+        },
+        {
+          "id": "S03-B02-RC-12",
+          "display_id": "12",
+          "type": "choice",
+          "prompt": "「明天不会有时间。」选合适的形式。",
+          "english": "___ time tomorrow.",
+          "options": [
+            "There won't be",
+            "There wasn't",
+            "There isn't been"
+          ]
+        },
+        {
+          "id": "S03-B02-07",
+          "display_id": "13",
+          "type": "write",
+          "prompt": "瓶子里有一些果汁。",
+          "words": [
+            "some juice / in the bottle"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B02-08",
+          "display_id": "14",
+          "type": "write",
+          "prompt": "昨晚大厅里有一场会议。",
+          "words": [
+            "a meeting / in the hall / last night"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B02-09",
+          "display_id": "15",
+          "type": "write",
+          "prompt": "昨天操场上有四个孩子。",
+          "words": [
+            "four children / on the playground / yesterday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B02-10",
+          "display_id": "16",
+          "type": "write",
+          "prompt": "冰箱里没有鸡蛋。请用 any。",
+          "words": [
+            "any eggs / in the fridge"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B02-11",
+          "display_id": "17",
+          "type": "write",
+          "prompt": "书桌上有台灯吗？",
+          "words": [
+            "a lamp / on the desk"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B02-12",
+          "display_id": "18",
+          "type": "write",
+          "prompt": "明天这里会有两场比赛。",
+          "words": [
+            "two games / here / tomorrow"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B02-RW-19",
+          "display_id": "19",
+          "type": "write",
+          "prompt": "「我可以把箱子放那儿。」用地点 there。",
+          "words": [
+            "I / can / put / the box / there"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B02-RW-20",
+          "display_id": "20",
+          "type": "write",
+          "prompt": "「汤里什么都没有。」请用 nothing。",
+          "words": [
+            "nothing / in the soup"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B02-RW-21",
+          "display_id": "21",
+          "type": "write",
+          "prompt": "「我们昨天到时，剧院门外排了很长的队。」",
+          "words": [
+            "when / we / arrive / the theatre / a long queue / outside / yesterday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B02-RW-22",
+          "display_id": "22",
+          "type": "write",
+          "prompt": "「过去这家酒店有五百五十间客房。」",
+          "words": [
+            "550 rooms / at the hotel / in the past"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B02-RW-23",
+          "display_id": "23",
+          "type": "write",
+          "prompt": "「看，刚下过一阵暴雨！」请用 there be 的完成式。",
+          "words": [
+            "look / a storm / just"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B02-RW-24",
+          "display_id": "24",
+          "type": "write",
+          "prompt": "「我认为明天不会有问题。」用 I don't think 开头。",
+          "words": [
+            "I / think / any problems / tomorrow"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "B02",
+      "label": "S03-B02",
+      "kind": "board",
+      "lesson_ids": [
+        "06",
+        "07",
+        "07T"
+      ]
+    },
+    {
+      "part": 2,
+      "title": "空主语 it 与具体指代",
+      "goal": "用 it 说天气、温度、日期、时间和距离，分清空主语 it、指代 it 和存现句 there。",
+      "questions": [
+        {
+          "id": "S03-01-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "在这句里 it 有具体指代。它指什么？",
+          "english": "I like this book. It's interesting.",
+          "options": [
+            "说话人",
+            "this book",
+            "周围的天气"
+          ]
+        },
+        {
+          "id": "S03-01-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "哪一句的 it 用来报周围的温度？",
+          "english": "",
+          "options": [
+            "It is hot in this room.",
+            "I bought a soup bowl. It is hot to the touch.",
+            "It's my book."
+          ]
+        },
+        {
+          "id": "S03-01-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "原课两句相邻的话里，第二句有哪个主语？",
+          "english": "It's ten o'clock. You're late again.",
+          "options": [
+            "it",
+            "o'clock",
+            "you"
+          ]
+        },
+        {
+          "id": "S03-01-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "同学刚介绍了那列车，你想问「那是快车吗？」怎么问？",
+          "english": "",
+          "options": [
+            "Is it a fast train?",
+            "Is there a fast train?",
+            "Does it a fast train?"
+          ]
+        },
+        {
+          "id": "S03-01-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "我喜欢这本书，它很有趣。",
+          "words": [
+            "like /  book /  interesting"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-01-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "“那是什么声音？”“是一列火车。”",
+          "words": [
+            "noise /  train"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-01-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "我不喜欢这碗汤，太咸了。",
+          "words": [
+            "like /  soup /  too /  salty"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-01-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "我不打算买这件衬衫，太贵了。",
+          "words": [
+            "buy /  shirt /  too /  expensive"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-01-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "你家房子外面停着一辆红色的车。是你的吗？",
+          "words": [
+            "red /  car /  outside /  house"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-01-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "“那座建筑物是什么？”“是一所学校。”",
+          "words": [
+            "building /  school"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-01-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "这间屋子里很热。",
+          "words": [
+            "hot /  room"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-01-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "「这里很冷。」请用空主语 it。",
+          "words": [
+            "cold / here"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-01-W-09",
+          "display_id": "09",
+          "type": "write",
+          "prompt": "「我尝了汤。它是冷的。」请用 it 指代汤。",
+          "words": [
+            "I / taste / the soup / it / cold"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "01",
+      "label": "S03-01",
+      "kind": "lesson",
+      "lecture": "<p>原课从「这屋子太热了」切入。把三种英文说法放在一起，注意说话人选了谁作主语。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>英语</th>\n<th>句子从什么说起</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>This room is hot.</td>\n<td>用 the room 作主语来描述房间，也可以说房间里很热</td>\n</tr>\n<tr class=\"even\">\n<td>In this room, the temperature is too high.</td>\n<td>明说温度这个量很高</td>\n</tr>\n<tr class=\"odd\">\n<td>It’s hot in this room.</td>\n<td>用 it 占主语位置，说屋里的冷热</td>\n</tr>\n</tbody>\n</table></div>\n<p>最后一句里的 <strong>it</strong> 没有可以单独翻出来的事物，<strong>in\nthis room</strong>\n告诉我们天气或温度判断适用的地方。它是通常所说的「空主语」或非指代\nit。再读 <strong>I like this book. It’s interesting.</strong>，这次\n<strong>it</strong> 指 <strong>this book</strong>。原文里的 <strong>It’s\nten o’clock. You’re late again.</strong> 有两个独立句子。第一句的 it\n报时，第二句的 you 指说话的对象。</p>\n<p>让学生把 <strong>It’s cold here.</strong> 与 <strong>Taste the soup.\nIt’s cold.</strong>\n对着读。先看有没有可以指回去的汤，再判断说的是环境还是具体物品。</p>\n",
+      "lecture_source": "审阅稿 03 与 03-a 例 19 · U037、U039 · 原分节 01"
+    },
+    {
+      "part": 2,
+      "title": "天气温度与进行中的天气事件",
+      "goal": "用 it 说天气、温度、日期、时间和距离，分清空主语 it、指代 it 和存现句 there。",
+      "questions": [
+        {
+          "id": "S03-02W-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "用 it 描写外面的天气。",
+          "english": "",
+          "options": [
+            "It's cold outside.",
+            "There is cold outside.",
+            "Is cold outside."
+          ]
+        },
+        {
+          "id": "S03-02W-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "哪一句说雨正在下？",
+          "english": "",
+          "options": [
+            "It rains here a lot.",
+            "It's raining now.",
+            "There was a lot of rain last night."
+          ]
+        },
+        {
+          "id": "S03-02W-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "「昨天天气温暖而晴朗」，选相符的时态。",
+          "english": "",
+          "options": [
+            "It is warm and sunny yesterday.",
+            "There was warm and sunny yesterday.",
+            "It was warm and sunny yesterday."
+          ]
+        },
+        {
+          "id": "S03-02W-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "要用名词 rain 说冬天的降雨量，选出完整的一句。",
+          "english": "",
+          "options": [
+            "It rains a lot in winter.",
+            "There is a lot of rain in winter.",
+            "There rains a lot in winter."
+          ]
+        },
+        {
+          "id": "S03-02W-C-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "「今天外面有十度。」选出这一温度说法。",
+          "english": "",
+          "options": [
+            "It is ten degrees outside today.",
+            "It has ten degrees outside today.",
+            "There are ten degrees weather outside today."
+          ]
+        },
+        {
+          "id": "S03-02W-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "今天阳光明媚，但并不温暖。",
+          "words": [
+            "sunny /  today /  warm"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "今天不热。",
+          "words": [
+            "hot /  today"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "今天刮风。",
+          "words": [
+            "windy /  today"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "正在下雨。",
+          "words": [
+            "rain"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "没在下雨。在下雪吗？",
+          "words": [
+            "rain /  snow"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "这里经常下雨。昨天没下雨。这里经常下雪吗？",
+          "words": [
+            "rain /  lot /  yesterday /  snow /  very often"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "今天很暖和。",
+          "words": [
+            "warm /  today"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "今天天气真好。",
+          "words": [
+            "nice /  day /  today"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-09",
+          "display_id": "09",
+          "type": "write",
+          "prompt": "冬天下很多雨。冬天的降雨量很大。",
+          "words": [
+            "rain /  lot /  winter"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-10",
+          "display_id": "10",
+          "type": "write",
+          "prompt": "昨天风很大。昨天刮了很大的风。",
+          "words": [
+            "very /  windy /  strong wind /  yesterday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-11",
+          "display_id": "11",
+          "type": "write",
+          "prompt": "又下雨了。",
+          "words": [
+            "rain /  again"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-12",
+          "display_id": "12",
+          "type": "write",
+          "prompt": "天气很冷。",
+          "words": [
+            "cold"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-13",
+          "display_id": "13",
+          "type": "write",
+          "prompt": "起风了。",
+          "words": [
+            "windy"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-14",
+          "display_id": "14",
+          "type": "write",
+          "prompt": "阳光明媚。",
+          "words": [
+            "sunny"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-15",
+          "display_id": "15",
+          "type": "write",
+          "prompt": "正在下雪。",
+          "words": [
+            "snow"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-16",
+          "display_id": "16",
+          "type": "write",
+          "prompt": "多云。",
+          "words": [
+            "cloudy"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-17",
+          "display_id": "17",
+          "type": "write",
+          "prompt": "今天天气不太好，阴天多云。",
+          "words": [
+            "weather /  nice /  today /  cloudy"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-18",
+          "display_id": "18",
+          "type": "write",
+          "prompt": "昨天刮了很大的风。",
+          "words": [
+            "strong wind /  yesterday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-19",
+          "display_id": "19",
+          "type": "write",
+          "prompt": "昨天天气真好，温暖又晴朗。",
+          "words": [
+            "nice /  day /  yesterday /  warm /  sunny"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-20",
+          "display_id": "20",
+          "type": "write",
+          "prompt": "昨晚有暴风雨。你听到了吗？",
+          "words": [
+            "storm /  last night /  hear"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-21",
+          "display_id": "21",
+          "type": "write",
+          "prompt": "我很害怕，因为天太黑了。",
+          "words": [
+            "afraid /  very /  dark"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-22",
+          "display_id": "22",
+          "type": "write",
+          "prompt": "这里经常很冷，但雨水并不多。",
+          "words": [
+            "often /  cold /  here /  much /  rain"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-23",
+          "display_id": "23",
+          "type": "write",
+          "prompt": "今天外面有10度。",
+          "words": [
+            "10 degrees /  outside /  today"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-24",
+          "display_id": "24",
+          "type": "write",
+          "prompt": "「今天起雾了。」请用 foggy。",
+          "words": [
+            "foggy / today"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02W-W-25",
+          "display_id": "25",
+          "type": "write",
+          "prompt": "「外面是零摄氏度。」请用 it 报温度。",
+          "words": [
+            "zero degrees Celsius / outside"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "02W",
+      "label": "S03-02W",
+      "kind": "lesson",
+      "lecture": "<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>要说的内容</th>\n<th>例句</th>\n<th>结构</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>气温</td>\n<td>It is ten degrees outside today.</td>\n<td>it + be + 温度</td>\n</tr>\n<tr class=\"even\">\n<td>一般天气</td>\n<td>It’s warm. / It’s a nice day today.</td>\n<td>it + be + 状态</td>\n</tr>\n<tr class=\"odd\">\n<td>同一句有两种描述</td>\n<td>It’s sunny today, but it isn’t warm.</td>\n<td>两个分句都用空主语 it</td>\n</tr>\n<tr class=\"even\">\n<td>正在发生</td>\n<td>It’s raining. / Is it snowing?</td>\n<td>it + be + 动词 ing</td>\n</tr>\n<tr class=\"odd\">\n<td>经常发生或说过去</td>\n<td>It rains a lot here. / It didn’t rain yesterday.</td>\n<td>用 rains 或 didn’t rain</td>\n</tr>\n<tr class=\"even\">\n<td>现在和昨日</td>\n<td>It was warm and sunny yesterday. / It’s cloudy today.</td>\n<td>观察过去和现在要换 be</td>\n</tr>\n</tbody>\n</table></div>\n<p>把天气词扩到\n<strong>fine、windy、cloudy、foggy、sunny、cold、warm、hot、dark</strong>。<strong>It\nis cold.</strong> 中 is 连接形容词；<strong>It is raining.</strong> 中\nis 和 raining 组成进行形式。<strong>It rains a lot in winter.</strong>\n用动词 rains；<strong>There is a lot of rain in winter.</strong>\n引出名词 rain。<strong>It was very windy yesterday.</strong> 和\n<strong>There was a strong wind yesterday.</strong> 也是同样对照。</p>\n",
+      "lecture_source": "审阅稿 03-a 例 1–4、14–15 · U039 A–B · 原分节 02"
+    },
+    {
+      "part": 2,
+      "title": "时间星期与日期",
+      "goal": "用 it 说天气、温度、日期、时间和距离，分清空主语 it、指代 it 和存现句 there。",
+      "questions": [
+        {
+          "id": "S03-02D-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "「现在几点了？」选问句。",
+          "english": "",
+          "options": [
+            "What time it is?",
+            "What time is it?",
+            "What is time it?"
+          ]
+        },
+        {
+          "id": "S03-02D-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "「十点半了。」选出一个完整的报时句。",
+          "english": "",
+          "options": [
+            "There is half past ten.",
+            "Is it half past ten?",
+            "It is half past ten."
+          ]
+        },
+        {
+          "id": "S03-02D-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "「昨天是我的生日。」选出合适的时间和动词。",
+          "english": "",
+          "options": [
+            "It was my birthday yesterday.",
+            "It is my birthday yesterday.",
+            "There was my birthday yesterday."
+          ]
+        },
+        {
+          "id": "S03-02D-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "哪个时间是差一刻十一点？",
+          "english": "",
+          "options": [
+            "a quarter past eleven",
+            "a quarter to eleven",
+            "half past eleven"
+          ]
+        },
+        {
+          "id": "S03-02D-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "现在十点钟了。你又迟到了。",
+          "words": [
+            "ten o'clock /  late /  again"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02D-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "现在几点了？",
+          "words": [
+            "time"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02D-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "现在是十点半。",
+          "words": [
+            "half past ten"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02D-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "时间很晚了。",
+          "words": [
+            "late"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02D-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "是时候回家了。",
+          "words": [
+            "time /  go home"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02D-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "今天是星期几？",
+          "words": [
+            "day"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02D-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "今天是星期四。",
+          "words": [
+            "Thursday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02D-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "今天是3月16日。",
+          "words": [
+            "16 March"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02D-W-09",
+          "display_id": "09",
+          "type": "write",
+          "prompt": "昨天是我的生日。",
+          "words": [
+            "birthday /  yesterday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02D-W-10",
+          "display_id": "10",
+          "type": "write",
+          "prompt": "我们现在必须走了，时间很晚了。",
+          "words": [
+            "go /  now /  very /  late"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02D-W-11",
+          "display_id": "11",
+          "type": "write",
+          "prompt": "“今天星期几？星期二吗？”“不，今天是星期三。”",
+          "words": [
+            "day /  today /  Tuesday /  Wednesday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02D-W-12",
+          "display_id": "12",
+          "type": "write",
+          "prompt": "今天是莉萨的生日，她27岁了。",
+          "words": [
+            "Lisa's birthday /  today /  27"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02D-W-13",
+          "display_id": "13",
+          "type": "write",
+          "prompt": "用 What's 开头问「现在几点了？」",
+          "words": [
+            "the time"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02D-W-14",
+          "display_id": "14",
+          "type": "write",
+          "prompt": "「现在十点一刻。」请用 quarter。",
+          "words": [
+            "a quarter / past ten"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02D-W-15",
+          "display_id": "15",
+          "type": "write",
+          "prompt": "「今天是星期三。」用 it。",
+          "words": [
+            "Wednesday / today"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "02D",
+      "label": "S03-02D",
+      "kind": "lesson",
+      "lecture": "<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>场景</th>\n<th>原课和 U039 例句</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>问时间与报时</td>\n<td>What time is it? It’s half past ten. / It’s ten o’clock.</td>\n</tr>\n<tr class=\"even\">\n<td>说时间晚了</td>\n<td>It’s late. We have to go.</td>\n</tr>\n<tr class=\"odd\">\n<td>表示时候到了</td>\n<td>It’s time to go home.</td>\n</tr>\n<tr class=\"even\">\n<td>星期几</td>\n<td>What day is it? It’s Thursday today.</td>\n</tr>\n<tr class=\"odd\">\n<td>日期</td>\n<td>It’s 16 March today. / It’s March 16 today.</td>\n</tr>\n<tr class=\"even\">\n<td>昨天的日期或生日</td>\n<td>It was my birthday yesterday.</td>\n</tr>\n</tbody>\n</table></div>\n<p>比较 <strong>It’s half past ten.</strong>、<strong>It’s a quarter\npast ten.</strong>、<strong>It’s a quarter to eleven.</strong>\n时针和分针提供语境。书写中的 <strong>16 March / March 16</strong>\n都能表示三月十六日。读原课的 <strong>It’s ten o’clock. You’re late\nagain.</strong>，解释第一句的 it 和第二句的 you 各做什么。</p>\n",
+      "lecture_source": "审阅稿 03-a 例 5–10、16–17 · U039 A · 原分节 02"
+    },
+    {
+      "part": 2,
+      "title": "距离与耗时",
+      "goal": "用 it 说天气、温度、日期、时间和距离，分清空主语 it、指代 it 和存现句 there。",
+      "questions": [
+        {
+          "id": "S03-02L-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "「从这里到车站有多远？」选正确问法。",
+          "english": "",
+          "options": [
+            "How far it is from here to the station?",
+            "How long is it from here to the station?",
+            "How far is it from here to the station?"
+          ]
+        },
+        {
+          "id": "S03-02L-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "要说去车站有一段远路，选教材搭配。",
+          "english": "",
+          "options": [
+            "It's a long way from here to the station.",
+            "There has many ways here.",
+            "It's far a way to the station."
+          ]
+        },
+        {
+          "id": "S03-02L-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "回答「要多久」该用哪一句？",
+          "english": "How long does it take by car?",
+          "options": [
+            "It's ten kilometres.",
+            "It takes ten minutes.",
+            "It is three kilometres away."
+          ]
+        },
+        {
+          "id": "S03-02L-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "「我花了三天读完那本书。」选用 it、过去式的一句。",
+          "english": "",
+          "options": [
+            "I take three days to read the book.",
+            "It is three days from the book.",
+            "It took me three days to read the book."
+          ]
+        },
+        {
+          "id": "S03-02L-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "从我们家到市中心有三公里远。",
+          "words": [
+            "three kilometres /  house /  city centre"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "从纽约到洛杉矶有多远？",
+          "words": [
+            "far /  New York /  Los Angeles"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "从这里到车站有一段很长的路程。",
+          "words": [
+            "long way /  here /  station"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "我们可以步行回家，路并不远。",
+          "words": [
+            "walk home /  far"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "从机场到市中心有十公里远。",
+          "words": [
+            "ten kilometres /  airport /  city centre"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "“你想步行去酒店吗？”“我不知道。有多远？”",
+          "words": [
+            "want /  walk /  hotel /  know /  far"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "从这里到车站有多远？",
+          "words": [
+            "far /  here /  station"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "从酒店到海滩有多远？",
+          "words": [
+            "far /  hotel /  beach"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-09",
+          "display_id": "09",
+          "type": "write",
+          "prompt": "从纽约到华盛顿有多远？",
+          "words": [
+            "far /  New York /  Washington"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-10",
+          "display_id": "10",
+          "type": "write",
+          "prompt": "从你家到机场有多远？",
+          "words": [
+            "far /  house /  airport"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-11",
+          "display_id": "11",
+          "type": "write",
+          "prompt": "从这里到最近的商店有一段很长的路。",
+          "words": [
+            "long way /  here /  nearest /  shop"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-12",
+          "display_id": "12",
+          "type": "write",
+          "prompt": "从北京到天津有100公里远。",
+          "words": [
+            "100 kilometres /  Beijing /  Tianjin"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-13",
+          "display_id": "13",
+          "type": "write",
+          "prompt": "「坐车从我家到车站要十分钟。」请用 it。",
+          "words": [
+            "by car / ten minutes / from my house to the station"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-14",
+          "display_id": "14",
+          "type": "write",
+          "prompt": "「从市中心坐车到机场要多久？」用 How long。",
+          "words": [
+            "how long / by car / from the city centre to the airport"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-15",
+          "display_id": "15",
+          "type": "write",
+          "prompt": "「昨晚我们走回家花了二十分钟。」请用 It took。",
+          "words": [
+            "twenty minutes / us / walk home / last night"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02L-W-16",
+          "display_id": "16",
+          "type": "write",
+          "prompt": "「Tom 给浴室刷漆用了多久？」用 it。",
+          "words": [
+            "how long / Tom / paint the bathroom"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "02L",
+      "label": "S03-02L",
+      "kind": "lesson",
+      "lecture": "<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>距离用法</th>\n<th>例句</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>距离和起终点</td>\n<td>It’s 100 kilometres from Beijing to Tianjin.</td>\n</tr>\n<tr class=\"even\">\n<td>教材例句</td>\n<td>It’s three kilometres from our house to the city centre.</td>\n</tr>\n<tr class=\"odd\">\n<td>问距离</td>\n<td>How far is it from New York to Los Angeles?</td>\n</tr>\n<tr class=\"even\">\n<td>远路</td>\n<td>It’s a long way from here to the station.</td>\n</tr>\n<tr class=\"odd\">\n<td>近路</td>\n<td>We can walk home. It isn’t far.</td>\n</tr>\n</tbody>\n</table></div>\n<p>U039 用 <strong>Is it far?</strong> 和 <strong>It isn’t far.</strong>\n演示问句与否定句，用 <strong>It’s a long way.</strong>\n表达路远。给出酒店和海滩、家和机场、车站和学校，让学生换起点终点。</p>\n<p>U048 补充了另一种问法。<strong>How far is it?</strong>\n问多远，答案可用公里数。<strong>How long does it take?</strong>\n问多久，答案用时间长度。<strong>It takes ten minutes by car from my\nhouse to the station.</strong> 可以再具体说 <strong>It takes me ten\nminutes to get to work.</strong> 换到过去时读 <strong>It took me three\ndays to read it.</strong>，开头的 it 占主语位置，末尾的 it\n可指前文说的书。</p>\n",
+      "lecture_source": "审阅稿 03-a 例 11–13、18 · U039 A、U048 · 原分节 02"
+    },
+    {
+      "part": 2,
+      "title": "it is to 与 it is that",
+      "goal": "用 it 说天气、温度、日期、时间和距离，分清空主语 it、指代 it 和存现句 there。",
+      "questions": [
+        {
+          "id": "S03-02E-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "用课文结构说「再见到你真好」。",
+          "english": "",
+          "options": [
+            "Is nice to see you again.",
+            "It's nice to see you again.",
+            "There's nice to see you again."
+          ]
+        },
+        {
+          "id": "S03-02E-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "哪项是以下句子评价的事情？",
+          "english": "It wasn't easy to find your house.",
+          "options": [
+            "wasn't",
+            "your house 作人名",
+            "to find your house"
+          ]
+        },
+        {
+          "id": "S03-02E-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "「你要离开，这是真的吗？」选出完整问句。",
+          "english": "",
+          "options": [
+            "Is it true that you're going away?",
+            "Is true that you're going away?",
+            "There is true that you're going away?"
+          ]
+        },
+        {
+          "id": "S03-02E-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "「在办公室打给你方便吗？」教材结构怎么问？",
+          "english": "",
+          "options": [
+            "It is possible phone you at your office?",
+            "Is there possible to phone you at your office?",
+            "Is it possible to phone you at your office?"
+          ]
+        },
+        {
+          "id": "S03-02E-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "很高兴再次见到你。",
+          "words": [
+            "nice /  see /  again"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02E-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "想要理解她是根本不可能的。",
+          "words": [
+            "impossible /  understand"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02E-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "找到你家真不容易。",
+          "words": [
+            "easy /  find /  house"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02E-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "你要离开，这是真的吗？",
+          "words": [
+            "true /  go away"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02E-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "往你的办公室打电话方便吗？",
+          "words": [
+            "possible /  phone /  office"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02E-W-06",
+          "display_id": "06",
+          "type": "write",
+          "prompt": "如果你睡得很晚，早上就很难早起。",
+          "words": [
+            "go to bed /  late /  difficult /  get up /  early /  morning"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02E-W-07",
+          "display_id": "07",
+          "type": "write",
+          "prompt": "噪音太大了。在这间办公室里工作根本不可能。",
+          "words": [
+            "too much /  noise /  impossible /  work /  office"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02E-W-08",
+          "display_id": "08",
+          "type": "write",
+          "prompt": "单位里的每个人都非常友善。在这里结交朋友很容易。",
+          "words": [
+            "everybody /  very /  nice /  work /  easy /  make friends"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02E-W-09",
+          "display_id": "09",
+          "type": "write",
+          "prompt": "我喜欢旅行。去不同的地方游览非常有趣。",
+          "words": [
+            "like /  travel /  interesting /  visit /  different /  place"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02E-W-10",
+          "display_id": "10",
+          "type": "write",
+          "prompt": "有些城市不太安全。晚上独自外出是很危险的。",
+          "words": [
+            "city /  safe /  dangerous /  go out /  alone /  night"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-02E-W-11",
+          "display_id": "11",
+          "type": "write",
+          "prompt": "「有时候很难早起。」请用 it。",
+          "words": [
+            "sometimes / difficult / get up early"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "02E",
+      "label": "S03-02E",
+      "kind": "lesson",
+      "lecture": "<p>U039 的 C 部分还用 it\n先占主语位置，后面真正要评价的是一个动作或一件事。课堂可以把这组句子接在天气、报时和距离之后，看出形式相同，句意不同。</p>\n<div class=\"table-scroll\" tabindex=\"0\"><table>\n<thead>\n<tr class=\"header\">\n<th>用法</th>\n<th>教材例句</th>\n<th>理解</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td>It’s + 形容词 + to do</td>\n<td>It’s nice to see you again.</td>\n<td>高兴的是再次见到你</td>\n</tr>\n<tr class=\"even\">\n<td>It’s + 形容词 + to do</td>\n<td>It’s impossible to understand her.</td>\n<td>评价的是理解她这件事</td>\n</tr>\n<tr class=\"odd\">\n<td>过去形式</td>\n<td>It wasn’t easy to find your house.</td>\n<td>回顾找房子是否容易</td>\n</tr>\n<tr class=\"even\">\n<td>提问是否属实</td>\n<td>Is it true that you’re going away?</td>\n<td>问要离开这一消息是否属实</td>\n</tr>\n<tr class=\"odd\">\n<td>提问可不可以</td>\n<td>Is it possible to phone you at your office?</td>\n<td>询问打办公电话是否可行</td>\n</tr>\n</tbody>\n</table></div>\n<p>可以接着练 <strong>It’s dangerous to go out alone at\nnight.</strong>、<strong>It’s easy to make friends\nhere.</strong>。先圈出句首 it，再读 <strong>to go out alone at\nnight</strong> 或 <strong>to make friends\nhere</strong>，说明句里的形容词究竟在评价什么。</p>\n",
+      "lecture_source": "U039 C 与练习 39.2、39.5"
+    },
+    {
+      "part": 2,
+      "title": "回到原课的同一幅场景",
+      "goal": "用 it 说天气、温度、日期、时间和距离，分清空主语 it、指代 it 和存现句 there。",
+      "questions": [
+        {
+          "id": "S03-10-C-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "第一句说天气，第二句引出风筝。选择合适的开头。",
+          "english": "___ windy. ___ a kite in the sky.",
+          "options": [
+            "It's / There's",
+            "There's / It's",
+            "It's / It's"
+          ]
+        },
+        {
+          "id": "S03-10-C-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "什么说法交代「Maya 拥有一只带长尾巴的风筝」？",
+          "english": "",
+          "options": [
+            "There is Maya a kite with a long tail.",
+            "Maya is a kite with a long tail.",
+            "Maya has a kite with a long tail."
+          ]
+        },
+        {
+          "id": "S03-10-C-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "「站外有车。」接着说「这些车在入口旁。」哪组更合适？",
+          "english": "",
+          "options": [
+            "The cars are by the entrance. It is two cars.",
+            "There are two cars outside the station. The cars are by the entrance.",
+            "It is two cars outside the station. There is the entrance."
+          ]
+        },
+        {
+          "id": "S03-10-C-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "「我有点冷。」这里说的是人的感受，选哪句？",
+          "english": "",
+          "options": [
+            "I have a little cold.",
+            "There is a little cold.",
+            "I'm a little cold."
+          ]
+        },
+        {
+          "id": "S03-10-W-01",
+          "display_id": "01",
+          "type": "write",
+          "prompt": "「刮风了。天上有一只风筝。」",
+          "words": [
+            "windy / a kite / in the sky"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-10-W-02",
+          "display_id": "02",
+          "type": "write",
+          "prompt": "「我有一只带长尾巴的风筝。」",
+          "words": [
+            "I / a kite / a long tail"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-10-W-03",
+          "display_id": "03",
+          "type": "write",
+          "prompt": "「最小的孩子已经六岁了。」",
+          "words": [
+            "the youngest child / already / six years old"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-10-W-04",
+          "display_id": "04",
+          "type": "write",
+          "prompt": "「今晚电视上没什么节目。现在也晚了。」",
+          "words": [
+            "nothing / on TV / tonight / late / now"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-10-W-05",
+          "display_id": "05",
+          "type": "write",
+          "prompt": "「那边有个公交站。离这儿不远。」",
+          "words": [
+            "a bus stop / over there / not far from here"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "10",
+      "label": "S03-10",
+      "kind": "lesson",
+      "lecture": "<p>先看公园里的风筝。<strong>It’s windy. There’s a kite in the sky. I\nhave a kite with a long tail.</strong>\n第一条交代天气，第二条引出空中的风筝，第三条说我有风筝并补充长尾巴。再说\n<strong>The youngest child is already six years\nold.</strong>，说明最小孩子的年龄。</p>\n<p>换回车站场景。<strong>It’s eight o’clock. There are two cars outside\nthe station. The cars are by the entrance.</strong>\n依次报时、引出两辆车、说明已知车辆的位置。分节笔记最后一组要求把同一个场景说完整，再说明为什么选\n<strong>it、there、have、be</strong> 或 <strong>with</strong>。</p>\n",
+      "lecture_source": "审阅稿 总结第 3–5 项 · 原分节 10"
+    },
+    {
+      "part": 2,
+      "title": "开场精练",
+      "goal": "用 it 说天气、温度、日期、时间和距离，分清空主语 it、指代 it 和存现句 there。",
+      "questions": [
+        {
+          "id": "S03-B03-C01",
+          "display_id": "C01",
+          "type": "choice",
+          "prompt": "在说当天的天气，选合适的一句。",
+          "english": "",
+          "options": [
+            "Is windy today.",
+            "There is windy today.",
+            "It is windy today."
+          ]
+        },
+        {
+          "id": "S03-B03-C02",
+          "display_id": "C02",
+          "type": "write",
+          "prompt": "现在六点。",
+          "words": [
+            "six o'clock / now"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "B03W",
+      "label": "S03-B03 开场精练",
+      "kind": "lesson",
+      "lesson_ids": [
+        "01",
+        "02W",
+        "02D",
+        "02L",
+        "02E",
+        "10"
+      ]
+    },
+    {
+      "part": 2,
+      "title": "板块回练",
+      "goal": "用 it 说天气、温度、日期、时间和距离，分清空主语 it、指代 it 和存现句 there。",
+      "questions": [
+        {
+          "id": "S03-B03-01",
+          "display_id": "01",
+          "type": "choice",
+          "prompt": "「今天下着雨。」选合适的一句。",
+          "english": "",
+          "options": [
+            "It is raining today.",
+            "Is raining today.",
+            "There is raining today."
+          ]
+        },
+        {
+          "id": "S03-B03-02",
+          "display_id": "02",
+          "type": "choice",
+          "prompt": "哪一句的 it 指的是上文提到的具体物品？",
+          "english": "",
+          "options": [
+            "It is ten o'clock.",
+            "I found your bag. It is on the chair.",
+            "It is cold outside."
+          ]
+        },
+        {
+          "id": "S03-B03-03",
+          "display_id": "03",
+          "type": "choice",
+          "prompt": "「今天是星期三。」选出合适的主语。",
+          "english": "___ is Wednesday today.",
+          "options": [
+            "There",
+            "They",
+            "It"
+          ]
+        },
+        {
+          "id": "S03-B03-04",
+          "display_id": "04",
+          "type": "choice",
+          "prompt": "这句的 is 在做什么？",
+          "english": "It is snowing outside.",
+          "options": [
+            "和 snowing 组成进行形式",
+            "连接表示身份的名词",
+            "和 snowing 组成过去式"
+          ]
+        },
+        {
+          "id": "S03-B03-05",
+          "display_id": "05",
+          "type": "choice",
+          "prompt": "「从这里到公园有两公里。」用空主语 it 的表达是哪一句？",
+          "english": "",
+          "options": [
+            "There are two kilometres from here to the park.",
+            "It is two kilometres from here to the park.",
+            "Two kilometres is from here to the park."
+          ]
+        },
+        {
+          "id": "S03-B03-06",
+          "display_id": "06",
+          "type": "choice",
+          "prompt": "「现在八点，站外有两辆车。」选合适的一组句子。",
+          "english": "",
+          "options": [
+            "There is eight o'clock. It is two cars outside the station.",
+            "It is eight o'clock. It is two cars outside the station.",
+            "It is eight o'clock. There are two cars outside the station."
+          ]
+        },
+        {
+          "id": "S03-B03-RC-07",
+          "display_id": "07",
+          "type": "choice",
+          "prompt": "哪一句的 it 指前面提到的物品？",
+          "english": "",
+          "options": [
+            "Here is the ice. It is very cold.",
+            "It is twelve o'clock.",
+            "It is cold outside."
+          ]
+        },
+        {
+          "id": "S03-B03-RC-08",
+          "display_id": "08",
+          "type": "choice",
+          "prompt": "车站离学校有多远，选出问距离的组合。",
+          "english": "",
+          "options": [
+            "How long is it?",
+            "What time is it?",
+            "How far is it?"
+          ]
+        },
+        {
+          "id": "S03-B03-RC-09",
+          "display_id": "09",
+          "type": "choice",
+          "prompt": "哪句用 rain 作谓语，描述经常发生的天气？",
+          "english": "",
+          "options": [
+            "It is raining now.",
+            "It rains a lot here in spring.",
+            "There is a lot of rain here in spring."
+          ]
+        },
+        {
+          "id": "S03-B03-RC-10",
+          "display_id": "10",
+          "type": "choice",
+          "prompt": "哪句问「到机场需要多久」？",
+          "english": "",
+          "options": [
+            "How long does it take to get to the airport?",
+            "How far is it from here to the airport?",
+            "What day is it today?"
+          ]
+        },
+        {
+          "id": "S03-B03-RC-11",
+          "display_id": "11",
+          "type": "choice",
+          "prompt": "选出「很难找到你家」的过去式表达。",
+          "english": "",
+          "options": [
+            "There wasn't easy to find your house.",
+            "Wasn't easy to find your house.",
+            "It wasn't easy to find your house."
+          ]
+        },
+        {
+          "id": "S03-B03-RC-12",
+          "display_id": "12",
+          "type": "choice",
+          "prompt": "「昨天风很大」和「昨天刮了很大的风」用哪两种结构？",
+          "english": "",
+          "options": [
+            "There was very windy. / It was a strong wind.",
+            "It was very windy. / There was a strong wind.",
+            "It was windy. / It was wind."
+          ]
+        },
+        {
+          "id": "S03-B03-07",
+          "display_id": "13",
+          "type": "write",
+          "prompt": "昨晚很冷。",
+          "words": [
+            "cold / last night"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B03-08",
+          "display_id": "14",
+          "type": "write",
+          "prompt": "外面正在下雪。",
+          "words": [
+            "snow / outside"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B03-09",
+          "display_id": "15",
+          "type": "write",
+          "prompt": "用 it 报一下这里的温度。这里有二十摄氏度。",
+          "words": [
+            "twenty degrees Celsius / in here"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B03-10",
+          "display_id": "16",
+          "type": "write",
+          "prompt": "今天是六月一日。请用 June 1st。",
+          "words": [
+            "June 1st / today"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B03-11",
+          "display_id": "17",
+          "type": "write",
+          "prompt": "现在下午四点。",
+          "words": [
+            "four o'clock / in the afternoon / now"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B03-12",
+          "display_id": "18",
+          "type": "write",
+          "prompt": "从这里到车站有两公里。",
+          "words": [
+            "two kilometres / from here to the station"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B03-RW-19",
+          "display_id": "19",
+          "type": "write",
+          "prompt": "「今天外面很冷，但昨天很暖和。」",
+          "words": [
+            "cold / outside today / warm / yesterday"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B03-RW-20",
+          "display_id": "20",
+          "type": "write",
+          "prompt": "「从酒店到学校有多远？」",
+          "words": [
+            "how far / from the hotel to the school"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B03-RW-21",
+          "display_id": "21",
+          "type": "write",
+          "prompt": "「我去年花了六个月学会开车。」用 It took。",
+          "words": [
+            "six months / me / learn to drive / last year"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B03-RW-22",
+          "display_id": "22",
+          "type": "write",
+          "prompt": "「这台咖啡机很好用。」用 It is easy … 写「使用这台咖啡机很容易」。",
+          "words": [
+            "easy / use this coffee machine"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B03-RW-23",
+          "display_id": "23",
+          "type": "write",
+          "prompt": "「今天是星期五。已经七点半了。」",
+          "words": [
+            "Friday today / already / half past seven"
+          ],
+          "sentence_mode": "syntax-blocks"
+        },
+        {
+          "id": "S03-B03-RW-24",
+          "display_id": "24",
+          "type": "write",
+          "prompt": "「这里正在下雨，路上车辆不多。」",
+          "words": [
+            "rain / here / much traffic / on the road"
+          ],
+          "sentence_mode": "syntax-blocks"
+        }
+      ],
+      "id": "B03",
+      "label": "S03-B03",
+      "kind": "board",
+      "lesson_ids": [
+        "01",
+        "02W",
+        "02D",
+        "02L",
+        "02E",
+        "10"
+      ]
+    }
+  ],
+  "paperFiles": {
+    "board": "data/s03-6cd60f8d1e64-board.pdf"
+  }
+}

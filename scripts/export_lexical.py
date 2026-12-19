@@ -13,7 +13,7 @@ import re
 import subprocess
 import sys
 
-from export_module import PRIVATE, ROOT, json_file, write_word_seed
+from export_module import PRIVATE, ROOT, json_file, write_course_seed
 from export_w11 import scoped_style
 
 VOID={'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
@@ -177,9 +177,9 @@ def main():
         lecture=source.with_name(source.name.replace('互动学习.html','讲解.pdf'))
         review=source.with_name(source.name.replace('互动学习.html','练习.pdf'))
         subprocess.run([sys.executable,'-B',str(ROOT/'scripts'/'export_module.py'),'--module',module,'--source',str(master_path),'--lecture-pdf',str(lecture),'--review-pdf',str(review)],check=True)
-        write_word_seed([module],PRIVATE/f'{module}-上线-老师执行.sql')
+        write_course_seed([module],PRIVATE/f'{module}-上线-老师执行.sql')
     if all((PRIVATE/f'02-{m}-题库.sql').exists() for m in ['W01','W03','W11']):
-        write_word_seed(['W01','W03','W11'],PRIVATE/'W01-W03-W11-上线-老师执行.sql')
+        write_course_seed(['W01','W03','W11'],PRIVATE/'W01-W03-W11-上线-老师执行.sql')
 
 
 if __name__=='__main__':

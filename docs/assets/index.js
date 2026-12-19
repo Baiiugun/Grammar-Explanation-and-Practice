@@ -1,4 +1,4 @@
-import { getCatalog,escapeHTML,releaseIsReady } from './cloud.js';
+import { getCatalog,escapeHTML,releaseIsReady } from './cloud.js?v=20261219-syntax';
 const target=document.querySelector('#catalog');
 try{
   const catalog=await getCatalog();
@@ -9,7 +9,7 @@ try{
       return m.published?'<a class="module active" href="study.html?module='+encodeURIComponent(m.id)+'">'+body+'<small>'+(m.format==='word-forms'?m.rule_count+' 条规则 · '+m.word_form_count+' 个词形题':m.format==='lexical'?m.knowledge_count+' 个知识点 · '+m.question_count+' 题':m.group_count+' 组练习 · '+m.question_count+' 题')+'</small><span class="module-enter" data-module-status="'+escapeHTML(m.id)+'">学习与练习 →</span></a>':'<div class="module pending">'+body+'<small>待开放</small></div>';
     }).join('')+'</div></section>';
   }).join('');
-  for(const m of catalog.modules.filter(m=>m.published&&['word-forms','lexical'].includes(m.format))){
+  for(const m of catalog.modules.filter(m=>m.published)){
     const version=m.versions[m.release],status=target.querySelector('[data-module-status="'+m.id+'"]');
     releaseIsReady({module_id:m.id,release:m.release,digest:version.digest}).then(ready=>{
       if(ready!==true&&status)status.textContent='先看讲解 · 待启用 →';

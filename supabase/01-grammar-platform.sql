@@ -230,6 +230,38 @@ returns text language sql immutable security definer set search_path = '' as $$
     else value end
   from normalized
 $$;
+-- The new sentence courses use the same contraction and punctuation rules as
+-- their original interactive HTML. Keep this separate from existing S04 grading.
+create or replace function gep_private.syntax_sentence_normalize(p_value text,p_mode text)
+returns text language plpgsql immutable security definer set search_path = '' as $$
+declare v text:=lower(normalize(coalesce(p_value,''),NFKC));
+begin
+  v:=replace(replace(v,'’',''''),'‘','''');
+  if p_mode='syntax-blocks' then
+    v:=regexp_replace(v,'[“”"]','','g');
+    v:=regexp_replace(v,$re$\m(he|she|it|there)'s (?=got\M|been\M)$re$,$re$\1 has $re$,'g');
+    v:=regexp_replace(v,$re$\m(it|he|she|there|here|that|what|where|who|how)'s\M$re$,$re$\1 is$re$,'g');
+  else
+    v:=regexp_replace(v,$re$\m(it|he|she|there)'s\M$re$,$re$\1 is$re$,'g');
+  end if;
+  v:=regexp_replace(v,$re$\mi'm\M$re$,'i am','g');
+  v:=regexp_replace(v,$re$\m(we|you|they|there)'re\M$re$,$re$\1 are$re$,'g');
+  v:=regexp_replace(v,$re$\m(i|you|we|they)'ve\M$re$,$re$\1 have$re$,'g');
+  v:=regexp_replace(v,$re$\m(i|you|we|they|he|she|it|there)'ll\M$re$,$re$\1 will$re$,'g');
+  if p_mode='syntax-blocks' then
+    v:=regexp_replace(v,$re$\m(are|is|was|were|do|does|did|have|has|had|could|would|should|must)n't\M$re$,$re$\1 not$re$,'g');
+    v:=regexp_replace(v,$re$\mcan't\M$re$,'cannot','g');
+    v:=regexp_replace(v,$re$\mwon't\M$re$,'will not','g');
+    v:=regexp_replace(v,$re$(\d)[.:](?=\d\d\M)$re$,$re$\1:$re$,'g');
+    v:=regexp_replace(v,$re$(?<!\w)'|'(?!\w)$re$,'','g');
+    v:=regexp_replace(v,$re$(?<!\d)[.!?;,]+|[.!?;,]+(?!\d)$re$,' ','g');
+  else
+    v:=regexp_replace(v,$re$\m(are|is|was|were|do|does|did)n't\M$re$,$re$\1 not$re$,'g');
+    v:=regexp_replace(v,$re$\mwon't\M$re$,'will not','g');
+    v:=regexp_replace(btrim(replace(v,',',' ')),'[.!?]+$','','g');
+  end if;
+  return btrim(regexp_replace(v,'[[:space:]]+',' ','g'));
+end $$;
 create or replace function gep_private.auto_status(p_payload jsonb,p_given jsonb)
 returns text language sql immutable security definer set search_path = '' as $$
   select case
@@ -239,6 +271,11 @@ returns text language sql immutable security definer set search_path = '' as $$
         or exists(select 1 from jsonb_array_elements_text(coalesce(p_payload->'variants','[]'::jsonb)) v
           where gep_private.word_form_normalize(v,p_payload->>'word_form_mode')=gep_private.word_form_normalize(p_given#>>'{}',p_payload->>'word_form_mode'))
       then 'correct' else 'incorrect' end
+    when p_payload ? 'sentence_mode' then case
+      when gep_private.syntax_sentence_normalize(p_given#>>'{}',p_payload->>'sentence_mode')=gep_private.syntax_sentence_normalize(p_payload->>'answer',p_payload->>'sentence_mode')
+        or exists(select 1 from jsonb_array_elements_text(coalesce(p_payload->'variants','[]'::jsonb)) v
+          where gep_private.syntax_sentence_normalize(v,p_payload->>'sentence_mode')=gep_private.syntax_sentence_normalize(p_given#>>'{}',p_payload->>'sentence_mode'))
+      then 'correct' else 'needs_review' end
     when gep_private.normalize(p_given#>>'{}')=gep_private.normalize(p_payload->>'answer')
       or exists(select 1 from jsonb_array_elements_text(coalesce(p_payload->'variants','[]'::jsonb)) v where gep_private.normalize(v)=gep_private.normalize(p_given#>>'{}'))
       then 'correct'

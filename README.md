@@ -1,11 +1,14 @@
 # Grammar Explanation and Practice
 
-英语语法讲解与在线练习课程。总目录按词法和句法组织，已接入 S04 时态与主谓一致、W01 名词与冠词、W03 形容词与副词的比较级和最高级、W11 词形变化（时态预备）。
+英语语法讲解与在线练习课程。总目录按词法和句法组织，现行课程为 S01–S04、W01 名词与冠词、W03 形容词与副词的比较级和最高级、W11 词形变化（时态预备）。最新部署和正式数据库验收见[操作记录](操作记录.md)。
 
 - [课程总目录（学生）](https://baiiugun.github.io/Grammar-Explanation-and-Practice/)
 - [W01 名词与冠词学习与练习](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=W01)
 - [W03 形容词与副词比较级和最高级学习与练习](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=W03)
 - [W11 词形变化学习与练习](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=W11)
+- [S01 主系表结构](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S01)
+- [S02 其他四种主干句型](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S02)
+- [S03 存现句与空主语](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S03)
 - [S04 学习与练习](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S04)
 - [教师工作台](https://baiiugun.github.io/Grammar-Explanation-and-Practice/%E4%BD%9C%E7%AD%94%E4%B8%8E%E4%BB%BB%E5%8A%A1-%E8%80%81%E5%B8%88%E7%99%BB%E5%BD%95%E7%89%88%E6%9C%AC.html)
 
@@ -31,6 +34,16 @@
 
 W11 从原互动 HTML 导出，离线源稿继续可供本机学习。公开网站只提供对应讲解、题面及选择项，学生提交后由数据库返回正确形式、解析与个人反馈。W11 纸质材料保存在本地课程材料目录。
 
+## S01–S03 句法课程
+
+| 板块 | 讲解与练习 | 选择 | 书写 | 合计 |
+|---|---|---:|---:|---:|
+| S01 主系表结构 | 12 节讲解、3 组开场精练、3 组板块回练 | 92 | 167 | 259 |
+| S02 其他四种主干句型 | 17 组课堂精练、5 组板块回练、1 组全讲综合回练 | 95 | 93 | 188 |
+| S03 存现句与空主语 | 14 节讲解、3 组开场精练、3 组板块回练 | 100 | 217 | 317 |
+
+S01、S03 保留按板块连续讲解、原题号、原文例句与学生板块回练。S02 保留五部分讲解、介词专题、语义色、插图、原题号及综合回练。书写题使用源稿约定的缩写、时间和标点归一化；其他合理译法由教师复核。
+
 ## 现行 S04 课程
 
 | 内容 | 题组 | 题量 | 载体 |
@@ -42,12 +55,18 @@ W11 从原互动 HTML 导出，离线源稿继续可供本机学习。公开网�
 
 纸质板块回练册 14 页（教师答案 1 页）。全讲回练册含六个板块与最终 36 题，20 页（教师答案 2 页）。题组号、题面、顺序、答案、讲解源稿保持同版，纸质页码由源稿生成。
 
+2026-12-19 更新 30 组课堂讲解与补充内容，保留 16 张图。讲解修订 `d4ba6f8ffe20` 沿用题库 `03916cd4730e`。36 组的 282 道题及两份学生 PDF 已核对一致，学生任务、草稿和提交继续使用原题库版本。
+
 ## 维护与发布
 
 课程项目保留含答案的全讲统一源稿。`scripts/export_module.py` 从同一主源生成 `docs/data/catalog.json`、不可变课程版本 JSON、同课堂稿导出的开场/小结补充内容、纸质学生 PDF 和本地私用题库 SQL。新课程沿用 W/S 课程编号。已有任务依赖原课程版本，保留目录中的历史版本映射。教师答案与私用 SQL 存放于课程材料或本机部署目录。W11 使用 `python3 -B scripts/export_w11.py --source <原互动HTML路径>`；W01/W03 使用 `python3 -B scripts/export_lexical.py --source <W01互动HTML路径> <W03互动HTML路径>`。直接从现行原 HTML 提取讲解、题面、词形、解析及音频，生成共享发布版及本机私用 SQL。
 
+2026-12-19 新增 S01–S03 的 `python3 -B scripts/export_syntax.py --source <S01互动HTML路径> <S02互动HTML路径> <S03互动HTML路径>`。脚本校对同目录的全讲统一内容 JSON，生成包含原题号、课堂讲解和纸质回练的发布文件及私用合并 SQL `部署-老师执行/S01-S02-S03-上线-老师执行.sql`。已安装语法平台的数据库由老师运行合并 SQL 一次，以单事务安装新课及源稿规定的写作判分。
+
+S04 纯讲解修订使用 `python3 -B scripts/export_module.py --module S04 --lecture-only --source <全讲统一内容.json> --board-pdf <板块回练PDF> --review-pdf <全讲回练PDF>`。先逐项校验公开题面、私用题库与已有学生 PDF，生成带独立摘要的讲解 JSON，沿用原题库与历史作答。
+
 Web 前端由 GitHub Pages 发布 `main` 分支的 `/docs`。浏览器配置中使用 Supabase 项目公开 anon key。数据库安装脚本 `supabase/01-grammar-platform.sql` 建立独立 `gep_private` schema 和 `gep_*` RPC，复用系统现有的 `public.is_teacher()` 权限判断。课程题库由老师执行本机生成的 `部署-老师执行/一次运行-语法平台与<板块>题库.sql`。已安装语法平台的数据库一次接入 W01、W03、W11 时，请老师运行 `部署-老师执行/W01-W03-W11-上线-老师执行.sql`。同一事务更新词形自动判分并导入三个不可变题库。启用线上提交前核验课程版本及 SHA-256 摘要，确认 `gep_release_status` 返回 `true`。
 
-本机审查运行 `npm ci` 和 `npm test`，浏览器全流程检查运行 `node tests/browser.e2e.mjs`（需要 Chrome 及本地 S04 与三板块合并私用 SQL，测试使用隔离数据库）。
+本机审查运行 `npm ci`（需安装依赖时）、`npm test` 或 `node --test tests/*.test.mjs`。浏览器全流程检查运行 `node tests/browser.e2e.mjs`，需要 Chrome、本地 S04、S01–S03 合并 SQL 及 W01/W03/W11 合并 SQL；全部使用隔离数据库。
 
 继续维护先读 [AGENTS.md](AGENTS.md) 与 [操作记录.md](操作记录.md)。

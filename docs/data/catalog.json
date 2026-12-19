@@ -119,19 +119,65 @@
       "id": "S01",
       "title": "主系表结构",
       "category": "句法",
-      "duration": "90 分钟"
+      "duration": "90 分钟",
+      "published": true,
+      "release": "2026-12-19-v1-全讲与板块回练-65b1cf039b9a",
+      "versions": {
+        "2026-12-19-v1-全讲与板块回练-65b1cf039b9a": {
+          "path": "data/s01-65b1cf039b9a.json",
+          "digest": "65b1cf039b9ab8466a198be5ca2272d32d29230e517a21d3002c76fa2689ea10"
+        }
+      },
+      "question_count": 259,
+      "group_count": 18,
+      "paperFiles": {
+        "board": "data/s01-65b1cf039b9a-board.pdf"
+      },
+      "format": "syntax-blocks",
+      "knowledge_count": 12
     },
     {
       "id": "S02",
       "title": "其他四种主干句型",
       "category": "句法",
-      "duration": "90 分钟"
+      "duration": "90 分钟",
+      "published": true,
+      "release": "2026-12-19-v2-审阅稿全讲与专项回练-6cd6fe02c1ee",
+      "versions": {
+        "2026-12-19-v2-审阅稿全讲与专项回练-6cd6fe02c1ee": {
+          "path": "data/s02-6cd6fe02c1ee.json",
+          "digest": "6cd6fe02c1eeeb961250144163b6c7a26889efbb9eb21e1a3c66ffffbb194cd8"
+        }
+      },
+      "question_count": 188,
+      "group_count": 23,
+      "paperFiles": {
+        "review": "data/s02-6cd6fe02c1ee-review.pdf",
+        "lecture": "data/s02-6cd6fe02c1ee-lecture.pdf"
+      },
+      "format": "syntax-sections",
+      "knowledge_count": 17
     },
     {
       "id": "S03",
       "title": "存现句与空主语",
       "category": "句法",
-      "duration": "90 分钟"
+      "duration": "90 分钟",
+      "published": true,
+      "release": "2026-12-19-v1-全讲与板块回练-6cd60f8d1e64",
+      "versions": {
+        "2026-12-19-v1-全讲与板块回练-6cd60f8d1e64": {
+          "path": "data/s03-6cd60f8d1e64.json",
+          "digest": "6cd60f8d1e64e7787a28fb92f8141f9fe6b481df30043ace06a18664ec559147"
+        }
+      },
+      "question_count": 317,
+      "group_count": 20,
+      "paperFiles": {
+        "board": "data/s03-6cd60f8d1e64-board.pdf"
+      },
+      "format": "syntax-blocks",
+      "knowledge_count": 14
     },
     {
       "id": "S04",
@@ -147,6 +193,10 @@
           "supplement": {
             "path": "data/s04-03916cd4730e-supplement.json",
             "digest": "6a5c27e38f501d8bb6ca43930d0f554eef64a3b525ac788726f5e5f887d04757"
+          },
+          "lecture": {
+            "path": "data/s04-d4ba6f8ffe20-lecture.json",
+            "digest": "d4ba6f8ffe2005d183e662e0b69572a4ef618073d6d81bae24ab4277c17a9630"
           }
         }
       },

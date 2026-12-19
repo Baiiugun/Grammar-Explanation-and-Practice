@@ -1,4 +1,4 @@
-import {escapeHTML as esc} from './cloud.js';
+import {escapeHTML as esc} from './cloud.js?v=20261219-syntax';
 
 const mixedIds=['ALL','AB','A','B','C','DE','D','E','F','G'];
 const typeName={choice:'选一选',write:'写一写'};

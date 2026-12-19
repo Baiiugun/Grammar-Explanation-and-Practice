@@ -1,4 +1,4 @@
-import {escapeHTML as esc} from './cloud.js';
+import {escapeHTML as esc} from './cloud.js?v=20261219-syntax';
 import {isPair} from './word-forms.js';
 
 export const isLexical=module=>module?.format==='lexical';

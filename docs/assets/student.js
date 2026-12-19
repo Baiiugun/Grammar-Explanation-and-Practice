@@ -1,4 +1,4 @@
-import {escapeHTML as esc,readLocal,saveLocal,getCatalog,getModule,releaseIsReady,getStudent,loginStudent,registerStudent,logoutStudent,getTeacherSession,studentRPC,practiceArgs,rpc,fmtTime,groupLink,inviteLink,copyText,downloadBlob,errorText,uuid} from './cloud.js';
+import {escapeHTML as esc,readLocal,saveLocal,getCatalog,getModule,releaseIsReady,getStudent,loginStudent,registerStudent,logoutStudent,getTeacherSession,studentRPC,practiceArgs,rpc,fmtTime,groupLink,inviteLink,copyText,downloadBlob,errorText,uuid} from './cloud.js?v=20261219-syntax';
 import {isWordForms,defaultMixed,firstRule,oldWordRoute,installWordStyles,wordLesson,wireWordExamples,wordOrder,isPair,fromWordAnswer,toWordAnswer,pairComplete,wordPractice,updateWordProgress} from './word-forms.js';
 import {isLexical,oldLexicalRoute,installLexicalStyles,lexicalContent,wireLexicalContent,lexicalPractice,updateLexicalProgress} from './lexical.js';
 const params=new URLSearchParams(location.search);
@@ -13,7 +13,8 @@ let local=readLocal(LOCAL_KEY,{})||{},current={id:'01',view:'overview',assignmen
 const loadedStates=new Set(),timers=new Map(),queues=new Map(),contexts=new Map(),sending=new Set();
 const mark=s=>esc(s).replace(/&lt;(\/?)(v|s|t|k)&gt;/g,(_,close,k)=>close?'</span>':'<span class="'+({v:'red',s:'blue',t:'orange',k:'gray'}[k])+'">');
 const counts=g=>({choice:g.questions.filter(q=>q.type==='choice').length,write:g.questions.filter(q=>q.type==='write').length});
-const groupNumber=g=>isLexical(module)?(g.kind==='lesson'?g.label.split(' ').at(-1):g.id==='all'?'全':'综'):isWordForms(module)?(g.kind==='lesson'?g.label.split(' ').at(-1):g.id):g.kind==='board'?'回'+g.id.slice(1):g.id;
+const isSyntaxBlocks=()=>module?.format==='syntax-blocks';
+const groupNumber=g=>isLexical(module)?(g.kind==='lesson'?g.label.split(' ').at(-1):g.id==='all'?'全':'综'):isWordForms(module)?(g.kind==='lesson'?g.label.split(' ').at(-1):g.id):g.kind==='board'?'回'+g.id.slice(1):isSyntaxBlocks()&&/^B\d+W$/.test(g.id)?'开场':g.id;
 const groupLabel=g=>g.label+'　'+g.title;
 const paperLabel=g=>{const p=module.pdf?.groups?.[g.id];return p?'纸质 Page '+(p[0]===p[1]?p[0]:p.join('–')):'';};
 function save(){saveLocal(LOCAL_KEY,local);}
@@ -57,13 +58,21 @@ function parseRoute(){
   }
   const oldRoute=oldWordRoute(h,module)||oldLexicalRoute(h,module);
   if(oldRoute)return {id:oldRoute.id||current.id,view:oldRoute.view,assignment:null};
-  if(isWordForms(module)){
-    const direct=h.match(/^g([A-Z]+(?:-[a-z0-9-]+)?)(?:\/(lecture|choice|write))?$/);
-    if(direct&&byId.has(direct[1]))return {id:direct[1],view:direct[2]||'lecture',assignment:null};
-  }
-  if(isLexical(module)){
-    const direct=h.match(/^g([a-z][a-z0-9]*)(?:\/(lecture|choice|write))?$/);
-    if(direct&&byId.has(direct[1]))return {id:direct[1],view:direct[2]||'lecture',assignment:null};
+  const direct=h.match(/^g([A-Za-z0-9-]+)(?:\/(lecture|choice|write))?$/);
+  if(direct&&byId.has(direct[1]))return {id:direct[1],view:direct[2]||'lecture',assignment:null};
+  if(isSyntaxBlocks()){
+    const [block,view,topic]=h.split('/');
+    const part=module.parts.findIndex(p=>p.id===block);
+    if(part!==-1){
+      const id=block.slice(module.module_id.length+1);
+      const requested=topic==='board'?id:topic==='warmup'?id+'W':topic?.replace(module.module_id+'-','');
+      const group=groups.find(g=>g.part===part&&g.id===requested)||groups.find(g=>g.part===part);
+      return {id:group.id,view:['choice','write'].includes(view)?view:'lecture',assignment:null};
+    }
+  }else if(module.module_id==='S02'){
+    const [block,view]=h.split('/');
+    const legacy={'S02-B01':'B01','S02-B02':'B04'}[block];
+    if(legacy&&byId.has(legacy))return {id:legacy,view:['choice','write'].includes(view)?view:'lecture',assignment:null};
   }
   const m=h.match(/^g?([b]?)(\d{1,2})(?:\/(lecture|choice|write))?$/i);
   if(m){const id=m[1].toUpperCase()+String(m[2]).padStart(2,'0');if(byId.has(id))return {id,view:m[3]||'lecture',assignment:null};}
@@ -246,12 +255,14 @@ function overview(){
  if(isLexical(module)){panel.innerHTML=banner()+lexicalContent(module,'overview');wireBanner();wireLexicalContent(panel,module);return;}
  if(isWordForms(module)){panel.innerHTML=banner()+wordLesson(module);wireBanner();wireWordExamples(panel);return;}
  const all=groups.flatMap(g=>g.questions),c=all.filter(q=>q.type==='choice').length;
- panel.innerHTML='<div class="section-head"><div class="breadcrumb"><a href="./">课程目录</a> › '+esc(module.module_id)+'</div><h1>'+esc(module.title.replace(/^[WS]\d+\s*/,''))+'</h1><p class="lead">按知识点完成课堂精练，各板块结束后做回练，最后完成全讲综合回练。每组作答提交后可以看参考答案与判断依据。</p></div>'+banner()+
+ const studyGuide=module.introduction||('按知识点完成课堂精练，各板块结束后做回练。'+(groups.some(g=>g.kind==='final')?'最后完成全讲综合回练。':'')+'每组作答提交后可以看参考答案与判断依据。');
+ panel.innerHTML='<div class="section-head"><div class="breadcrumb"><a href="./">课程目录</a> › '+esc(module.module_id)+'</div><h1>'+esc(module.title.replace(/^[WS]\d+\s*/,''))+'</h1><p class="lead">'+esc(studyGuide)+'</p></div>'+banner()+
  '<div class="card summary-strip"><div class="metric"><span class="big">'+groups.filter(g=>g.kind==='lesson').length+'</span> 课堂精练</div><div class="metric"><span class="big">'+groups.filter(g=>g.kind!=='lesson').length+'</span> 回练</div><div class="metric"><span class="big">'+all.length+'</span> 题</div><div class="caption">'+c+' 选一选 · '+(all.length-c)+' 写一写<br><a href="#tasks">我的任务 ›</a></div></div>'+
  (matrix()?'<div class="card map-card"><h2>时态总览</h2><div class="steps"><span class="step">时间与参照点</span><span class="step-arrow">→</span><span class="step">动作方式</span><span class="step-arrow">→</span><span class="step">完整谓语形式</span></div>'+matrix()+'<p class="map-note">七种时态读写，四种时态只练识读。全部英语练习为肯定陈述句。</p></div>':'')+
+ (module.overview?'<article class="card lecture">'+module.overview+'</article>':'')+
  (module.supplement?.overview?'<article class="card lecture">'+module.supplement.overview+'</article>':'')+
- '<div class="card"><h2>纸质回练</h2><div class="actions">'+(module.paperFiles?.board?'<a class="btn" href="'+esc(module.paperFiles.board)+'">板块回练 PDF</a>':'')+(module.paperFiles?.review?'<a class="btn" href="'+esc(module.paperFiles.review)+'">板块回练 + 全讲综合回练 PDF</a>':'')+'</div></div>'+
- '<div class="overview-head"><h2>学习路线与练习</h2><small>与飞书课堂及题库编号完全对应</small></div><div class="group-grid">'+module.parts.map((part,i)=>'<section class="card part-card"><h3>'+esc(part.title)+'</h3>'+groups.filter(g=>g.part===i).map(g=>{
+ '<div class="card"><h2>讲义与纸质回练</h2><div class="actions">'+(module.paperFiles?.lecture?'<a class="btn" href="'+esc(module.paperFiles.lecture)+'">全讲讲解 PDF</a>':'')+(module.paperFiles?.board?'<a class="btn" href="'+esc(module.paperFiles.board)+'">板块回练 PDF</a>':'')+(module.paperFiles?.review?'<a class="btn" href="'+esc(module.paperFiles.review)+'">板块回练 + 全讲综合回练 PDF</a>':'')+'</div></div>'+
+ '<div class="overview-head"><h2>学习路线与练习</h2></div><div class="group-grid">'+module.parts.map((part,i)=>'<section class="card part-card"><h3>'+esc(part.title)+'</h3>'+(part.goal?'<p class="read-instruction">'+esc(part.goal)+'</p>':'')+groups.filter(g=>g.part===i).map(g=>{
   const n=counts(g),lesson=g.kind==='lesson'||g.kind==='final';return '<div class="group-row"><span class="num">'+esc(groupNumber(g))+'</span><a class="group-name" href="'+navHash(g.id,lesson?'lecture':'choice')+'">'+esc(g.kind==='board'?g.label+' · '+g.title:g.title)+'<small>'+n.choice+' 选择'+(n.write?' · '+n.write+' 中译英':'')+(paperLabel(g)?' · '+paperLabel(g):'')+'</small></a><div class="actions">'+(lesson?action(g,'lecture'):'')+action(g,'choice','light')+(n.write?action(g,'write','light'):'')+'</div></div>';
  }).join('')+'</section>').join('')+'</div>';wireBanner();
 }
@@ -260,6 +271,18 @@ function groupPaging(g,view){
  if(p)out+='<a class="btn subtle" href="'+navHash(p.id,view)+'">‹ '+esc(p.label)+'</a>';
  if(n)out+='<a class="btn" href="'+navHash(n.id,view)+'">'+esc(n.label)+' ›</a>';
  return out;
+}
+function practiceAction(g,assignment=null){
+ const n=counts(g);
+ return '<div class="card practice-action"><div><b>去练习 '+esc(g.label)+'</b><p class="read-instruction">'+n.choice+' 道选一选'+(n.write?' · '+n.write+' 道完整中译英':'')+(paperLabel(g)?' · '+esc(paperLabel(g)):'')+'</p></div><div class="actions">'+(n.choice?'<a class="btn primary" href="'+navHash(g.id,'choice',assignment)+'">选一选</a>':'')+(n.write?'<a class="btn light" href="'+navHash(g.id,'write',assignment)+'">写一写</a>':'')+'</div></div>';
+}
+function blockLecture(g){
+ const part=module.parts[g.part],partGroups=groups.filter(group=>group.part===g.part);
+ const topics=partGroups.filter(group=>group.lecture);
+ panel.innerHTML='<div class="section-head"><div class="breadcrumb"><a href="./">课程目录</a><span>›</span><a href="#overview">全讲总览</a><span>›</span>'+esc(part.id)+'</div><h1>'+esc(part.title)+'</h1><p class="lead">'+esc(part.goal)+'</p></div>'+banner()+
+ '<article class="card lecture syntax-block"><nav class="syntax-topics" aria-label="本板块分节">'+topics.map(topic=>'<a href="'+navHash(topic.id,'lecture',topic.id===g.id?current.assignment:null)+'">'+esc(topic.label+' '+topic.title)+'</a>').join('')+'</nav>'+
+ partGroups.map(group=>'<section class="syntax-topic" id="lecture-'+group.id+'"><h2>'+esc(group.title)+'</h2>'+(group.lecture||'')+(group.lecture_source?'<p class="source">'+esc(group.lecture_source)+'</p>':'')+practiceAction(group,group.id===g.id?current.assignment:null)+'</section>').join('')+'</article>';
+ wireBanner();
 }
 function lecture(g){
  if(isLexical(module)){
@@ -278,10 +301,12 @@ function lecture(g){
    }
    return;
  }
- const content=g.lecture?'<div class="formula"><small>动作方式与谓语形式</small><b>'+esc(g.formula)+'</b></div><article class="card lecture">'+g.lecture+'</article>':'<div class="card"><h2>对应课堂讲解</h2><div class="related-links">'+g.lesson_ids.map(id=>'<a class="btn" href="'+navHash(id,'lecture')+'">'+id+' '+esc(byId.get(id)?.title||'')+'</a>').join('')+'</div></div>';
+ if(isSyntaxBlocks()){blockLecture(g);return;}
+ const formula=g.formula?'<div class="formula"><small>'+esc(module.formula_label||'动作方式与谓语形式')+'</small><b>'+esc(g.formula)+'</b></div>':'';
+ const content=g.lecture?formula+'<article class="card lecture">'+g.lecture+'</article>':'<div class="card"><h2>对应课堂讲解</h2><div class="related-links">'+(g.lesson_ids||[]).map(id=>'<a class="btn" href="'+navHash(id,'lecture')+'">'+id+' '+esc(byId.get(id)?.title||'')+'</a>').join('')+'</div></div>';
  const supplement=module.supplement||{};
  const section=html=>html?'<article class="card lecture">'+html+'</article>':'';
- const n=counts(g);panel.innerHTML=header(g,'lecture')+banner()+section(supplement.before?.[g.id])+content+section(supplement.sources?.[g.id])+'<div class="card practice-action"><div><b>去练习 '+esc(g.label)+'</b><p class="read-instruction">'+n.choice+' 道选一选'+(n.write?' · '+n.write+' 道完整中译英':'')+'</p></div><div class="actions"><a class="btn primary" href="'+navHash(g.id,'choice',current.assignment)+'">选一选</a>'+(n.write?'<a class="btn light" href="'+navHash(g.id,'write',current.assignment)+'">写一写</a>':'')+'</div></div>'+section(supplement.after?.[g.id])+'<div class="learn-foot">'+groupPaging(g,'lecture')+'</div>';wireBanner();
+ panel.innerHTML=header(g,'lecture')+banner()+section(supplement.before?.[g.id])+content+section(supplement.sources?.[g.id])+practiceAction(g,current.assignment)+section(supplement.after?.[g.id])+'<div class="learn-foot">'+groupPaging(g,'lecture')+'</div>';wireBanner();
 }
 function feedback(q,e){
  if(!submitted(q,e))return '';
@@ -289,10 +314,10 @@ function feedback(q,e){
  const state=f.teacher_status?({correct:'老师批改：正确',incorrect:'老师批改：需订正',partial:'老师批改：部分正确',needs_review:'等待老师复核'}[f.status]):q.type==='choice'?(good?'选择正确':'再看判断依据'):(good?'与参考答案一致':'请对照参考答案，合理译法等待老师复核');
  const reference=q.type==='choice'?letters[f.correct]+'. '+q.options[f.correct]:f.answer;
  const variants=q.type==='write'&&(f.variants||[]).length?'<p class="explain">参考变体　'+esc(f.variants.join(' / '))+'</p>':'';
- return '<div class="feedback '+cls+'"><span class="state">'+esc(state)+'</span><div class="reference">'+esc(reference)+'</div>'+variants+(q.type==='write'?'<p class="explain"><b>目标谓语</b>　'+esc(f.target||'')+'</p>':'')+'<p class="explain">'+esc(f.explanation)+'</p>'+(f.teacher_feedback?'<p class="explain"><b>老师反馈</b>　'+esc(f.teacher_feedback)+'</p>':'')+'<p class="source">'+esc(f.source)+'</p></div>';
+ return '<div class="feedback '+cls+'"><span class="state">'+esc(state)+'</span><div class="reference">'+esc(reference)+'</div>'+variants+(q.type==='write'&&f.target?'<p class="explain"><b>'+ (module.module_id==='S04'?'目标谓语':'目标结构')+'</b>　'+esc(f.target)+'</p>':'')+'<p class="explain">'+esc(f.explanation)+'</p>'+(f.teacher_feedback?'<p class="explain"><b>老师反馈</b>　'+esc(f.teacher_feedback)+'</p>':'')+'<p class="source">'+esc(f.source)+'</p></div>';
 }
 function question(q,e,busy){
- const num=q.id.split('-').at(-1),val=e.answers[q.id],checked=submitted(q,e),f=e.feedback[q.id];
+ const num=esc(q.display_id||q.id.split('-').at(-1)),val=e.answers[q.id],checked=submitted(q,e),f=e.feedback[q.id];
  let body='<div class="q-prompt">'+mark(q.prompt)+'</div>';
  if(q.type==='choice'){
    if(q.english)body+='<div class="q-en">'+mark(q.english)+'</div>';
@@ -303,7 +328,7 @@ function question(q,e,busy){
  }else{
    body+='<div class="word-hints"><span>实词提示</span>'+q.words.map(w=>'<span class="word-chip">'+esc(w)+'</span>').join('')+'</div><textarea class="write-box" data-qid="'+q.id+'" rows="2" aria-label="第 '+num+' 题完整中译英" placeholder="在这里写完整英文句子" '+(busy?'disabled':'')+'>'+esc(typeof val==='string'?val:'')+'</textarea>';
  }
- return '<section class="question card" id="'+q.id+'"><div class="q-head"><span class="q-no">'+num+'</span><div class="q-body">'+body+'<div class="feedback-host">'+feedback(q,e)+'</div></div></div></section>';
+ return '<section class="question card" id="'+q.id+'"><div class="q-head"><span class="q-no'+(num.length>2?' q-no-full':'')+'">'+num+'</span><div class="q-body">'+body+'<div class="feedback-host">'+feedback(q,e)+'</div></div></div></section>';
 }
 function progress(qs,e){
  const filled=qs.filter(q=>answered(q,e)).length,done=qs.filter(q=>submitted(q,e)).length;
@@ -447,6 +472,9 @@ async function renderRoute(){
    });
  }else if(isLexical(module)&&current.view==='lecture'){
    if(g.id!=='all')requestAnimationFrame(()=>document.getElementById(g.id==='mixed'?'lesson-review':'lesson-'+g.id)?.scrollIntoView({block:'start',behavior:'instant'}));
+ }else if(isSyntaxBlocks()&&current.view==='lecture'){
+   if(groups.find(group=>group.part===g.part).id!==g.id)
+     requestAnimationFrame(()=>document.getElementById('lecture-'+g.id)?.scrollIntoView({block:'start',behavior:'instant'}));
  }else if(!['overview','tasks'].includes(current.view))loadState(g,current.assignment,serial);
 }
 mobile.addEventListener('change',()=>{
