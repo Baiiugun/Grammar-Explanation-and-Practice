@@ -1,6 +1,6 @@
-import {escapeHTML as esc,readLocal,saveLocal,getCatalog,getModule,releaseIsReady,getStudent,loginStudent,registerStudent,logoutStudent,getTeacherSession,studentRPC,practiceArgs,rpc,fmtTime,groupLink,inviteLink,copyText,downloadBlob,errorText,uuid} from './cloud.js?v=20261219-syntax';
-import {isWordForms,defaultMixed,firstRule,oldWordRoute,installWordStyles,wordLesson,wireWordExamples,wordOrder,isPair,fromWordAnswer,toWordAnswer,pairComplete,wordPractice,updateWordProgress} from './word-forms.js';
-import {isLexical,oldLexicalRoute,installLexicalStyles,lexicalContent,wireLexicalContent,lexicalPractice,updateLexicalProgress} from './lexical.js';
+import {escapeHTML as esc,readLocal,saveLocal,getCatalog,getModule,releaseIsReady,getStudent,loginStudent,registerStudent,logoutStudent,getTeacherSession,studentRPC,practiceArgs,rpc,fmtTime,groupLink,inviteLink,copyText,downloadBlob,errorText,uuid} from './cloud.js?v=20261219-management-write';
+import {isWordForms,defaultMixed,firstRule,oldWordRoute,installWordStyles,wordLesson,wireWordExamples,wordOrder,isPair,fromWordAnswer,toWordAnswer,pairComplete,wordPractice,updateWordProgress} from './word-forms.js?v=20261219-management-write';
+import {isLexical,oldLexicalRoute,installLexicalStyles,lexicalContent,wireLexicalContent,lexicalPractice,updateLexicalProgress} from './lexical.js?v=20261219-management-write';
 const params=new URLSearchParams(location.search);
 const panel=document.querySelector('#panel'),sidebar=document.querySelector('#sidebar'),mobile=document.querySelector('#mobile-group'),joinOverlay=document.querySelector('#join-overlay'),joinForm=document.querySelector('#join-form'),accountButton=document.querySelector('#account-btn'),statusLine=document.querySelector('#save');
 const TEACHER_TRIAL=params.get('teacher')==='1';
@@ -10,7 +10,7 @@ const LOCAL_KEY='gep-learning-drafts-v1';
 const typeLabel={lecture:'讲解',choice:'选一选',write:'写一写'},letters='ABCDEFGH';
 let module,groups=[],byId=new Map(),actor=null,ready=false,tasks=[],taskRequest=null;
 let local=readLocal(LOCAL_KEY,{})||{},current={id:'01',view:'overview',assignment:null},routeSerial=0,pendingJoin=null,pendingSubmit=false;
-const loadedStates=new Set(),timers=new Map(),queues=new Map(),contexts=new Map(),sending=new Set();
+const stateRequests=new Map(),timers=new Map(),queues=new Map(),contexts=new Map(),sending=new Set();
 const mark=s=>esc(s).replace(/&lt;(\/?)(v|s|t|k)&gt;/g,(_,close,k)=>close?'</span>':'<span class="'+({v:'red',s:'blue',t:'orange',k:'gray'}[k])+'">');
 const counts=g=>({choice:g.questions.filter(q=>q.type==='choice').length,write:g.questions.filter(q=>q.type==='write').length});
 const isSyntaxBlocks=()=>module?.format==='syntax-blocks';
@@ -32,16 +32,24 @@ function context(g,kind,assignment=current.assignment,who=actor){
 }
 function answerIsSet(q,val){return q.type==='choice'?Number.isInteger(val)&&val>=0&&val<q.options.length:isPair(q)?pairComplete(val):typeof val==='string'&&val.trim().length>0;}
 function answered(q,e){return answerIsSet(q,e.answers[q.id]);}
+function actualAnswer(q,value){
+  if(q.type==='choice')return answerIsSet(q,value)?value:undefined;
+  if(isPair(q))return Array.isArray(value)&&value.some(v=>typeof v==='string'&&v.trim())?toWordAnswer(q,value):'';
+  return typeof value==='string'?value.trim():'';
+}
 function selectedAnswers(ctx,e=local[ctx.key]){
   const out={};
   for(const q of ctx.g.questions.filter(q=>q.type===ctx.kind)){
-    const v=e?.answers[q.id];
-    if(answerIsSet(q,v))out[q.id]=toWordAnswer(q,v);
+    const value=actualAnswer(q,e?.answers[q.id]);
+    if(value!==undefined&&value!=='')out[q.id]=value;
   }
   return out;
 }
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-function submitted(q,e){const feedback=e.feedback[q.id],v=e.answers[q.id];return feedback&&answered(q,e)&&same(toWordAnswer(q,v),feedback.given);}
+function submitted(q,e){
+  const feedback=e.feedback[q.id];
+  return Boolean(feedback&&same(actualAnswer(q,e.answers[q.id]),actualAnswer(q,fromWordAnswer(q,feedback.given))));
+}
 function navHash(id,view,assignment=null){
   if(view==='overview')return '#overview';
   if(view==='tasks')return '#tasks';
@@ -97,14 +105,14 @@ function hideJoin(){joinOverlay.hidden=true;}
 function migrateGuestDrafts(g,assignment,student){
   const oldKey=scopeKey(g,assignment,null),newKey=scopeKey(g,assignment,student);
   if(local[oldKey]&&!local[newKey]){
-    local[newKey]={...local[oldKey],answers:{...local[oldKey].answers},feedback:{},pending:{},dirty:{choice:true,write:true}};
+    local[newKey]={...local[oldKey],answers:{...local[oldKey].answers},feedback:{},pending:{},dirty:{choice:true,write:true},guestMigrated:true};
     delete local[oldKey];save();
   }
 }
 async function onJoined(student){
   const g=byId.get(current.id);
   if(g&&!current.assignment)migrateGuestDrafts(g,null,student);
-  actor={role:'student',...student};loadedStates.clear();tasks=[];updateAccount();hideJoin();
+  actor={role:'student',...student};stateRequests.clear();tasks=[];updateAccount();hideJoin();
   await renderRoute();
   if(pendingSubmit){pendingSubmit=false;if(['choice','write'].includes(current.view))await submitCurrent();}
 }
@@ -130,12 +138,12 @@ accountButton.addEventListener('click',()=>{
 document.querySelector('#account-close').addEventListener('click',()=>accountOverlay.hidden=true);
 document.querySelector('#copy-personal').addEventListener('click',async()=>{
   if(!actor)return;
-  await copyText(inviteLink({code:actor.code,key:actor.key,module:module.module_id}));
+  await copyText(inviteLink({code:actor.code,key:actor.key}));
   document.querySelector('#account-message').textContent='个人学习链接已复制，请妥善保存。';
 });
 document.querySelector('#switch-student').addEventListener('click',async()=>{
   if(!confirm('切换学生？本机已保存的作答仍按原学生保留。'))return;
-  await flushDrafts();logoutStudent();actor=null;tasks=[];taskRequest=null;loadedStates.clear();contexts.clear();queues.clear();updateAccount();accountOverlay.hidden=true;await renderRoute();showJoin('',pendingJoin);
+  await flushDrafts();logoutStudent();actor=null;tasks=[];taskRequest=null;stateRequests.clear();contexts.clear();queues.clear();updateAccount();accountOverlay.hidden=true;await renderRoute();showJoin('',pendingJoin);
 });
 async function refreshTasks(){
   if(!actor||actor.role==='teacher')return [];
@@ -151,6 +159,46 @@ function scheduleSave(ctx){
   if(timers.has(key))clearTimeout(timers.get(key));
   timers.set(key,setTimeout(()=>{timers.delete(key);sendDraft(ctx);},650));
 }
+function progressParams(e){
+  return typeof e?.progressToken==='string'?{p_progress_token:e.progressToken}:{};
+}
+function isCurrentScope(ctx){return actor===ctx.actor&&module===ctx.module&&current.id===ctx.g.id&&current.assignment===ctx.assignment;}
+function clearLocalScope(ctx,expected){
+  if(local[ctx.key]!==expected)return false;
+  delete local[ctx.key];
+  for(const kind of ['choice','write']){
+    const key=ctx.key+'|'+kind;
+    if(timers.has(key)){clearTimeout(timers.get(key));timers.delete(key);}
+  }
+  save();return true;
+}
+function showReset(ctx){
+  if(isCurrentScope(ctx)){
+    renderPanel();setStatus('老师已清除本组进度');message('老师已清除本组学习进度，请重新作答。',true);
+  }
+}
+async function handleContextError(ctx,e,error){
+  const reason=String(error?.message||error);
+  if(/Learning progress was reset/i.test(reason)){
+    if(clearLocalScope(ctx,e)){
+      // The teacher may have reset the exercise while this page was open.
+      stateRequests.delete(ctx.key);
+      try{await readScope(ctx);}catch{}
+      showReset(ctx);
+    }
+    return true;
+  }
+  if(ctx.assignment&&/Assignment unavailable|Assignment is not available/i.test(reason)){
+    clearLocalScope(ctx,e);tasks=tasks.filter(t=>t.id!==ctx.assignment);
+    if(isCurrentScope(ctx))route(ctx.g.id,'tasks');
+    return true;
+  }
+  if(ctx.actor?.role==='student'&&actor===ctx.actor&&/Invalid student access code/i.test(reason)){
+    logoutStudent();actor=null;tasks=[];taskRequest=null;stateRequests.clear();contexts.clear();queues.clear();updateAccount();
+    await renderRoute();showJoin(errorText(error));return true;
+  }
+  return false;
+}
 function sendDraft(ctx,keepalive=false){
   if(!ctx.actor||!ready)return Promise.resolve(false);
   const key=ctx.key+'|'+ctx.kind,e=local[ctx.key];
@@ -158,11 +206,14 @@ function sendDraft(ctx,keepalive=false){
   const snapshot=selectedAnswers(ctx,e);
   const previous=queues.get(key)||Promise.resolve();
   const p=previous.catch(()=>{}).then(async()=>{
+    const state=stateRequests.get(ctx.key);
+    if(state)await state.catch(()=>{});
+    if(local[ctx.key]!==e||!e.dirty[ctx.kind])return false;
     try{
-      await studentRPC('gep_save_draft',ctx.actor,{...practiceArgs(ctx.module,ctx.g,ctx.kind,ctx.assignment),p_answers:snapshot},{keepalive});
-      if(same(snapshot,selectedAnswers(ctx)))local[ctx.key].dirty[ctx.kind]=false;
-      save();setStatus('草稿已同步');return true;
-    }catch(error){setStatus('草稿已存本机');return false;}
+      await studentRPC('gep_save_draft',ctx.actor,{...practiceArgs(ctx.module,ctx.g,ctx.kind,ctx.assignment),p_answers:snapshot,...progressParams(e)},{keepalive});
+      if(local[ctx.key]===e&&same(snapshot,selectedAnswers(ctx)))e.dirty[ctx.kind]=false;
+      save();if(isCurrentScope(ctx))setStatus('草稿已同步');return true;
+    }catch(error){if(!await handleContextError(ctx,e,error))setStatus('草稿已存本机');return false;}
   });
   queues.set(key,p);p.finally(()=>{if(queues.get(key)===p)queues.delete(key);});return p;
 }
@@ -171,28 +222,46 @@ async function flushDrafts(keepalive=false){
   for(const [key,ctx] of contexts){if(timers.has(key)){clearTimeout(timers.get(key));timers.delete(key);}if(local[ctx.key]?.dirty[ctx.kind])work.push(sendDraft(ctx,keepalive));}
   await Promise.allSettled(work);
 }
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushDrafts(true);});
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden')flushDrafts(true);
+  else if(actor&&ready&&['choice','write'].includes(current.view))loadState(byId.get(current.id),current.assignment,routeSerial);
+});
 window.addEventListener('pagehide',()=>{flushDrafts(true);});
-async function loadState(g,assignment,serial){
-  if(!actor||!ready)return;
-  const who=actor,key=scopeKey(g,assignment,who);
-  if(loadedStates.has(key))return;
-  loadedStates.add(key);
-  try{
-    const remote=await studentRPC('gep_state',who,practiceArgs(module,g,null,assignment));
-    const e=entry(g,assignment,who);
+function readScope(ctx){
+  const {key,g,assignment,actor:who,module:course}=ctx;
+  if(stateRequests.has(key))return stateRequests.get(key);
+  const request=studentRPC('gep_state',who,practiceArgs(course,g,null,assignment)).then(remote=>{
+    if(actor!==who||stateRequests.get(key)!==request)return false;
+    let e=entry(g,assignment,who);
+    const token=remote.progress_token;
+    const reset=typeof token==='string'&&(e.progressToken??'')!==token&&!e.guestMigrated;
+    if(reset){clearLocalScope(ctx,e);e=entry(g,assignment,who);}
+    if(typeof token==='string')e.progressToken=token;
+    delete e.guestMigrated;
     for(const kind of ['choice','write']){
       if(e.dirty[kind])continue;
       for(const q of g.questions.filter(q=>q.type===kind)){
         if(Object.hasOwn(remote.drafts?.[kind]||{},q.id))e.answers[q.id]=fromWordAnswer(q,remote.drafts[kind][q.id]);
         else if(Object.hasOwn(remote.drafts||{},kind)){
-          if(!(isWordForms(module)||isLexical(module))||answered(q,e))delete e.answers[q.id];
+          if(!(isWordForms(course)||isLexical(course))||answered(q,e))delete e.answers[q.id];
         }else if(remote.feedback?.[q.id])e.answers[q.id]=fromWordAnswer(q,remote.feedback[q.id].given);
       }
     }
     e.feedback={...e.feedback,...(remote.feedback||{})};save();
-    if(serial===routeSerial&&!(document.activeElement?.matches('textarea,input[data-qid]')))renderPanel();
-  }catch(error){loadedStates.delete(key);setStatus('本机草稿');}
+    return reset;
+  }).finally(()=>{if(stateRequests.get(key)===request)stateRequests.delete(key);});
+  stateRequests.set(key,request);return request;
+}
+async function loadState(g,assignment,serial){
+  if(!actor||!ready||!g)return;
+  const ctx={g,assignment,actor,module,key:scopeKey(g,assignment)};
+  try{
+    const reset=await readScope(ctx);
+    if(serial===routeSerial&&isCurrentScope(ctx)){
+      if(reset)showReset(ctx);
+      else if(!(document.activeElement?.matches('textarea,input[data-qid]')))renderPanel();
+    }
+  }catch(error){if(!await handleContextError(ctx,local[ctx.key],error))setStatus('本机草稿');}
 }
 function navProgress(g){const e=entry(g,current.assignment&&current.id===g.id?current.assignment:null);return g.questions.filter(q=>answered(q,e)).length;}
 function navView(g){
@@ -310,8 +379,8 @@ function lecture(g){
 }
 function feedback(q,e){
  if(!submitted(q,e))return '';
- const f=e.feedback[q.id],good=f.status==='correct',bad=f.status==='incorrect',cls=good?'good':bad?'bad':'review';
- const state=f.teacher_status?({correct:'老师批改：正确',incorrect:'老师批改：需订正',partial:'老师批改：部分正确',needs_review:'等待老师复核'}[f.status]):q.type==='choice'?(good?'选择正确':'再看判断依据'):(good?'与参考答案一致':'请对照参考答案，合理译法等待老师复核');
+ const f=e.feedback[q.id],good=f.status==='correct',bad=f.status==='incorrect',unanswered=f.status==='unanswered',cls=good?'good':bad?'bad':unanswered?'unanswered':'review';
+ const state=unanswered?'未作答 · 参考答案':f.teacher_status?({correct:'老师批改：正确',incorrect:'老师批改：需订正',partial:'老师批改：部分正确',needs_review:'等待老师复核'}[f.status]):q.type==='choice'?(good?'选择正确':'再看判断依据'):(good?'与参考答案一致':'请对照参考答案，合理译法等待老师复核');
  const reference=q.type==='choice'?letters[f.correct]+'. '+q.options[f.correct]:f.answer;
  const variants=q.type==='write'&&(f.variants||[]).length?'<p class="explain">参考变体　'+esc(f.variants.join(' / '))+'</p>':'';
  return '<div class="feedback '+cls+'"><span class="state">'+esc(state)+'</span><div class="reference">'+esc(reference)+'</div>'+variants+(q.type==='write'&&f.target?'<p class="explain"><b>'+ (module.module_id==='S04'?'目标谓语':'目标结构')+'</b>　'+esc(f.target)+'</p>':'')+'<p class="explain">'+esc(f.explanation)+'</p>'+(f.teacher_feedback?'<p class="explain"><b>老师反馈</b>　'+esc(f.teacher_feedback)+'</p>':'')+'<p class="source">'+esc(f.source)+'</p></div>';
@@ -332,7 +401,7 @@ function question(q,e,busy){
 }
 function progress(qs,e){
  const filled=qs.filter(q=>answered(q,e)).length,done=qs.filter(q=>submitted(q,e)).length;
- return '<div class="progress-label">已答 '+filled+' / '+qs.length+' 题</div><div class="progress-text" id="progress-note" aria-live="polite">已提交 '+done+' 题，答案在提交后显示</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.round(filled/qs.length*100)+'%"></div></div>';
+ return '<div class="progress-label">已答 '+filled+' / '+qs.length+' 题</div><div class="progress-text" id="progress-note" aria-live="polite">已提交 '+done+' 题，'+(qs[0]?.type==='write'?'可留空提交查看答案':'答案在提交后显示')+'</div><div class="progress-track"><div class="progress-fill" style="width:'+Math.round(filled/qs.length*100)+'%"></div></div>';
 }
 function renderPractice(g,view){
  const qs=g.questions.filter(q=>q.type===view),ctx=context(g,view),e=entry(g,current.assignment),busy=sending.has(ctx.key+'|'+view),wordForms=isWordForms(module),lexical=isLexical(module);
@@ -360,7 +429,7 @@ function renderPractice(g,view){
        delete e.feedback[q.id];host.hidden=true;host.innerHTML='';box.querySelectorAll('.option,.word-input').forEach(n=>n.classList.remove('right','wrong','ok','no'));
        updateLexicalProgress(panel,qs,e,answered,submitted);
      }else{
-       host.innerHTML='';box.querySelectorAll('.option').forEach(n=>n.classList.remove('correct','wrong'));
+       delete e.feedback[q.id];host.innerHTML='';box.querySelectorAll('.option').forEach(n=>n.classList.remove('correct','wrong'));
        document.querySelector('#progress').innerHTML=progress(qs,e);
      }
      save();updateNavProgress();scheduleSave(ctx);
@@ -368,7 +437,7 @@ function renderPractice(g,view){
  });
  panel.querySelectorAll('[data-submit]').forEach(b=>b.addEventListener('click',submitCurrent));
  panel.querySelector('[data-download]').addEventListener('click',()=>{
-   const data={module:module.title,version:module.release,group:groupLabel(g),student:actor?.code||'guest',answers:qs.filter(q=>answered(q,e)).map(q=>({id:q.id,answer:q.type==='choice'?(wordForms?q.options[e.answers[q.id]]:letters[e.answers[q.id]]):toWordAnswer(q,e.answers[q.id]),submitted:Boolean(submitted(q,e))}))};
+   const data={module:module.title,version:module.release,group:groupLabel(g),student:actor?.code||'guest',answers:qs.filter(q=>answered(q,e)||submitted(q,e)||(q.type==='write'&&actualAnswer(q,e.answers[q.id]))).map(q=>({id:q.id,answer:q.type==='choice'?(wordForms?q.options[e.answers[q.id]]:letters[e.answers[q.id]]):actualAnswer(q,e.answers[q.id]),submitted:Boolean(submitted(q,e))}))};
    downloadBlob(module.module_id+'-'+g.id+'-作答.json',new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
  });
  if(lexical){
@@ -415,23 +484,26 @@ async function submitCurrent(){
  const g=byId.get(current.id),kind=current.view;
  if(!g||!['choice','write'].includes(kind))return;
  let ctx=context(g,kind),e=local[ctx.key],answers=selectedAnswers(ctx,e);
- if(!Object.keys(answers).length){message('请先完成一道题。',true);return;}
+ if(kind==='choice'&&!Object.keys(answers).length){message('请先完成一道题。',true);return;}
  if(!actor){pendingSubmit=true;showJoin();return;}
  if(!ready&&!await checkRelease()){message('课堂数据库尚未连接，已保留本机草稿。',true);return;}
  const token=ctx.key+'|'+kind;
  if(sending.has(token))return;
  if(timers.has(token)){clearTimeout(timers.get(token));timers.delete(token);}
  const previous=queues.get(token);if(previous)await previous;
+ const state=stateRequests.get(ctx.key);if(state)await state.catch(()=>{});
+ if(local[ctx.key]!==e)return;
  const nonce=e.pending[kind]&&same(e.pending[kind].answers,answers)?e.pending[kind].id:uuid();
  e.pending[kind]={id:nonce,answers};save();sending.add(token);renderPanel();
  try{
-   const result=await studentRPC('gep_submit',ctx.actor,{...practiceArgs(module,g,kind,ctx.assignment),p_answers:answers,p_request_id:nonce});
+   const result=await studentRPC('gep_submit',ctx.actor,{...practiceArgs(module,g,kind,ctx.assignment),p_answers:answers,p_request_id:nonce,...progressParams(e)});
+   if(local[ctx.key]!==e)return;
    Object.assign(e.feedback,result.feedback);delete e.pending[kind];
    if(same(answers,selectedAnswers(ctx,e)))e.dirty[kind]=false;save();setStatus('已提交');
    if(ctx.assignment&&actor===ctx.actor)await refreshTasks().catch(()=>{});
-   if(actor===ctx.actor&&current.id===g.id&&current.view===kind&&current.assignment===ctx.assignment){sending.delete(token);renderPanel();message('提交成功，老师可以查看这次作答。');updateNavProgress();}
- }catch(error){setStatus('本机草稿 · 待提交');sending.delete(token);renderPanel();message(errorText(error)+'。草稿已保存，可以重试提交。',true);}
- finally{sending.delete(token);}
+   if(actor===ctx.actor&&current.id===g.id&&current.view===kind&&current.assignment===ctx.assignment){sending.delete(token);renderPanel();message(kind==='write'?'提交成功，未作答的题目也已显示参考答案。':'提交成功，老师可以查看这次作答。');updateNavProgress();}
+ }catch(error){sending.delete(token);if(!await handleContextError(ctx,e,error)){setStatus('本机草稿 · 待提交');if(isCurrentScope(ctx)){renderPanel();message(kind==='write'&&/Submit at least one answer/i.test(String(error?.message||error))?'空白提交等待数据库更新，请稍后重试。':errorText(error)+'。草稿已保存，可以重试提交。',true);}}}
+ finally{if(sending.delete(token)&&isCurrentScope(ctx)){if(local[ctx.key]!==e)showReset(ctx);else renderPanel();}}
 }
 async function showTasks(){
  const serial=routeSerial;
@@ -441,10 +513,10 @@ async function showTasks(){
  list.innerHTML='<p class="loading">正在读取任务…</p>';
  try{
    await refreshTasks();if(serial!==routeSerial||current.view!=='tasks'||!list.isConnected)return;
-   list.innerHTML=tasks.length?tasks.map(t=>'<article class="card task-card"><div><span class="task-chip '+(t.status==='completed'?'task-complete':'')+'">'+({completed:'已完成',in_progress:'进行中',not_started:'未开始'}[t.status])+'</span><h3>'+esc(t.title)+'</h3><small>'+esc(t.label)+' · '+esc(t.group_title)+'</small><div class="task-progress"><span>已提交 '+t.submitted+'/'+t.total+' 题</span><span>已答 '+t.answered+' 题</span>'+(t.due_at?'<span>截止 '+fmtTime(t.due_at)+'</span>':'')+'</div></div><a class="btn primary" href="'+esc(groupLink({module_id:t.module_id,release:t.version},t.group_id,'choice',t.id))+'">'+(t.status==='completed'?'查看作答':'开始任务')+' →</a></article>').join(''):'<div class="card empty"><h2>还没有老师布置的任务</h2><a class="btn primary" href="#overview">按课程自主学习</a></div>';
+   list.innerHTML=tasks.length?tasks.map(t=>'<article class="card task-card"><div><span class="task-chip '+(t.status==='completed'?'task-complete':'')+'">'+({completed:'已完成',in_progress:'进行中',not_started:'未开始'}[t.status])+'</span><h3>'+esc(t.title)+'</h3><small>'+esc(t.module_id+' · '+t.label+' · '+t.group_title)+'</small><div class="task-progress"><span>已提交 '+t.submitted+'/'+t.total+' 题</span><span>已答 '+t.answered+' 题</span>'+(t.due_at?'<span>截止 '+fmtTime(t.due_at)+'</span>':'')+'</div></div><a class="btn primary" href="'+esc(groupLink({module_id:t.module_id,release:t.version},t.group_id,'choice',t.id))+'">'+(t.status==='completed'?'查看作答':'开始任务')+' →</a></article>').join(''):'<div class="card empty"><h2>还没有老师布置的任务</h2><a class="btn primary" href="#overview">按课程自主学习</a></div>';
  }catch(error){if(serial===routeSerial&&current.view==='tasks'&&list.isConnected)list.innerHTML='<p class="cloud-banner error">'+esc(errorText(error))+'</p>';}
 }
-function renderPanel(){updateNav();if(current.view==='overview')overview();else if(current.view==='tasks')showTasks();else if(current.view==='lecture')lecture(byId.get(current.id));else renderPractice(byId.get(current.id),current.view);}
+function renderPanel(){updateNav();if(current.view==='overview')overview();else if(current.view==='tasks')showTasks();else if(current.view==='lecture')lecture(byId.get(current.id));else renderPractice(byId.get(current.id),current.view);if(TEACHER_TRIAL)for(const a of panel.querySelectorAll('a[href="./"]'))a.href='./?teacher=1';}
 async function renderRoute(){
  const serial=++routeSerial;let next=parseRoute();
  if(next.assignment){
@@ -475,7 +547,7 @@ async function renderRoute(){
  }else if(isSyntaxBlocks()&&current.view==='lecture'){
    if(groups.find(group=>group.part===g.part).id!==g.id)
      requestAnimationFrame(()=>document.getElementById('lecture-'+g.id)?.scrollIntoView({block:'start',behavior:'instant'}));
- }else if(!['overview','tasks'].includes(current.view))loadState(g,current.assignment,serial);
+ }else if(!['overview','tasks'].includes(current.view))await loadState(g,current.assignment,serial);
 }
 mobile.addEventListener('change',()=>{
  const id=mobile.value;
@@ -497,18 +569,21 @@ async function init(){
    document.title=module.title+' · Grammar Explanation and Practice';
    document.querySelector('#module-code').textContent=module.module_id;
    document.querySelector('#brand-title').innerHTML=esc(module.title.replace(/^[WS]\d+\s*/,''))+'<small>Grammar · Practice</small>';
+   if(TEACHER_TRIAL)document.querySelector('.brand').href='./?teacher=1';
    await checkRelease();
    const h=new URLSearchParams(location.hash.slice(1)),key=h.get('key'),code=h.get('student'),join=h.get('join'),task=h.get('task');
+   const destination=task?'#task='+encodeURIComponent(task):h.get('view')==='tasks'?'#tasks':'#overview';
    if(key&&code&&ready){
-     history.replaceState(null,'',location.pathname+location.search+(task?'#task='+encodeURIComponent(task):'#overview'));
+     history.replaceState(null,'',location.pathname+location.search+destination);
+     logoutStudent();
      try{actor={role:'student',...await loginStudent(code,key)};}catch(error){showJoin(errorText(error));}
    }else if(join&&ready){
-     pendingJoin=join;history.replaceState(null,'',location.pathname+location.search+(task?'#task='+encodeURIComponent(task):'#overview'));
+     pendingJoin=join;history.replaceState(null,'',location.pathname+location.search+destination);
    }
    if(TEACHER_TRIAL&&getTeacherSession()){
      try{const me=await rpc('gep_me',{p_code:'',p_key:''},{teacher:true});if(me.role==='teacher')actor={role:'teacher',code:'TEACHER'};}catch{}
-   }else if(!TEACHER_TRIAL&&!actor){
-     const saved=getStudent();if(saved&&ready)try{actor={role:'student',...await loginStudent(saved.code,saved.key)};}catch{}
+   }else if(!TEACHER_TRIAL&&!actor&&!(key&&code&&ready)){
+     const saved=getStudent();if(saved&&ready)try{actor={role:'student',...await loginStudent(saved.code,saved.key)};}catch(error){if(/Invalid student access code/i.test(String(error.message)))logoutStudent();}
    }
    updateAccount();await renderRoute();
    if(pendingJoin&&!actor)showJoin('',pendingJoin);

@@ -1,4 +1,4 @@
-import {escapeHTML as esc} from './cloud.js?v=20261219-syntax';
+import {escapeHTML as esc} from './cloud.js?v=20261219-management-write';
 
 const mixedIds=['ALL','AB','A','B','C','DE','D','E','F','G'];
 const typeName={choice:'选一选',write:'写一写'};
@@ -78,10 +78,10 @@ export function pairComplete(value){return Array.isArray(value)&&value.length===
 function wordFeedback(q,entry,submitted){
   if(!submitted(q,entry))return '<span class="before">—</span>';
   const f=entry.feedback[q.id],good=f.status==='correct',bad=f.status==='incorrect';
-  const status=({correct:'正确',incorrect:'错误',partial:'部分正确',needs_review:'待老师复核'})[f.status]||f.status;
+  const status=({correct:'正确',incorrect:'错误',partial:'部分正确',needs_review:'待老师复核',unanswered:'未作答'})[f.status]||f.status;
   const reference=q.type==='choice'?q.options[f.correct]:f.answer;
   const given=q.type==='choice'?q.options[f.given]:f.given;
-  return '<div class="feedback-body"><div class="feedback-first"><span class="feedback-tag '+(good?'ok':bad?'bad':'empty')+'">'+esc(status)+'</span><span class="feedback-answer">'+esc(reference)+'</span></div>'+(good?'':'<div class="submitted">你的作答 '+esc(given)+'</div>')+((f.variants||[]).length?'<div class="feedback-variant">也接受 '+esc(f.variants.join(' / '))+'</div>':'')+'<div class="feedback-reason">'+esc(f.explanation)+'</div>'+(f.teacher_feedback?'<div class="feedback-reason">老师反馈 '+esc(f.teacher_feedback)+'</div>':'')+'</div>';
+  return '<div class="feedback-body"><div class="feedback-first"><span class="feedback-tag '+(good?'ok':bad?'bad':'empty')+'">'+esc(status)+'</span><span class="feedback-answer">'+esc(reference)+'</span></div>'+(good||f.status==='unanswered'?'':'<div class="submitted">你的作答 '+esc(given)+'</div>')+((f.variants||[]).length?'<div class="feedback-variant">也接受 '+esc(f.variants.join(' / '))+'</div>':'')+'<div class="feedback-reason">'+esc(f.explanation)+'</div>'+(f.teacher_feedback?'<div class="feedback-reason">老师反馈 '+esc(f.teacher_feedback)+'</div>':'')+'</div>';
 }
 
 function wordQuestion(q,index,entry,busy,submitted){
@@ -115,7 +115,7 @@ export function wordPractice({module,g,kind,assignment,ordered,entry,busy,submit
   const scopes=focused?categories.map(([id,name])=>({id,title:id+' '+name})):mixed.map(x=>({id:x.id,title:x.id==='ALL'?x.title:x.id+' '+x.title}));
   const options=(items,selected)=>items.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===selected?'selected':'')+'>'+esc(x.title)+'</option>').join('');
   const rules=module.groups.filter(x=>x.kind==='lesson'&&x.category===category).map(x=>({id:x.id,title:x.short+'（'+x.questions.length/2+' 题）'}));
-  return '<div class="word-forms-content"><section class="practice-panel"><header class="practice-heading"><div><div class="eyebrow">'+(focused?'专项练习 · 同一规则':'综合练习 · 随机混排')+'</div><h1>'+(kind==='choice'?'练一练 · 选一选':'写一写 · 独立拼写')+'</h1><p class="lead">'+(kind==='choice'?'逐题选择正确形式，整组提交后查看每题解析。':'根据语法要求写出完整词形。Tab 或 Enter 可移到下一空。')+'</p></div><div class="heading-actions"><a class="btn btn-muted" href="'+navHash(g.id,'lecture',assignment)+'">返回讲解</a><a class="btn btn-outline" href="'+navHash(g.id,kind==='choice'?'write':'choice',assignment)+'">切换'+typeName[kind==='choice'?'write':'choice']+' →</a></div></header>'+
+  return '<div class="word-forms-content"><section class="practice-panel"><header class="practice-heading"><div><div class="eyebrow">'+(focused?'专项练习 · 同一规则':'综合练习 · 随机混排')+'</div><h1>'+(kind==='choice'?'练一练 · 选一选':'写一写 · 独立拼写')+'</h1><p class="lead">'+(kind==='choice'?'逐题选择正确形式，整组提交后查看每题解析。':'根据语法要求写出完整词形。可留空提交查看参考答案。Tab 或 Enter 可移到下一空。')+'</p></div><div class="heading-actions"><a class="btn btn-muted" href="'+navHash(g.id,'lecture',assignment)+'">返回讲解</a><a class="btn btn-outline" href="'+navHash(g.id,kind==='choice'?'write':'choice',assignment)+'">切换'+typeName[kind==='choice'?'write':'choice']+' →</a></div></header>'+
   '<section class="scope-card" aria-label="练习范围"><div class="scope-line">'+(assignment?'<strong>老师布置的题组</strong>':'<div class="segmented"><button type="button" data-word-mode="mixed" aria-pressed="'+!focused+'">综合练习</button><button type="button" data-word-mode="focused" aria-pressed="'+focused+'">专项练习</button></div><label class="scope-field">词形类别<select data-word-category>'+options(scopes,focused?category:g.id)+'</select></label>'+(focused?'<label class="scope-field">专项规则<select data-word-rule>'+options(rules,g.id)+'</select></label>':''))+'</div><div class="scope-detail"><strong>'+esc(g.label+' · '+g.title)+'</strong><span class="scope-count">'+ordered.length+' 题</span><span class="scope-subtext">'+(focused?'集中练同一个词尾结构。':'所有相关规则已打乱。')+'</span></div></section>'+
   '<div class="batch-toolbar"><div class="batch-info"><span class="batch-count" id="word-count"></span><div class="meter" aria-hidden="true"><span id="word-progress"></span></div><div class="result-counts" id="word-results" role="status"></div></div><div class="batch-controls"><label class="error-filter" id="word-error-filter" hidden><input type="checkbox" data-word-errors>只看错题 / 未答</label><button class="btn btn-muted batch-button" type="button" data-word-reset '+(busy?'disabled':'')+'>重做并打乱</button><button class="btn btn-primary batch-button" type="button" data-submit '+(busy?'disabled':'')+'>提交</button></div></div><div id="submit-message" aria-live="polite"></div>'+
   '<div class="exercise-list"><div class="exercise-header"><div>题目与要求</div><div>'+(kind==='choice'?'选择正确形式':'写出正确形式')+'</div><div>批改与解析 · 提交后显示</div></div><div id="word-rows">'+ordered.map((q,i)=>wordQuestion(q,i,entry,busy,submitted)).join('')+'</div><div class="empty-message" id="word-empty" hidden>这组题全部答对了。</div></div>'+
@@ -123,7 +123,7 @@ export function wordPractice({module,g,kind,assignment,ordered,entry,busy,submit
 }
 
 export function updateWordProgress(root,qs,entry,kind,answered,submitted){
-  let filled=0,correct=0,incorrect=0,review=0,visible=0;
+  let filled=0,correct=0,incorrect=0,unanswered=0,review=0,visible=0;
   const filter=Boolean(entry.onlyErrors?.[kind]);
   const rows=new Map([...root.querySelectorAll('[data-word-question]')].map(row=>[row.dataset.wordQuestion,row]));
   for(const q of qs){
@@ -131,14 +131,15 @@ export function updateWordProgress(root,qs,entry,kind,answered,submitted){
     const row=rows.get(q.id),f=submitted(q,entry)?entry.feedback[q.id]:null;
     if(f?.status==='correct')correct++;
     else if(f?.status==='incorrect')incorrect++;
+    else if(f?.status==='unanswered')unanswered++;
     else if(f)review++;
     const hide=filter&&f?.status==='correct';
     row.hidden=hide;if(!hide)visible++;
   }
-  const graded=correct+incorrect+review;
+  const graded=correct+incorrect+unanswered+review;
   root.querySelector('#word-count').textContent='已答 '+filled+' / '+qs.length;
   root.querySelector('#word-progress').style.width=100*filled/qs.length+'%';
-  root.querySelector('#word-results').innerHTML=graded?'<span class="stat ok">正确 '+correct+'</span><span class="stat bad">错误 '+incorrect+'</span>'+(review?'<span class="stat empty">待复核 '+review+'</span>':'')+'<span class="stat empty">未提交 '+(qs.length-graded)+'</span>':'';
+  root.querySelector('#word-results').innerHTML=graded?'<span class="stat ok">正确 '+correct+'</span><span class="stat bad">错误 '+incorrect+'</span>'+(unanswered?'<span class="stat empty">未作答 '+unanswered+'</span>':'')+(review?'<span class="stat empty">待复核 '+review+'</span>':'')+'<span class="stat empty">未提交 '+(qs.length-graded)+'</span>':'';
   root.querySelector('#word-error-filter').hidden=!graded&&!filter;
   root.querySelector('[data-word-errors]').checked=filter;
   root.querySelector('#word-empty').hidden=visible!==0;

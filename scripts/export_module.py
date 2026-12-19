@@ -107,6 +107,10 @@ def write_course_seed(modules, output):
         bodies.append(comment+body[:-len('commit;')])
     output.write_text('begin;\n'+grading+'\n'.join(bodies)+'commit;\n',encoding='utf-8')
 
+def database_schema():
+    return '\n'.join((ROOT/'supabase'/name).read_text(encoding='utf-8') for name in
+                     ('01-grammar-platform.sql','02-teacher-management.sql'))
+
 def public_bank(master,module,version,digest):
     groups=[dict(g,questions=[{k:v for k,v in q.items() if k not in ANSWER_FIELDS} for q in g['questions']]) for g in master['groups']]
     public={k:v for k,v in master.items() if k not in ('groups','legacy_excluded')}
@@ -204,8 +208,9 @@ def main():
     json_file(PUBLIC/'catalog.json',{'name':'Grammar Explanation and Practice','modules':catalog})
     seed_text=seed(module,version,digest,master)
     seed_path=PRIVATE/f'02-{module}-题库.sql';seed_path.write_text(seed_text,encoding='utf-8')
-    shutil.copy2(ROOT/'supabase'/'01-grammar-platform.sql',PRIVATE/'01-语法平台数据库.sql')
-    (PRIVATE/f'一次运行-语法平台与{module}题库.sql').write_text((ROOT/'supabase'/'01-grammar-platform.sql').read_text()+'\n'+seed_text,encoding='utf-8')
+    schema=database_schema()
+    (PRIVATE/'01-语法平台数据库.sql').write_text(schema,encoding='utf-8')
+    (PRIVATE/f'一次运行-语法平台与{module}题库.sql').write_text(schema+'\n'+seed_text,encoding='utf-8')
     json_file(PRIVATE/f'{module}-发布核对.json',dict(module_id=module,version=version,digest=digest,groups=len(groups),questions=count,public_file=str(PUBLIC/(stem+'.json')),seed_file=str(seed_path)))
     print(module,'release',version,len(groups),'groups',count,'questions')
 if __name__=='__main__':main()

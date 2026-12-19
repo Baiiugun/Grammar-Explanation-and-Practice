@@ -88,3 +88,5 @@ body.lexical-course .lexical-content{--top:var(--gep-header-height)}
 .lesson-figure{margin:17px 0 21px;text-align:center}
 .lecture .lesson-figure img{margin:0 auto 8px}
 .lesson-figure .action{min-height:36px}
+
+.lexical-content .feedback-state.unanswered{color:var(--muted);background:#edf1f6}

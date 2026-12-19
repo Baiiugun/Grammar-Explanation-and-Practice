@@ -1,4 +1,4 @@
-import {escapeHTML as esc} from './cloud.js?v=20261219-syntax';
+import {escapeHTML as esc} from './cloud.js?v=20261219-management-write';
 import {isPair} from './word-forms.js';
 
 export const isLexical=module=>module?.format==='lexical';
@@ -59,8 +59,8 @@ function lexicalReference(q,f){
 }
 function lexicalFeedback(q,e,submitted){
   if(!submitted(q,e))return '<div class="feedback-host feedback" hidden role="status"></div>';
-  const f=e.feedback[q.id],state=({correct:'正确',incorrect:'请对照解析',partial:'部分正确',needs_review:'待老师复核'})[f.status]||f.status;
-  return '<div class="feedback-host feedback" role="status"><span class="feedback-state '+(f.status==='correct'?'':'bad')+'">'+esc(state)+'</span>参考答案　<span class="answer-text">'+esc(lexicalReference(q,f))+'</span><p>'+esc(f.explanation)+'</p>'+(f.teacher_feedback?'<p>老师反馈　'+esc(f.teacher_feedback)+'</p>':'')+'</div>';
+  const f=e.feedback[q.id],state=({correct:'正确',incorrect:'请对照解析',partial:'部分正确',needs_review:'待老师复核',unanswered:'未作答'})[f.status]||f.status;
+  return '<div class="feedback-host feedback" role="status"><span class="feedback-state '+(f.status==='correct'?'':f.status==='unanswered'?'unanswered':'bad')+'">'+esc(state)+'</span>参考答案　<span class="answer-text">'+esc(lexicalReference(q,f))+'</span><p>'+esc(f.explanation)+'</p>'+(f.teacher_feedback?'<p>老师反馈　'+esc(f.teacher_feedback)+'</p>':'')+'</div>';
 }
 
 function lexicalQuestion(q,e,busy,submitted){
@@ -72,9 +72,9 @@ function lexicalQuestion(q,e,busy,submitted){
     }).join('')+'</div>';
   }else{
     const values=isPair(q)?(Array.isArray(value)?value:['','']):[typeof value==='string'?value:''];
-    const accepted=checked?variantsByField(q,f):[];
+    const gradeInput=checked&&f.status!=='unanswered',accepted=gradeInput?variantsByField(q,f):[];
     fields='<div class="writing">'+q.field_labels.map((label,i)=>{
-      const cls=checked?(accepted[i].some(answer=>normalizeField(answer,i,q)===normalizeField(values[i],i,q))?' ok':' no'):'';
+      const cls=gradeInput?(accepted[i].some(answer=>normalizeField(answer,i,q)===normalizeField(values[i],i,q))?' ok':' no'):'';
       return '<label class="field"><span>'+esc(label)+'</span><input class="write-input word-input'+cls+'" type="text" data-qid="'+esc(q.id)+'" data-word-index="'+i+'" value="'+esc(values[i])+'" aria-label="'+esc(q.display_id+' '+label)+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" '+(busy?'disabled':'')+'></label>';
     }).join('')+'</div>';
   }
@@ -87,7 +87,7 @@ export function lexicalPractice({module,g,kind,assignment,qs,entry,busy,submitte
   const options=orderedScopes.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===g.id?'selected':'')+'>'+esc(x.id==='all'?'全部'+typeName[kind]:x.source_title)+'（'+x.questions.filter(q=>q.type===kind).length+' 题）</option>').join('');
   const render=questions=>questions.map(q=>lexicalQuestion(q,entry,busy,submitted)).join('');
   const list=g.id==='all'?module.groups.filter(x=>x.id!=='all'&&x.questions.some(q=>q.type===kind)).map(x=>'<h2 class="practice-block-heading">'+esc(x.source_title)+'</h2>'+render(x.questions.filter(q=>q.type===kind))).join(''):render(qs);
-  const intro=kind==='choice'?module.lexical.chooseIntro:module.lexical.writeIntro;
+  const intro=kind==='choice'?module.lexical.chooseIntro:module.lexical.writeIntro+' 可留空提交查看参考答案。';
   const other=kind==='choice'?'write':'choice';
   return '<div class="lexical-content"><section class="panel practice-panel"><div class="practice-heading"><div><div class="eyebrow">'+esc(module.module_id)+' · '+typeName[kind]+'</div><h1>'+esc(g.id==='all'?'全部'+typeName[kind]:g.source_title)+'</h1><p class="lead">'+esc(intro)+'</p>'+(g.id==='mixed'?'<p class="lead">'+esc(module.lexical.mixedIntro)+'</p>':'')+'</div><div class="button-row"><a class="btn" href="'+navHash(g.id,'lecture',assignment)+'">回看讲解</a>'+(g.questions.some(q=>q.type===other)?'<a class="btn btn-outline" href="'+navHash(g.id,other,assignment)+'">切换'+typeName[other]+' →</a>':'')+'</div></div>'+
   '<div class="scope-card">'+(assignment?'<strong>老师布置的题组</strong>':'<label for="lexical-scope">练习知识点</label><select id="lexical-scope">'+options+'</select>')+'<span class="lead">本组 '+qs.length+' 题</span></div><div class="batch-toolbar"><div class="batch-info"><span id="lexical-count"></span><span class="meter"><span id="lexical-meter"></span></span><span class="result-count" id="lexical-result" role="status" aria-live="polite"></span></div><div class="button-row"><button type="button" class="btn" data-lexical-reset '+(busy?'disabled':'')+'>重做本组</button><button type="button" class="btn btn-primary" data-submit '+(busy?'disabled':'')+'>提交</button></div></div><div id="submit-message" aria-live="polite"></div><div class="question-list">'+list+'</div><div class="button-row"><button class="btn" data-download>下载本组作答</button><button type="button" class="btn btn-primary" data-submit '+(busy?'disabled':'')+'>提交</button></div></section>'+audioNotice+'</div>';
@@ -97,7 +97,9 @@ export function updateLexicalProgress(root,qs,e,answered,submitted){
   const filled=qs.filter(q=>answered(q,e)).length,checked=qs.filter(q=>submitted(q,e));
   const correct=checked.filter(q=>e.feedback[q.id].status==='correct').length;
   const incorrect=checked.filter(q=>e.feedback[q.id].status==='incorrect').length;
+  const unanswered=checked.filter(q=>e.feedback[q.id].status==='unanswered').length;
+  const review=checked.length-correct-incorrect-unanswered;
   root.querySelector('#lexical-count').textContent='已答 '+filled+' / '+qs.length;
   root.querySelector('#lexical-meter').style.width=100*filled/qs.length+'%';
-  root.querySelector('#lexical-result').textContent=checked.length?'已提交 '+checked.length+' · 正确 '+correct+' · 错误 '+incorrect+(checked.length>correct+incorrect?' · 待复核 '+(checked.length-correct-incorrect):''):'';
+  root.querySelector('#lexical-result').textContent=checked.length?'已提交 '+checked.length+' · 正确 '+correct+' · 错误 '+incorrect+(unanswered?' · 未作答 '+unanswered:'')+(review?' · 待复核 '+review:''):'';
 }
