@@ -14,7 +14,7 @@ const stateRequests=new Map(),timers=new Map(),queues=new Map(),contexts=new Map
 const mark=s=>esc(s).replace(/&lt;(\/?)(v|s|t|k)&gt;/g,(_,close,k)=>close?'</span>':'<span class="'+({v:'red',s:'blue',t:'orange',k:'gray'}[k])+'">');
 const counts=g=>({choice:g.questions.filter(q=>q.type==='choice').length,write:g.questions.filter(q=>q.type==='write').length});
 const isSyntaxBlocks=()=>module?.format==='syntax-blocks';
-const groupNumber=g=>isLexical(module)?(g.kind==='lesson'?g.label.split(' ').at(-1):g.id==='all'?'全':'综'):isWordForms(module)?(g.kind==='lesson'?g.label.split(' ').at(-1):g.id):g.kind==='board'?'回'+g.id.slice(1):isSyntaxBlocks()&&/^B\d+W$/.test(g.id)?'开场':g.id;
+const groupNumber=g=>module?.module_id==='S05'?g.id.split('-').at(-1):isLexical(module)?(g.kind==='lesson'?g.label.split(' ').at(-1):g.id==='all'?'全':'综'):isWordForms(module)?(g.kind==='lesson'?g.label.split(' ').at(-1):g.id):g.kind==='board'?'回'+g.id.slice(1):isSyntaxBlocks()&&/^B\d+W$/.test(g.id)?'开场':g.id;
 const groupLabel=g=>g.label+'　'+g.title;
 const paperLabel=g=>{const p=module.pdf?.groups?.[g.id];return p?'纸质 Page '+(p[0]===p[1]?p[0]:p.join('–')):'';};
 function save(){saveLocal(LOCAL_KEY,local);}
@@ -265,7 +265,7 @@ async function loadState(g,assignment,serial){
 }
 function navProgress(g){const e=entry(g,current.assignment&&current.id===g.id?current.assignment:null);return g.questions.filter(q=>answered(q,e)).length;}
 function navView(g){
-  if(isLexical(module)&&['choice','write'].includes(current.view)&&!g.questions.some(q=>q.type===current.view))return 'lecture';
+  if((isLexical(module)||module.module_id==='S05')&&['choice','write'].includes(current.view)&&!g.questions.some(q=>q.type===current.view))return 'lecture';
   if(isWordForms(module)&&['ALL','AB','DE'].includes(g.id)&&!['choice','write'].includes(current.view))return 'choice';
   return ['overview','tasks'].includes(current.view)?(isWordForms(module)&&g.id.length===1||g.kind==='lesson'?'lecture':'choice'):current.view;
 }
@@ -332,7 +332,7 @@ function overview(){
  (module.supplement?.overview?'<article class="card lecture">'+module.supplement.overview+'</article>':'')+
  '<div class="card"><h2>讲义与纸质回练</h2><div class="actions">'+(module.paperFiles?.lecture?'<a class="btn" href="'+esc(module.paperFiles.lecture)+'">全讲讲解 PDF</a>':'')+(module.paperFiles?.board?'<a class="btn" href="'+esc(module.paperFiles.board)+'">板块回练 PDF</a>':'')+(module.paperFiles?.review?'<a class="btn" href="'+esc(module.paperFiles.review)+'">板块回练 + 全讲综合回练 PDF</a>':'')+'</div></div>'+
  '<div class="overview-head"><h2>学习路线与练习</h2></div><div class="group-grid">'+module.parts.map((part,i)=>'<section class="card part-card"><h3>'+esc(part.title)+'</h3>'+(part.goal?'<p class="read-instruction">'+esc(part.goal)+'</p>':'')+groups.filter(g=>g.part===i).map(g=>{
-  const n=counts(g),lesson=g.kind==='lesson'||g.kind==='final';return '<div class="group-row"><span class="num">'+esc(groupNumber(g))+'</span><a class="group-name" href="'+navHash(g.id,lesson?'lecture':'choice')+'">'+esc(g.kind==='board'?g.label+' · '+g.title:g.title)+'<small>'+n.choice+' 选择'+(n.write?' · '+n.write+' 中译英':'')+(paperLabel(g)?' · '+paperLabel(g):'')+'</small></a><div class="actions">'+(lesson?action(g,'lecture'):'')+action(g,'choice','light')+(n.write?action(g,'write','light'):'')+'</div></div>';
+  const n=counts(g),lesson=g.kind==='lesson'||g.kind==='final';return '<div class="group-row"><span class="num">'+esc(groupNumber(g))+'</span><a class="group-name" href="'+navHash(g.id,lesson?'lecture':'choice')+'">'+esc(g.kind==='board'?g.label+' · '+g.title:g.title)+'<small>'+n.choice+' 选择'+(n.write?' · '+n.write+' 中译英':'')+(paperLabel(g)?' · '+paperLabel(g):'')+'</small></a><div class="actions">'+(lesson||g.lecture?action(g,'lecture'):'')+(n.choice?action(g,'choice','light'):'')+(n.write?action(g,'write','light'):'')+'</div></div>';
  }).join('')+'</section>').join('')+'</div>';wireBanner();
 }
 function groupPaging(g,view){

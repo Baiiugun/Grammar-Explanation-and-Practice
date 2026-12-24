@@ -209,9 +209,25 @@
     },
     {
       "id": "S05",
-      "title": "词法与句型组合",
+      "title": "助动词、情态动词、疑问句、否定句和被动语态",
       "category": "句法",
-      "duration": "120 分钟"
+      "duration": "120 分钟",
+      "published": true,
+      "release": "2026-12-24-v1-9f1442abba12",
+      "versions": {
+        "2026-12-24-v1-9f1442abba12": {
+          "path": "data/s05-9f1442abba12.json",
+          "digest": "9f1442abba12355929b5bfb780b79a6db7317011e2b2831774d15fcb19de4b28"
+        }
+      },
+      "question_count": 296,
+      "group_count": 92,
+      "paperFiles": {
+        "review": "data/s05-9f1442abba12-review.pdf",
+        "board": "data/s05-9f1442abba12-board.pdf"
+      },
+      "format": "syntax-blocks",
+      "knowledge_count": 86
     },
     {
       "id": "S06",

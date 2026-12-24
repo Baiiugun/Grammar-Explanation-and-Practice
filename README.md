@@ -1,6 +1,6 @@
 # Grammar Explanation and Practice
 
-英语语法讲解与在线练习课程。总目录按词法和句法组织，现行课程为 S01–S04、W01 名词与冠词、W03 形容词与副词的比较级和最高级、W11 词形变化（时态预备）。最新部署和正式数据库验收见[操作记录](操作记录.md)。
+英语语法讲解与在线练习课程。总目录按词法和句法组织，现行课程为 S01–S05、W01 名词与冠词、W03 形容词与副词的比较级和最高级、W11 词形变化（时态预备）。最新部署和正式数据库验收见[操作记录](操作记录.md)。
 
 - [课程总目录（学生）](https://baiiugun.github.io/Grammar-Explanation-and-Practice/)
 - [W01 名词与冠词学习与练习](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=W01)
@@ -10,6 +10,7 @@
 - [S02 其他四种主干句型](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S02)
 - [S03 存现句与空主语](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S03)
 - [S04 学习与练习](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S04)
+- [S05 助动词、情态动词、疑问句、否定句和被动语态](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S05)
 - [教师工作台](https://baiiugun.github.io/Grammar-Explanation-and-Practice/%E4%BD%9C%E7%AD%94%E4%B8%8E%E4%BB%BB%E5%8A%A1-%E8%80%81%E5%B8%88%E7%99%BB%E5%BD%95%E7%89%88%E6%9C%AC.html)
 
 ## 课堂使用
@@ -45,6 +46,10 @@ W11 从原互动 HTML 导出，离线源稿继续可供本机学习。公开网�
 S01、S03 保留按板块连续讲解、原题号、原文例句与学生板块回练。S02 保留五部分讲解、介词专题、语义色、插图、原题号及综合回练。书写题使用源稿约定的缩写、时间和标点归一化；其他合理译法由教师复核。
 
 2026-12-19 老师已执行合并 SQL，S01–S03 三个正式 release 回查均为 true。现行七门课程数据库全部启用。
+
+## S05 助动词到被动语态
+
+按五个板块连续讲读，每板块 40 道课堂精练、12 道回练，另有 36 道综合回练。共 92 组 296 题。各板块的课堂题组从 C01 开始，在线编号以板块号区分。B01–B05 和 R01 与学生 PDF 同号。已安装平台只需在原数据库执行私用的 02-S05-题库.sql。
 
 ## 现行 S04 课程
 

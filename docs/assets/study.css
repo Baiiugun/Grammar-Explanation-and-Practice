@@ -90,3 +90,26 @@ body.lexical-course .lexical-content{--top:var(--gep-header-height)}
 .lesson-figure .action{min-height:36px}
 
 .lexical-content .feedback-state.unanswered{color:var(--muted);background:#edf1f6}
+
+/* S05 continuous lectures and paired examples */
+.s05-notes{overflow-wrap:anywhere;line-height:1.8}
+.s05-notes .table-wrap{max-width:100%;overflow-x:auto;margin:15px 0}
+.s05-notes .orange,.s05-notes .dual{color:#a94a06;font-weight:700}
+.s05-notes .red{color:#be272c}
+.s05-notes .dual{text-decoration:underline 2px #bd3737;text-underline-offset:4px}
+.s05-notes .proper{color:#087768}
+.s05-notes .legend{display:flex;gap:8px 20px;flex-wrap:wrap}
+.s05-notes .example{border-top:1px solid var(--line);padding:12px 0}
+.s05-notes .example p{margin:3px 0}
+.s05-notes .en{font-size:1.19em;line-height:1.55}
+.s05-notes .en small,.s05-notes .zh,.s05-notes .reason{color:#47617d;font-size:.93rem}
+.s05-notes .en small{margin-right:.65em}
+.s05-notes .index{font-size:.8rem;font-weight:700;color:#174da2}
+.s05-notes .take,.s05-notes .reason{padding:7px 12px;border-left:3px solid #bdd1ed}
+.s05-notes .take{background:#f2f7ff}
+.s05-notes .formula{padding:12px 15px}
+@media(min-width:900px){
+ .s05-notes .example{display:grid;grid-template-columns:1.45fr 1fr;column-gap:22px}
+ .s05-notes .example p{grid-column:1}
+ .s05-notes .example p.reason{grid-column:2;grid-row:1 / span 5;align-self:start}
+}
