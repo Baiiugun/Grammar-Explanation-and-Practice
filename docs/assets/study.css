@@ -113,3 +113,9 @@ body.lexical-course .lexical-content{--top:var(--gep-header-height)}
  .s05-notes .example p{grid-column:1}
  .s05-notes .example p.reason{grid-column:2;grid-row:1 / span 5;align-self:start}
 }
+/* Keep long course titles within their own header column. */
+.top .brand{min-width:0}
+.top #brand-title{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:790px){
+ .top #brand-title{white-space:normal;max-height:2.5em}
+}
