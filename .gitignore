@@ -2,5 +2,7 @@ node_modules/
 .DS_Store
 __pycache__/
 部署-老师执行/
+data/drive-cache/
+Grammar-Explanation-and-Practice - Google Drive 资料索引.md
 *.local
 *.log

@@ -61,6 +61,8 @@ S01、S03 保留按板块连续讲解、原题号、原文例句与学生板块�
 
 ## 维护与发布
 
+在本项目开新会话备课时，可以直接说「开始做，今天讲疑问句」。按 [新会话如何接着备课](AGENTS.md#新会话如何接着备课) 从已连接的 Google Drive 查项目索引、进度和原稿。也可以指定一个旧稿子目录。Mac 同步目录是同一份资料的备份。
+
 课程项目保留含答案的全讲统一源稿。`scripts/export_module.py` 从同一主源生成 `docs/data/catalog.json`、不可变课程版本 JSON、同课堂稿导出的开场/小结补充内容、纸质学生 PDF 和本地私用题库 SQL。新课程沿用 W/S 课程编号。已有任务依赖原课程版本，保留目录中的历史版本映射。教师答案与私用 SQL 存放于课程材料或本机部署目录。W11 使用 `python3 -B scripts/export_w11.py --source <原互动HTML路径>`；W01/W03 使用 `python3 -B scripts/export_lexical.py --source <W01互动HTML路径> <W03互动HTML路径>`。直接从现行原 HTML 提取讲解、题面、词形、解析及音频，生成共享发布版及本机私用 SQL。
 
 2026-12-19 新增 S01–S03 的 `python3 -B scripts/export_syntax.py --source <S01互动HTML路径> <S02互动HTML路径> <S03互动HTML路径>`。脚本校对同目录的全讲统一内容 JSON，生成包含原题号、课堂讲解和纸质回练的发布文件及私用合并 SQL `部署-老师执行/S01-S02-S03-上线-老师执行.sql`。已安装语法平台的数据库由老师运行合并 SQL 一次，以单事务安装新课及源稿规定的写作判分。
