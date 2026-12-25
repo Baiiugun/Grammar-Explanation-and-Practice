@@ -1,6 +1,6 @@
 # Grammar Explanation and Practice
 
-英语语法讲解与在线练习课程。总目录按词法和句法组织，现行课程为 S01–S05、W01 名词与冠词、W03 形容词与副词的比较级和最高级、W11 词形变化（时态预备）。最新部署和正式数据库验收见[操作记录](操作记录.md)。
+英语语法讲解与在线练习课程。总目录按词法和句法组织，现行课程为 S01–S06、W01 名词与冠词、W03 形容词与副词的比较级和最高级、W11 词形变化（时态预备）。最新部署和正式数据库验收见[操作记录](操作记录.md)。
 
 - [课程总目录（学生）](https://baiiugun.github.io/Grammar-Explanation-and-Practice/)
 - [W01 名词与冠词学习与练习](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=W01)
@@ -11,6 +11,7 @@
 - [S03 存现句与空主语](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S03)
 - [S04 学习与练习](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S04)
 - [S05 助动词、情态动词、疑问句、否定句和被动语态](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S05)
+- [S06 非谓语动词与形式句](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S06)
 - [教师工作台](https://baiiugun.github.io/Grammar-Explanation-and-Practice/%E4%BD%9C%E7%AD%94%E4%B8%8E%E4%BB%BB%E5%8A%A1-%E8%80%81%E5%B8%88%E7%99%BB%E5%BD%95%E7%89%88%E6%9C%AC.html)
 
 ## 课堂使用
@@ -50,6 +51,14 @@ S01、S03 保留按板块连续讲解、原题号、原文例句与学生板块�
 ## S05 助动词到被动语态
 
 按五个板块连续讲读，每板块 40 道课堂精练、12 道回练，另有 36 道综合回练。共 92 组 296 题。各板块的课堂题组从 C01 开始，在线编号以板块号区分。B01–B05 和 R01 与学生 PDF 同号。已安装平台只需在原数据库执行私用的 02-S05-题库.sql。
+
+## S06 非谓语动词与形式句
+
+先找主干，再看动词放进主语、表语、宾语、定语、状语和补语后的变化。最后对照[一眼找到谓语动词](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S06#gC14/lecture)和[十个动词与省略 to](https://baiiugun.github.io/Grammar-Explanation-and-Practice/study.html?module=S06#gC15/lecture)。共 15 组课堂精练、2 组板块回练和 1 组综合回练，合计 147 题。
+
+- [板块回练](docs/data/s06-a9a97112f5e8-board.pdf)共 36 题。B01 第 3–6 页，B02 第 7–10 页。
+- [板块与综合回练](docs/data/s06-a9a97112f5e8-review.pdf)共 72 题。R01 第 11–16 页。
+- 从定稿互动页和统一源稿执行 `scripts/export_s06.py`，再用 `scripts/export_module.py` 打包。正式提交沿用现有平台，单独安装 S06 私用题库后核验版本状态。
 
 ## 现行 S04 课程
 

@@ -56,11 +56,14 @@ test('new sentence seeds run twice and preserve the existing question and word-f
     await db.exec(await read('../部署-老师执行/W01-W03-W11-上线-老师执行.sql'));
     await db.exec(migration);
     await db.exec(migration);
-    const s05 = await read('../部署-老师执行/02-S05-题库.sql');
-    await db.exec(s05);
-    await db.exec(s05);
+    for(const course of catalog.modules.filter(m=>m.published && m.id.startsWith('S') && m.id>'S04')){
+      const seed=await read('../部署-老师执行/02-'+course.id+'-题库.sql');
+      await db.exec(seed);
+      await db.exec(seed);
+    }
     const counts=(await q("select module_id,count(*)::int total,count(*) filter(where gep_private.auto_status(payload,case when kind='choice' then payload->'correct' else payload->'answer' end)='correct')::int graded from gep_private.questions group by module_id order by module_id")).rows;
-    assert.deepEqual(counts.map(r=>r.total),[259,188,317,282,296,224,190,2790]);
+    const totals={S01:259,S02:188,S03:317,S04:282,S05:296,S06:147,W01:224,W03:190,W11:2790};
+    for(const row of counts)assert.equal(row.total,totals[row.module_id]??entry(row.module_id).question_count,row.module_id);
     for(const row of counts)assert.equal(row.graded,row.total,row.module_id);
     const variants=(await q("select count(*)::int total,count(*) filter(where gep_private.auto_status(payload,to_jsonb(v))='correct')::int graded from gep_private.questions cross join lateral jsonb_array_elements_text(payload->'variants') v where module_id in ('S01','S02','S03') and kind='write'")).rows[0];
     assert.deepEqual(variants,{total:134,graded:134});
@@ -77,4 +80,24 @@ test('new sentence seeds run twice and preserve the existing question and word-f
     await assert.rejects(q('select public.gep_teacher_overview()'),/permission denied/);
     await assert.rejects(q("select gep_private.syntax_sentence_normalize('foo','syntax-blocks')"),/permission denied/);
   }finally{await db.close();}
+});
+
+test('S06 keeps the reviewed lesson structure and both student booklets without answer keys',async()=>{
+  const bank=await release('S06'), all=bank.groups.flatMap(g=>g.questions);
+  assert.equal(bank.groups.length,18);
+  assert.equal(new Set(all.map(q=>q.id)).size,147);
+  assert.equal(all.filter(q=>q.type==='write').length,59);
+  assert.equal(bank.groups.filter(g=>g.kind==='lesson').length,15);
+  for(const q of all){
+    assert.equal(q.id,'S06-'+q.display_id);
+    for(const f of ['correct','answer','variants','explanation','origin_id','source'])assert.ok(!Object.hasOwn(q,f));
+  }
+  const lecture=id=>bank.groups.find(g=>g.id===id).lecture;
+  assert.match(lecture('C14'),/① be 动词.*② 动词的小助手.*③ 动词的第三人称单数/);
+  assert.match(lecture('C15'),/class="orange">see<.*class="orange">saw</);
+  assert.match(lecture('C15'),/class="red">to drive<.*class="red">drive</);
+  for(const word of ['driving','towed'])assert.ok(lecture('C15').includes(word+'</b> 不变'));
+  assert.deepEqual(bank.pdf.groups,{B01:[3,6],B02:[7,10],R01:[11,16]});
+  assert.deepEqual(Object.keys(bank.paperFiles).sort(),['board','review']);
+  for(const file of Object.values(bank.paperFiles))assert.equal((await readFile(new URL('../docs/'+file,import.meta.url))).subarray(0,5).toString(),'%PDF-');
 });

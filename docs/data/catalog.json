@@ -233,7 +233,23 @@
       "id": "S06",
       "title": "非谓语动词与形式句",
       "category": "句法",
-      "duration": "120 分钟"
+      "duration": "120 分钟",
+      "published": true,
+      "release": "2026-12-25-v1-a9a97112f5e8",
+      "versions": {
+        "2026-12-25-v1-a9a97112f5e8": {
+          "path": "data/s06-a9a97112f5e8.json",
+          "digest": "a9a97112f5e8391da4c6e1e9714871545d0ccdff27a474aa110f1fa6cad47e48"
+        }
+      },
+      "question_count": 147,
+      "group_count": 18,
+      "paperFiles": {
+        "review": "data/s06-a9a97112f5e8-review.pdf",
+        "board": "data/s06-a9a97112f5e8-board.pdf"
+      },
+      "format": "syntax-blocks",
+      "knowledge_count": 15
     },
     {
       "id": "S07",
