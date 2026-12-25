@@ -4,37 +4,71 @@ import json
 from html import escape
 from pathlib import Path
 from lxml import html
-from export_module import PRIVATE, json_file, validate
+if __package__:
+    from .export_module import PRIVATE, json_file, validate
+    from .validate_lecture import LectureValidationError, validate_lecture
+else:
+    from export_module import PRIVATE, json_file, validate
+    from validate_lecture import LectureValidationError, validate_lecture
 
 
-def lecture(node, source):
+def prefix_example_index(en, index):
+    # lxml stores text before the first child in en.text, not in the child list.
+    # Move that text after the index so the label always precedes the entire sentence.
+    index.tag = 'small'
+    index.tail = ' ' + (en.text or '')
+    en.text = None
+    en.insert(0, index)
+
+
+def inner_html(element):
+    return escape(element.text or '', quote=False) + ''.join(
+        html.tostring(child, encoding='unicode') for child in element
+    )
+
+
+def lecture(node, source, context=None):
+    context = context or f"S06 / {node.get('id', '讲解')}"
     article = node.xpath('./article')[0]
     # Use the existing site's example columns, preserving the inline verb annotations.
     for skip in article.xpath('./button | ./div[@class="legend"]'):
         article.remove(skip)
-    raw = ''.join(html.tostring(c, encoding='unicode') for c in article)
+    raw = inner_html(article)
     expected = html.fragment_fromstring(source, create_parent='article')
-    assert article.text_content().strip() == expected.text_content().strip()
+    if article.text_content().strip() != expected.text_content().strip():
+        raise LectureValidationError(f'{context}：互动页全文与统一源稿不一致')
     assert not article.xpath('.//a|.//script|.//iframe|.//button|.//img|.//input')
     assert not any(x in raw for x in ('https://', 'file://', 'data:'))
-    for card in article.xpath('.//div[@class="example"]'):
-        idx = card.xpath('./span[@class="index"]')[0]
-        pair = card.xpath('./div[@class="pair"]')[0]
+    for rank, card in enumerate(article.xpath('.//div[@class="example"]'), 1):
+        indices = card.xpath('./span[@class="index"]')
+        pairs = card.xpath('./div[@class="pair"]')
+        label = ' / '.join(idx.text_content().strip() or '空编号' for idx in indices)
+        example = f'{context} · 例 {label or card.get("id") or f"第 {rank} 张例句卡"}'
+        if len(indices) != 1 or not label or not indices[0].text_content().strip():
+            raise LectureValidationError(f'{example}：原稿例句卡须有且只有一个非空编号')
+        if len(pairs) != 1 or len(pairs[0]) != 2:
+            raise LectureValidationError(f'{example}：原稿例句卡须同时含英文和中文')
+        idx, pair = indices[0], pairs[0]
         en, zh = pair
+        original_en, original_zh = inner_html(en), inner_html(zh)
+        original_index = inner_html(idx)
         en.tag = zh.tag = 'p'
-        idx.tag = 'small'
-        idx.tail = ' '
-        en.insert(0, idx)
+        prefix_example_index(en, idx)
         card.insert(0, en)
         card.insert(1, zh)
         card.remove(pair)
+        rendered_index = html.tostring(idx, encoding='unicode', with_tail=False)
+        if (inner_html(en) != rendered_index + ' ' + original_en or inner_html(zh) != original_zh
+                or inner_html(idx) != original_index):
+            raise LectureValidationError(f'{example}：转换改变了编号、英文、中文、空格或标色')
     heading = node.xpath('./div[@class="section-head"]/p')[0].text_content()
     focus = node.xpath('./div[@class="formula"]/b')[0].text_content()
     intro = f'<p class="lead">{escape(heading)}</p><p class="formula">观察重点　<strong>{escape(focus)}</strong></p>'
     if node.get('id') == 's0':
         intro += '<p class="legend"><strong class="orange">谓语动词</strong><strong class="red">非谓语动词及短语</strong><strong class="dual">占位的 it</strong></p>'
-    body = ''.join(html.tostring(c, encoding='unicode') for c in article)
-    return '<div class="s05-notes">' + intro + body + '</div>', heading
+    content = '<div class="s05-notes">' + intro + inner_html(article) + '</div>'
+    validate_lecture(content, context)
+    return content, heading
 
 
 def build(source, page):
@@ -47,7 +81,7 @@ def build(source, page):
     master['version'] = master['version'].removesuffix('-审阅')
     for node, group, offline in zip(units, master['groups'], course['groups'], strict=True):
         assert node.get('id') == offline['id'] and group['id'] == offline['code']
-        group['lecture'], group['goal'] = lecture(node, group['lecture'])
+        group['lecture'], group['goal'] = lecture(node, group['lecture'], f"S06 / {group['id']}")
         group['title'] = offline['no'] + '　' + offline['lesson']
         for q, item in zip(group['questions'], offline['items'], strict=True):
             assert q['id'] == 'S06-' + item['id'] and q['prompt'] == item['q']
@@ -64,4 +98,8 @@ if __name__ == '__main__':
     parser.add_argument('--html', type=Path, required=True)
     args = parser.parse_args()
     PRIVATE.mkdir(exist_ok=True)
-    json_file(PRIVATE / 'S06-统一内容.json', build(args.source, args.html))
+    try:
+        bank = build(args.source, args.html)
+    except LectureValidationError as error:
+        parser.exit(1, f'{error}\n')
+    json_file(PRIVATE / 'S06-统一内容.json', bank)

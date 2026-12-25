@@ -87,6 +87,8 @@ Web 前端由 GitHub Pages 发布 `main` 分支的 `/docs`。浏览器配置中�
 
 2026-12-19 平台功能更新使用 `supabase/02-teacher-management.sql`，在已安装语法平台的现行数据库中由老师执行 `部署-老师执行/教师管理与写一写空白提交-老师执行.sql`。它集成教师名册与进度删除、写一写空白提交与进度统计，重复执行不会删除原有记录。新装平台的全量 SQL 已包含该迁移。正式启用由公共只读 `gep_management_status()` 与 `gep_write_blank_status()` 核验。老师已执行合并迁移，两个接口及七门现行 release 正式回读均为 true，见[操作记录](操作记录.md)。以上课堂使用方式为老师确认的长期默认功能，后续新课程直接复用。
 
-本机审查运行 `npm ci`（需安装依赖时）、`npm test` 或 `node --test tests/*.test.mjs`。浏览器全流程检查运行 `node tests/browser.e2e.mjs`，需要 Chrome 及当前所有已发布课程的私用 `部署-老师执行/02-<课程>-题库.sql`。公共课程目录驱动测试，自动纳入新打开的课程，逐组验证写一写空白提交及参考答案，逐课验证全部课程目录访问、学生身份、恢复及教师进度管理。缺少新课私用种子应在发布前补齐；全部操作使用隔离数据库。
+本机审查运行 `npm ci`（需安装依赖时）、`npm test` 或 `node --test tests/*.test.mjs`。浏览器全流程检查运行 `node tests/browser.e2e.mjs`，需要 Chrome 及当前所有已发布课程的私用 `部署-老师执行/02-<课程>-题库.sql`。公共课程目录驱动测试，自动纳入新打开的课程，逐组验证写一写空白提交及参考答案，逐课验证全部课程目录访问、学生身份、恢复及教师进度管理。缺少新课私用种子应在发布前补齐。浏览器还会逐板块检查编号例句，确认实际页面的例号位于英文句首，例号后保留空格。全部操作使用隔离数据库。
+
+Node 测试、讲解导出校验都使用 Python 3。检查课程目录中生效的全部讲解，运行 `python3 -B scripts/validate_lecture.py --catalog docs/data/catalog.json`。讲解编号与原稿转换的回归测试运行 `python3 -B -m unittest discover -s tests -p "s06_lecture_test.py"`，另需 `lxml`。
 
 继续维护先读 [AGENTS.md](AGENTS.md) 与 [操作记录.md](操作记录.md)。

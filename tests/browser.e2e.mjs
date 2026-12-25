@@ -283,6 +283,51 @@ try{
    await ev("Array.from(document.querySelectorAll('[data-student-review]')).find(b=>b.closest('tr').innerText.includes('W11T')).click()");
    await wait('document.querySelector("#teacher-panel").textContent.includes("'+id+' ·")',id+' teacher sees submitted exercise');
  }
+ // Verify numbered examples in the actual lecture DOM, including text nodes
+ // before the first element. Query each continuous block once.
+ let numberedExamples=0;
+ for(const entry of published){
+   const course=publishedBanks.get(entry.id),revisionFile=entry.versions[entry.release].lecture;
+   const revision=revisionFile?JSON.parse(await readFile(join(docs,revisionFile.path))).lectures:null;
+   const views=new Map();
+   for(const group of course.groups){
+     const lecture=revision?.[group.id]??group.lecture??'';
+     const count=[...lecture.matchAll(/\bclass\s*=\s*(["'])([^"']*)\1/g)]
+       .filter(([,,classes])=>classes.split(/\s+/).some(name=>name==='index'||name==='idx')).length;
+     if(!count)continue;
+     const scope=course.format==='syntax-blocks'?group.part:group.id;
+     const view=views.get(scope)||{id:group.id,count:0};
+     view.count+=count;
+     views.set(scope,view);
+   }
+   if(!views.size)continue;
+   await open('study.html?module='+course.module_id);
+   await wait('document.querySelector("#module-code")?.textContent==='+JSON.stringify(course.module_id)+'&&!!document.querySelector(".nav-link")',course.module_id+' lecture navigation ready');
+   for(const {id,count} of views.values()){
+     await route(id,'lecture');
+     const result=await ev(`(()=>{
+       const markers=[...document.querySelectorAll('#panel .example .en .index')];
+       const labels=[...document.querySelectorAll('#panel .s02-lecture .idx')];
+       const hasContent=node=>node.nodeType===Node.ELEMENT_NODE||node.nodeType===Node.TEXT_NODE&&node.textContent.trim();
+       const misplaced=markers.filter(marker=>{
+         const english=marker.closest('.en');
+         const first=Array.from(english.childNodes).find(hasContent);
+         return first!==marker||!/^\\s/.test(marker.nextSibling?.textContent??'');
+       });
+       // S02 uses its own labels for numbered notes and table rows. A pair
+       // of consecutive labels is valid when both precede the note text.
+       for(const label of labels){
+         const siblings=Array.from(label.parentNode.childNodes);
+         if(siblings.slice(0,siblings.indexOf(label)).some(node=>hasContent(node)&&!node.classList?.contains('idx')))misplaced.push(label);
+       }
+       return {count:markers.length+labels.length,misplaced:misplaced.map(marker=>marker.textContent.trim())};
+     })()`);
+     assert.equal(result.count,count,course.module_id+' '+id+' numbered examples rendered');
+     assert.deepEqual(result.misplaced,[],course.module_id+' '+id+' example numbers must start the English sentence and be followed by a space');
+     numberedExamples+=count;
+   }
+ }
+ assert.ok(numberedExamples>0,'numbered lecture examples were exercised');
  // Every newly published course is automatically included in the shared catalog
  // and blank-writing checks. Existing courses use representative untouched groups.
  const representativeGroups={S01:'B01',S02:'B01',S03:'B01',S04:'B04',W01:'all',W03:'all',W11:'ALL'};
@@ -387,5 +432,5 @@ try{
  await open(teacher);await wait('!document.querySelector("#workspace").hidden');
  await click('#trial-link');await wait('document.querySelector("#catalog-account-status").textContent.includes("教师试做")','all-course teacher trial');
  await click('.module.active[data-module=S02]');await wait('document.querySelector("#account-btn").textContent==="教师试做"');
- assert.equal(errors.length,0,JSON.stringify(errors));console.log(JSON.stringify({index:catalog.modules.length,groups:36,choice:c,write:w,student:'HZY mock',task:'completed',grading:'partial',exports:files,teacherTrial:true,W11:{rules:69,wordForms:380,task:'18/18',teacherProgress:true,mobile:true},W01:{choice:103,write:9,task:"6/6"},W03:{choice:50,write:45,audio:18,variants:true},teacherManagement:true,allCourseLinks:published.length,blankWritingCourses:blankScopes.length,successfulRPC:requests.filter(x=>x.ok).length,mobile:true}));
+ assert.equal(errors.length,0,JSON.stringify(errors));console.log(JSON.stringify({index:catalog.modules.length,groups:36,choice:c,write:w,student:'HZY mock',task:'completed',grading:'partial',exports:files,teacherTrial:true,W11:{rules:69,wordForms:380,task:'18/18',teacherProgress:true,mobile:true},W01:{choice:103,write:9,task:"6/6"},W03:{choice:50,write:45,audio:18,variants:true},teacherManagement:true,numberedExamples,allCourseLinks:published.length,blankWritingCourses:blankScopes.length,successfulRPC:requests.filter(x=>x.ok).length,mobile:true}));
 }finally{socket?.close();chrome.kill();await new Promise(r=>server.close(r));await queue;await db.close();await sleep(200);await rm(profile,{recursive:true,force:true}).catch(()=>{});}

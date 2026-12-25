@@ -42,3 +42,5 @@
 ## 交付核验
 
 每次发布更新操作记录，先本机运行 `node --test tests/*.test.mjs` 与 `node tests/browser.e2e.mjs`，再核对线上 `gep_release_status`、两个功能状态接口、访问权限和 GitHub Pages。测试动态读取当前 `docs/data/catalog.json` 所有发布项及对应私用种子，覆盖全部写题组及每门课的目录直达、身份、空白提交、参考答案恢复和相关教师进度管理入口。缺少某个新课种子时须补齐并测试。README 保留学生与教师真实入口。新课程按相同方法接入，未完稿的目录项保持待开放。
+
+- 新制或返修讲解时，所有编号例句逐条核对。例号必须是英文句首第一个有内容的节点，编号后留空格。英文主语、状语等前缀始终排在编号后，标色短语与原句保持相连，并与中文译文配对。导出时自动拦截错位。Node 回归中的讲解校验也需要 Python 3。发布前运行 `python3 -B scripts/validate_lecture.py --catalog docs/data/catalog.json` 校验当前生效讲解，再在隔离浏览器检查实际讲解 DOM 和手机、桌面排版。

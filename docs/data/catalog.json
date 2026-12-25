@@ -239,7 +239,11 @@
       "versions": {
         "2026-12-25-v1-a9a97112f5e8": {
           "path": "data/s06-a9a97112f5e8.json",
-          "digest": "a9a97112f5e8391da4c6e1e9714871545d0ccdff27a474aa110f1fa6cad47e48"
+          "digest": "a9a97112f5e8391da4c6e1e9714871545d0ccdff27a474aa110f1fa6cad47e48",
+          "lecture": {
+            "path": "data/s06-8d9d47e47d01-lecture.json",
+            "digest": "8d9d47e47d012ce16b993556de5b2ff953b78c79b542834f40ed7db130d52e61"
+          }
         }
       },
       "question_count": 147,

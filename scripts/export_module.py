@@ -8,6 +8,10 @@ loaded from the teacher's database only after a submission.
 from __future__ import annotations
 import argparse,hashlib,json,re,shutil
 from pathlib import Path
+if __package__:
+    from .validate_lecture import LectureValidationError, validate_lecture, validate_supplement
+else:
+    from validate_lecture import LectureValidationError, validate_lecture, validate_supplement
 
 ROOT=Path(__file__).resolve().parents[1]
 PUBLIC=ROOT/'docs'/'data'
@@ -40,6 +44,7 @@ def validate(bank):
     syntax_blocks=bank.get('format')=='syntax-blocks'
     syntax_sections=bank.get('format')=='syntax-sections'
     for group in bank['groups']:
+        validate_lecture(group.get('lecture', ''), f"{bank.get('module_id', '课程')} / {group['id']}")
         assert re.fullmatch(r'[A-Za-z0-9-]+',group['id'])
         assert group['id'] not in seen
         seen.add(group['id'])
@@ -137,6 +142,7 @@ def publish_lecture_only(args,master,module):
             assert file.read_bytes()==(ROOT/'docs'/existing['paperFiles'][key]).read_bytes(), f'{key} PDF changed'
     supplement=args.supplement or args.source.with_name('全讲课堂补充.json')
     extra=json.loads(supplement.read_text(encoding='utf-8'))
+    validate_supplement(extra, f'{module} / 讲解补充')
     revision=dict(module_id=module,release=version,
                   source_digest=hashlib.sha256(canonical(master).encode()).hexdigest(),
                   lectures={g['id']:g.get('lecture','') for g in master['groups']},supplement=extra)
@@ -170,6 +176,9 @@ def main():
     if args.lecture_only:
         publish_lecture_only(args,master,module)
         return
+    supplement=args.supplement or args.source.with_name('全讲课堂补充.json')
+    extra=json.loads(supplement.read_text(encoding='utf-8')) if supplement.exists() else None
+    validate_supplement(extra, f'{module} / 讲解补充')
     digest=hashlib.sha256(canonical(master).encode()).hexdigest()
     version=master['version']+'-'+digest[:12]
     PUBLIC.mkdir(parents=True,exist_ok=True);PRIVATE.mkdir(parents=True,exist_ok=True)
@@ -192,9 +201,7 @@ def main():
         catalog.append(item)
     versions=item.get('versions',{})
     versions[version]={'path':'data/'+stem+'.json','digest':digest}
-    supplement=args.supplement or args.source.with_name('全讲课堂补充.json')
     if supplement.exists():
-        extra=json.loads(supplement.read_text(encoding='utf-8'))
         extra_name=stem+'-supplement.json'
         json_file(PUBLIC/extra_name,extra)
         versions[version]['supplement']={'path':'data/'+extra_name,'digest':hashlib.sha256((PUBLIC/extra_name).read_bytes()).hexdigest()}
@@ -213,4 +220,8 @@ def main():
     (PRIVATE/f'一次运行-语法平台与{module}题库.sql').write_text(schema+'\n'+seed_text,encoding='utf-8')
     json_file(PRIVATE/f'{module}-发布核对.json',dict(module_id=module,version=version,digest=digest,groups=len(groups),questions=count,public_file=str(PUBLIC/(stem+'.json')),seed_file=str(seed_path)))
     print(module,'release',version,len(groups),'groups',count,'questions')
-if __name__=='__main__':main()
+if __name__=='__main__':
+    try:
+        main()
+    except LectureValidationError as error:
+        raise SystemExit(str(error)) from None
