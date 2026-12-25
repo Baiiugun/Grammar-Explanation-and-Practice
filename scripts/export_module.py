@@ -114,7 +114,8 @@ def write_course_seed(modules, output):
 
 def database_schema():
     return '\n'.join((ROOT/'supabase'/name).read_text(encoding='utf-8') for name in
-                     ('01-grammar-platform.sql','02-teacher-management.sql'))
+                     ('01-grammar-platform.sql','02-teacher-management.sql',
+                      '03-roster-links.sql','04-practice-details.sql'))
 
 def public_bank(master,module,version,digest):
     groups=[dict(g,questions=[{k:v for k,v in q.items() if k not in ANSWER_FIELDS} for q in g['questions']]) for g in master['groups']]

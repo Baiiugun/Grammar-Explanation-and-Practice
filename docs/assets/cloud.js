@@ -10,7 +10,7 @@ export function fmtTime(value){if(!value)return '—';try{return localeTime.form
 export function fileStamp(value=new Date()){return fileTime.format(new Date(value)).replace(/-/g,'').replace(' ','_').replace(/:/g,'');}
 export function toISODate(value){return value?new Date(value+'+08:00').toISOString():null;}
 export function uuid(){if(typeof crypto.randomUUID==='function')return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;return [...b].map((x,i)=>([4,6,8,10].includes(i)?'-':'')+x.toString(16).padStart(2,'0')).join('');}
-export function errorText(error){const msg=String(error?.message||error||'操作失败');if(/Could not find.*function|PGRST202|schema cache/i.test(msg))return '数据库尚未启用或接口缓存未更新，请老师运行语法平台 SQL 后刷新。';if(/Invalid student access code/i.test(msg))return '个人学习码无效，请老师重新提供专属链接。';if(/Student code already registered/i.test(msg))return '该缩写已登记，请使用个人学习码，或请老师重新生成专属链接。';if(/Invalid classroom invitation/i.test(msg))return '加入码无效，请向老师索取课堂链接。';if(/Learning progress was reset/i.test(msg))return '老师已清除本组学习进度，请重新作答。';if(/Student confirmation does not match/i.test(msg))return '输入的学生缩写与名册不一致。';if(/Student is not in your roster|Assignment is not in your roster/i.test(msg))return '该学生或任务已变更，请刷新名册后再试。';if(/Assignment unavailable|Assignment is not available/i.test(msg))return '老师已调整该任务，请返回任务列表。';if(/Teacher login required|permission denied/i.test(msg))return '请用老师账户登录，或核对数据库权限。';return msg;}
+export function errorText(error){const msg=String(error?.message||error||'操作失败');if(/Could not find.*function|PGRST202|schema cache/i.test(msg))return '数据库尚未启用或接口缓存未更新，请老师运行语法平台 SQL 后刷新。';if(/Invalid student access code/i.test(msg))return '个人学习码无效，请老师重新提供专属链接。';if(/Student code already registered/i.test(msg))return '该缩写已登记，请使用个人学习链接，或请老师在名册中查看并发送。';if(/Invalid classroom invitation/i.test(msg))return '加入码无效，请向老师索取课堂链接。';if(/Learning progress was reset/i.test(msg))return '老师已清除本组学习进度，请重新作答。';if(/Student confirmation does not match/i.test(msg))return '输入的学生缩写与名册不一致。';if(/Student is not in your roster|Assignment is not in your roster/i.test(msg))return '该学生或任务已变更，请刷新名册后再试。';if(/Assignment unavailable|Assignment is not available/i.test(msg))return '老师已调整该任务，请返回任务列表。';if(/Teacher login required|permission denied/i.test(msg))return '请用老师账户登录，或核对数据库权限。';return msg;}
 export function hasBackend(){return Boolean(config.url&&config.anonKey);}
 let catalogPromise;
 export async function getCatalog(){
@@ -55,7 +55,10 @@ async function request(path,{method='POST',body,token,keepalive=false}={}){
  const res=await fetch(config.url.replace(/\/$/,'')+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),keepalive});
  const text=await res.text();let data=null;
  if(text){try{data=JSON.parse(text);}catch{data=text;}}
- if(!res.ok)throw Error(typeof data==='object'&&data?data.message||data.msg||data.error_description||data.error||JSON.stringify(data):String(data||res.status));
+ if(!res.ok){
+   const error=Error(typeof data==='object'&&data?data.message||data.msg||data.error_description||data.error||JSON.stringify(data):String(data||res.status));
+   error.code=data?.code;error.status=res.status;throw error;
+ }
  return data;
 }
 let refreshing=null;

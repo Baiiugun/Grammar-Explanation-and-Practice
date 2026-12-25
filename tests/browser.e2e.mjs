@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 
 // Manual integration test. Uses an isolated local database, never the live backend.
 // Requires private seeds for every published course and Chrome (CHROME_BIN may override).
+const legacyDatabase=process.env.GEP_TEST_LEGACY_DB==='1';
 const db=new PGlite(),uid='10000000-0000-4000-8000-000000000001';
 const docs=resolve('docs'),catalog=JSON.parse(await readFile(join(docs,'data/catalog.json')));
 const published=catalog.modules.filter(m=>m.published);
@@ -21,6 +22,20 @@ grant execute on function public.is_teacher() to authenticated;`);
 await db.exec(await readFile('supabase/01-grammar-platform.sql','utf8'));
 for(const entry of published)await db.exec(await readFile('部署-老师执行/02-'+entry.id+'-题库.sql','utf8'));
 await db.exec(await readFile('supabase/02-teacher-management.sql','utf8'));
+// Create an account with the old schema, before recoverable links are installed.
+await db.query("select set_config('request.jwt.claim.sub',$1,false)",[uid]);
+const legacyStudent=(await db.query("select public.gep_teacher_issue_student('E2EOLD',false) as student")).rows[0].student;
+const legacyLinkHash=new URLSearchParams({student:legacyStudent.code,key:legacyStudent.key}).toString();
+if(!legacyDatabase){
+  const migrations=process.env.GEP_TEACHER_SQL
+    ? await readFile(process.env.GEP_TEACHER_SQL,'utf8')
+    : (await Promise.all(['03-roster-links.sql','04-practice-details.sql'].map(name=>readFile(join('supabase',name),'utf8')))).join('\n');
+  await db.exec(migrations);
+  const migrationResults=await db.exec(migrations);
+  if(process.env.GEP_TEACHER_SQL){
+    assert.deepEqual(migrationResults.at(-1).rows,[{roster_links_installed:true,practice_details_installed:true}]);
+  }
+}
 const syntaxModules=Object.fromEntries(['S01','S02','S03'].map(id=>[id,publishedBanks.get(id)]));
 const syntaxAnswers=Object.fromEntries((await db.query("select question_id,payload from gep_private.questions where module_id in ('S01','S02','S03')")).rows.map(r=>[r.question_id,r.payload]));
 const lexicalModules=Object.fromEntries(['W01','W03'].map(id=>[id,publishedBanks.get(id)]));
@@ -47,7 +62,11 @@ const server=createServer(async(req,res)=>{
        const args=Object.entries(body),sql='select public.'+name+'('+args.map(([k],i)=>k+' => $'+(i+1)).join(',')+') as value';
        const params=args.map(([k,v])=>['p_answers','p_reviews'].includes(k)?JSON.stringify(v):v);
        const result=(await db.query(sql,params)).rows[0].value;requests.push({name,kind,ok:true});respond(res,200,result);
-     });queue=work.catch(e=>{requests.push({name,kind,ok:false});respond(res,400,{message:e.message});});return;
+     });queue=work.catch(e=>{
+       requests.push({name,kind,ok:false});
+       if(e.code==='42883')respond(res,404,{code:'PGRST202',message:'Could not find the function in the schema cache'});
+       else respond(res,400,{message:e.message});
+     });return;
    }
    const path=resolve(docs,'.'+decodeURIComponent(u.pathname==='/'?'/index.html':u.pathname));
    if(!path.startsWith(docs+'/')){respond(res,404,{});return;}
@@ -56,7 +75,7 @@ const server=createServer(async(req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));port=server.address().port;const base='http://127.0.0.1:'+port+'/';
 const profile=await mkdtemp(join(tmpdir(),'gep-e2e-')),downloads=join(profile,'downloads');
-const chrome=spawn(process.env.CHROME_BIN||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless','--disable-gpu','--mute-audio','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
+const chrome=spawn(process.env.CHROME_BIN||(process.platform==='darwin'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':'chromium'),['--headless','--disable-gpu','--mute-audio','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore'});
 let socket;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 try{
  let debugPort;for(let i=0;i<80;i++){try{debugPort=(await readFile(join(profile,'DevToolsActivePort'),'utf8')).split('\n')[0];break;}catch{await sleep(100);}}
@@ -66,11 +85,16 @@ try{
  socket.addEventListener('message',event=>{const x=JSON.parse(event.data);if(x.id){const p=pending.get(x.id);if(p){pending.delete(x.id);x.error?p.reject(Error(x.error.message)):p.resolve(x.result);}}else if(x.method==='Runtime.exceptionThrown')errors.push(x.params.exceptionDetails);});
  const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});socket.send(JSON.stringify({id,method,params}));});
  async function ev(expression){const x=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(x.exceptionDetails)throw Error(JSON.stringify(x.exceptionDetails));return x.result.value;}
- async function wait(expression,description=expression){for(let i=0;i<120;i++){try{if(await ev(expression))return;}catch{}await sleep(50);}throw Error('Timed out: '+description+' · '+await ev('document.body?.innerText.slice(0,600)'));}
+ async function wait(expression,description=expression){for(let i=0;i<120;i++){try{if(await ev(expression))return;}catch{}await sleep(50);}throw Error('Timed out: '+description+' · '+await ev('decodeURIComponent(location.pathname)'));}
  async function click(selector){await wait('!!document.querySelector('+JSON.stringify(selector)+')');await ev('document.querySelector('+JSON.stringify(selector)+').click()');}
  async function trustedClick(selector){await wait('!!document.querySelector('+JSON.stringify(selector)+')');const point=await ev(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.scrollIntoView({block:'center',behavior:'instant'});const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2};})()`);await send('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});await send('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});}
  async function value(selector,text){await ev(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});e.value=${JSON.stringify(text)};e.dispatchEvent(new Event('input',{bubbles:true}));})()`);}
- async function open(path){await send('Page.navigate',{url:new URL(path,base).href});await wait('document.readyState==="complete"');}
+ async function open(path){
+   const url=new URL(path,base);
+   const navigation=await send('Page.navigate',{url:url.href});
+   assert.ok(!navigation.errorText,navigation.errorText);
+   await wait('location.pathname==='+JSON.stringify(url.pathname)+'&&document.readyState==="complete"','document loaded');
+ }
  const route=async(id,view)=>{await ev('location.hash='+JSON.stringify('#g'+id+'/'+view));await wait(`document.querySelector('.nav-link[aria-current]')?.dataset.group===${JSON.stringify(id)}&&document.querySelector('.tab[aria-selected=true]')?.dataset.view===${JSON.stringify(view)}`,id+' '+view);};
  const trial=()=>send('Page.captureScreenshot',{format:'png'}).then(x=>Buffer.from(x.data,'base64'));
  await send('Runtime.enable');await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:1360,height:920,deviceScaleFactor:1,mobile:false});
@@ -86,7 +110,7 @@ try{
  await value('#new-code','HZY');await click('#issue-student');await wait('!!document.querySelector("#student-link-box .linkbox")','issue student');
  const studentLink=await ev('document.querySelector("#student-link-box .linkbox").textContent');
  assert.equal(new URL(studentLink).pathname,'/');assert.equal(new URL(studentLink).searchParams.get('module'),null,'all-course personal link');
- await click('[data-tab=assign]');await click('[data-pick-student]');await click('[data-pick-group=B03]');await value('#assign-title','板块回练测试');await value('#assign-due','2026-12-20T19:30');await click('#assign-submit');await wait('document.querySelector("#site-message").textContent.includes("已布置 1 个任务")','assignment');
+ await click('[data-tab=assign]');await ev("[...document.querySelectorAll('[data-pick-student]')].find(b=>b.closest('label').innerText.trim()==='HZY').click()");await click('[data-pick-group=B03]');await value('#assign-title','板块回练测试');await value('#assign-due','2026-12-20T19:30');await click('#assign-submit');await wait('document.querySelector("#site-message").textContent.includes("已布置 1 个任务")','assignment');
  await writeFile('/tmp/gep-teacher-assign.png',await trial());
  await open(studentLink);await wait('document.querySelector("#catalog-account-status")?.textContent.includes("HZY")','all-course personal link authentication');
  assert.equal(await ev('document.querySelectorAll(".module.active").length'),published.length);
@@ -102,18 +126,18 @@ try{
  for(const [i,q] of writes.entries())await value(`textarea[data-qid="${q.id}"]`,i===0?'I works here.':answers[q.id].answer);
  await click('[data-submit]');await wait('document.querySelector("#submit-message")?.textContent.includes("提交成功")','writing submit');assert.equal(await ev('document.querySelectorAll(".feedback.good").length'),5);assert.equal(await ev('document.querySelectorAll(".feedback.review").length'),1);await writeFile('/tmp/gep-student-write.png',await trial());
  const assignedURL=await ev('location.href');await click('[data-view=tasks]');await wait('document.querySelector(".task-chip")?.textContent==="已完成"','task completed');
- await open(teacher);await wait('!document.querySelector("#workspace").hidden','teacher session restored');await wait('document.querySelector("#teacher-panel").textContent.includes("已完成")','teacher progress');await click('[data-student-review]');await wait('document.querySelectorAll(".answer-row").length===12','student answers');
+ await open(teacher);await wait('!document.querySelector("#workspace").hidden','teacher session restored');await wait('document.querySelector("#teacher-panel").textContent.includes("已完成")','teacher progress');await ev("[...document.querySelectorAll('[data-student-review]')].find(b=>b.closest('tr').cells[0].textContent.trim()==='HZY').click()");await wait('document.querySelectorAll(".answer-row").length===12','student answers');
  await click('[data-review-filter=pending]');await wait('document.querySelectorAll("[data-write-key]").length===1','pending writing');await click('[data-write-key]');await value('[data-feedback-key]','检查第三人称单数');await click('[data-grade=partial]');await wait('document.querySelector("#site-message").textContent.includes("已批改 1")','batch grade');
  await click('[data-review-filter=all]');await wait('document.querySelectorAll(".answer-row").length===12');assert.ok(await ev('document.querySelector("#teacher-panel").textContent.includes("部分正确")'));
  await writeFile('/tmp/gep-teacher-review.png',await trial());
  await click('#export-one');await wait('document.querySelector("#site-message").textContent.includes("已整理 1")','Markdown export');
- await click('#export-all');await wait('document.querySelector("#site-message").textContent.includes("已整理 1")','ZIP export');
+ await click('#export-all');await wait('document.querySelector("#site-message").textContent.includes("已整理 2")','ZIP export includes both students');
  let files=[];for(let i=0;i<30;i++){files=await readdir(downloads).catch(()=>[]);if(files.some(f=>f.endsWith('.md'))&&files.some(f=>f.endsWith('.zip')))break;await sleep(100);}
  assert.ok(files.some(f=>/^HZY_\d{8}_\d{6}\.md$/.test(f)),JSON.stringify(files));const markdown=await readFile(join(downloads,files.find(f=>f.endsWith('.md'))),'utf8');assert.ok(markdown.includes('检查第三人称单数'));assert.ok(markdown.includes('部分正确'));assert.ok(files.some(f=>f.endsWith('.zip')));await writeFile('/tmp/gep-test-export.zip',await readFile(join(downloads,files.find(f=>f.endsWith('.zip')))));
  await open(assignedURL);await wait('document.querySelector("#panel").textContent.includes("检查第三人称单数")','student receives teacher feedback');
  await open('study.html?module=S04&teacher=1#g09/write');await wait('document.querySelector("#account-btn").textContent==="教师试做"','teacher trial');
  const q=module.groups.find(g=>g.id==='09').questions.find(q=>q.type==='write');await value(`textarea[data-qid="${q.id}"]`,'This is a teacher trial.');await click('[data-submit]');await wait('document.querySelector("#submit-message")?.textContent.includes("提交成功")','teacher trial submit');
- await open(teacher);await wait('!document.querySelector("#workspace").hidden');await wait('document.querySelector("#teacher-panel").textContent.includes("HZY")');assert.equal(await ev('document.querySelector("[data-student-review]")?.closest("tr")?.children[2].textContent'),'2');
+ await open(teacher);await wait('!document.querySelector("#workspace").hidden');await wait('document.querySelector("#teacher-panel").textContent.includes("HZY")');assert.equal(await ev('[...document.querySelectorAll("[data-student-review]")].find(b=>b.closest("tr").cells[0].textContent.trim()==="HZY")?.closest("tr")?.cells[2].textContent'),'2');
  await open('study.html?module=S04');await wait('document.querySelectorAll(".group-row").length===36');let c=0,w=0;
  for(const g of module.groups){for(const view of ['lecture','choice','write']){await route(g.id,view);const n=await ev('document.querySelectorAll(".question").length');if(view==='choice')c+=n;if(view==='write')w+=n;if(view!=='lecture'){assert.equal(n,g.questions.filter(q=>q.type===view).length,g.id+' '+view);if(n)assert.ok(await ev('[...document.querySelectorAll("[data-submit]")].every(b=>b.textContent==="提交")'));}}}
  assert.deepEqual([c,w],[192,90]);await route('12','lecture');assert.ok(await ev('document.querySelector("#panel").textContent.includes("一般现在时小结")'));await route('30','lecture');assert.ok(await ev('document.querySelector("#panel").textContent.includes("回看全讲")'));await route('24','lecture');await wait('!!document.querySelector(".lecture img")&&document.querySelector(".lecture img").naturalWidth>0','lecture illustration');
@@ -366,6 +390,139 @@ try{
  assert.ok(await ev('document.querySelector("#teacher-panel").textContent.includes("（空白）")'));
  await click('[data-review-filter=pending]');
  assert.ok(await ev('[...document.querySelectorAll(".answer-row")].every(r=>!r.textContent.includes("未作答"))'));
+ // Existing and newly assigned links work without a saved browser login.
+ const rosterLinkButton=code=>'[...document.querySelectorAll("[data-student-link]")].find(b=>b.closest("tr").cells[0].textContent.trim()==='+JSON.stringify(code)+')';
+ async function readRosterLink(code){
+   await wait('!!('+rosterLinkButton(code)+')','roster link button for '+code);
+   await ev(rosterLinkButton(code)+'.click()');
+   await wait('document.querySelector("#student-link-dialog").open&&!!document.querySelector("#student-link-url").value','personal link from roster');
+   await ev('Object.defineProperty(navigator,"clipboard",{value:{writeText:async value=>window.copiedLink=value},configurable:true});window.copiedLink=null;');
+   await click('#student-link-copy');await wait('!!window.copiedLink','copy personal link');
+   const shown=await ev('document.querySelector("#student-link-url").value');
+   assert.equal(await ev('window.copiedLink')===shown,true,'the copied link matches the displayed link');
+   if(process.env.GEP_TEST_SCREENSHOTS&&code===legacyStudent.code&&new URL(shown).pathname==='/'){
+     await ev('document.querySelector("#student-link-url").value=location.origin+"/#student=E2EOLD&key="+"demo".repeat(10)');
+     await writeFile(join(process.env.GEP_TEST_SCREENSHOTS,'gep-roster-link.png'),await trial());
+   }
+   await click('#student-link-close');
+   return shown;
+ }
+ async function useStudentLink(link,selector,code){
+   await ev('localStorage.removeItem("gep-student-access-v1")');
+   await open(link);
+   await wait('document.querySelector('+JSON.stringify(selector)+')?.textContent.includes('+JSON.stringify(code)+')','fresh login from personal link');
+ }
+ const oldAttemptsBefore=requests.filter(r=>r.name==='gep_teacher_issue_student'&&r.ok).length;
+ if(legacyDatabase){
+  await open(teacher);
+  await wait('!!('+rosterLinkButton(legacyStudent.code)+')','legacy roster loaded');
+  await ev(rosterLinkButton(legacyStudent.code)+'.click()');
+  await wait('document.querySelector("#student-link-status").textContent.includes("学生直登链接与自主练习明细-老师执行.sql")&&document.querySelector("#student-link-status").textContent.includes("无需重置学习码")','old database explains the missing link API');
+  assert.ok(await ev('document.querySelector("#student-link-copy").hidden&&document.querySelector("#student-link-url").value===""'));
+  assert.equal(requests.filter(r=>r.name==='gep_teacher_issue_student'&&r.ok).length,oldAttemptsBefore,'missing link API does not rotate a student key');
+  await click('#student-link-close');
+ }else{
+  await open(teacher+'?module=S04');await wait('!document.querySelector("#workspace").hidden');
+  const legacyCourseLink=await readRosterLink(legacyStudent.code);
+  assert.equal(new URL(legacyCourseLink).searchParams.get('module'),'S04');
+  await open(teacher);await wait('!document.querySelector("#workspace").hidden');
+  const renewedLegacyLink=await readRosterLink(legacyStudent.code);
+  assert.equal(new URL(renewedLegacyLink).pathname,'/');
+  assert.equal(new URL(renewedLegacyLink).hash===new URL(legacyCourseLink).hash,true,'same fixed code across entry points');
+  assert.equal(new URL(renewedLegacyLink).hash==='#'+legacyLinkHash,false,'legacy and recovered code coexist');
+  assert.equal(await readRosterLink(legacyStudent.code)===renewedLegacyLink,true,'roster can show and copy the same link again');
+  assert.equal(await readRosterLink('HZY')===studentLink,true,'new enrollment keeps its original link');
+  assert.equal(requests.filter(r=>r.name==='gep_teacher_issue_student'&&r.ok).length,oldAttemptsBefore,'reading links never reissues a code');
+
+  await useStudentLink(renewedLegacyLink,'#catalog-account-status',legacyStudent.code);
+  await useStudentLink(legacyCourseLink,'#account-btn',legacyStudent.code);
+ }
+ await useStudentLink('#'+legacyLinkHash,'#catalog-account-status',legacyStudent.code);
+
+ // Create two choice submissions, a partially blank writing submission, and a newer draft.
+ const practiceUrl='study.html?module=S04#gB03';
+ await open(practiceUrl+'/choice');await wait('document.querySelectorAll(".question").length===6');
+ const choiceSelector=(q,n)=>'input[data-qid="'+q.id+'"][value="'+n+'"]';
+ await click(choiceSelector(choices[0],answers[choices[0].id].correct));
+ await click('[data-submit]');await wait('document.querySelector("#submit-message")?.textContent.includes("提交成功")','first practice submission');
+ await click(choiceSelector(choices[1],(answers[choices[1].id].correct+1)%choices[1].options.length));
+ await click('[data-submit]');await wait('document.querySelector("#submit-message")?.textContent.includes("提交成功")','second practice submission');
+ await route('B03','write');
+ await value('textarea[data-qid="'+writes[0].id+'"]','Simulated practice submission.');
+ await click('[data-submit]');await wait('document.querySelector("#submit-message")?.textContent.includes("提交成功")','partially blank practice submission');
+ const priorDrafts=requests.filter(r=>r.name==='gep_save_draft'&&r.ok).length;
+ await value('textarea[data-qid="'+writes[0].id+'"]','Simulated current draft.');
+ for(let i=0;i<100&&requests.filter(r=>r.name==='gep_save_draft'&&r.ok).length===priorDrafts;i++)await sleep(40);
+ assert.ok(requests.filter(r=>r.name==='gep_save_draft'&&r.ok).length>priorDrafts,'practice draft reached the isolated database');
+ await open(teacher);await wait('!document.querySelector("#workspace").hidden');
+ const detailButton=(code,module,group,attribute)=>'[...document.querySelectorAll('+JSON.stringify('['+attribute+']')+')].find(b=>{const [,m,,g]=JSON.parse(b.getAttribute('+JSON.stringify(attribute)+'));return m==='+JSON.stringify(module)+'&&g==='+JSON.stringify(group)+'&&b.closest("tr").cells[0].textContent.trim()==='+JSON.stringify(code)+';})';
+ async function openPracticeDetail(code,module,group,attribute='data-practice-detail'){
+   const button=detailButton(code,module,group,attribute);
+   await wait('!!('+button+')','practice row for '+code+' '+module+' '+group);
+   await ev(button+'.click()');
+   await wait('document.querySelector("#practice-dialog").open&&!!document.querySelector("#practice-questions .answer-row")','per-question practice details');
+ }
+ await send('Emulation.setDeviceMetricsOverride',{width:1360,height:1000,deviceScaleFactor:1,mobile:false});
+ await openPracticeDetail(legacyStudent.code,'S04','B03','data-practice-progress');
+ assert.equal(await ev('document.querySelectorAll("#practice-questions .answer-row").length'),12,'both exercise types are listed');
+ const detailText='document.querySelector("#practice-questions").textContent';
+ if(legacyDatabase){
+  for(const status of ['暂无提交记录','答对','答错','留空提交']){
+    assert.ok(await ev(detailText+'.includes('+JSON.stringify(status)+')'),'legacy details contain '+status);
+  }
+  assert.ok(await ev('document.querySelector("#practice-notice").textContent.includes("学生直登链接与自主练习明细-老师执行.sql")&&document.querySelector("#practice-notice").textContent.includes("无需重置学习码")'));
+  assert.equal(await ev(detailText+'.includes("Simulated current draft.")'),false,'legacy details show only submitted work');
+  assert.equal(await ev('!!document.querySelector("#practice-filters [data-filter=answered]")'),false,'legacy details omit unavailable answered filter');
+ }else{
+  for(const status of ['未作答','答对','答错','留空提交','已答未交','Simulated current draft.']){
+    assert.ok(await ev(detailText+'.includes('+JSON.stringify(status)+')'),'practice details contain '+status);
+  }
+  assert.ok(await ev('document.querySelector("#practice-notice").textContent.includes("已提交 8/12")&&document.querySelector("#practice-notice").textContent.includes("已答 3/12")'));
+  await click('#practice-filters [data-filter="answered"]');
+  assert.equal(await ev('document.querySelectorAll("#practice-questions .answer-row").length'),3,'answered filter matches progress');
+  await click('#practice-filters [data-filter="not_answered"]');
+  assert.equal(await ev('document.querySelectorAll("#practice-questions .answer-row").length'),9,'not answered filter matches progress');
+ }
+ assert.equal(await ev('document.querySelectorAll("#practice-history details").length'),3,'all three submissions are in the history');
+ await click('#practice-filters [data-filter="blank"]');
+ assert.equal(await ev('document.querySelectorAll("#practice-questions .answer-row").length'),5,'blank submissions filter excludes unattempted questions');
+ await click('#practice-filters [data-filter="incorrect"]');
+ assert.equal(await ev('document.querySelectorAll("#practice-questions .answer-row").length'),1,'incorrect-answer filter');
+ if(!legacyDatabase){
+  await click('#practice-filters [data-filter="draft"]');
+  assert.equal(await ev('document.querySelectorAll("#practice-questions .answer-row").length'),1,'draft filter');
+  assert.ok(await ev(detailText+'.includes("Simulated current draft.")'),'draft filter includes the current draft');
+ }
+ await click('#practice-filters [data-filter="all"]');
+ await click('#practice-history-jump');
+ await wait('document.activeElement?.id==="practice-history-title"','history jump moves focus');
+ await click('#practice-history details summary');
+ await wait('!!document.querySelector("#practice-history details[open] .answer-row")','past submissions expand to per-question rows');
+ await ev('document.querySelector("#practice-dialog").scrollTop=0');
+ if(process.env.GEP_TEST_SCREENSHOTS){
+   await writeFile(join(process.env.GEP_TEST_SCREENSHOTS,'gep-practice-detail.png'),await trial());
+ }
+ await click('#practice-close');
+ await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await openPracticeDetail(legacyStudent.code,'S04','B03');
+ assert.ok(await ev('(()=>{const d=document.querySelector("#practice-dialog");return d.getBoundingClientRect().width<=390&&d.scrollWidth<=d.clientWidth;})()'),'practice dialog fits a 390px screen');
+ if(process.env.GEP_TEST_SCREENSHOTS){
+   await ev('document.querySelector("#practice-dialog").scrollTop=0');
+   await writeFile(join(process.env.GEP_TEST_SCREENSHOTS,'gep-practice-detail-mobile.png'),await trial());
+ }
+ await click('#practice-close');
+ await send('Emulation.setDeviceMetricsOverride',{width:1360,height:920,deviceScaleFactor:1,mobile:false});
+
+ await useStudentLink(studentLink,'#catalog-account-status','HZY');
+ await open(practiceUrl+'/choice');await wait('document.querySelectorAll(".question").length===6');
+ await click(choiceSelector(choices[2],answers[choices[2].id].correct));
+ await click('[data-submit]');await wait('document.querySelector("#submit-message")?.textContent.includes("提交成功")','second learner’s practice in the same group');
+ await open(teacher);await wait('!document.querySelector("#workspace").hidden');
+ await openPracticeDetail('HZY','S04','B03');
+ if(!legacyDatabase)assert.ok(await ev('document.querySelector("#practice-notice").textContent.includes("已提交 1/12")'),'assignment submissions do not count as free practice');
+ assert.equal(await ev(detailText+'.includes("Simulated current draft.")'),false,'the same group excludes another learner’s drafts');
+ assert.equal(await ev('document.querySelectorAll("#practice-history details").length'),1,'the same group excludes another learner’s submissions');
+ await click('#practice-close');
  // The general classroom link registers once at the catalog and opens every course.
  await ev('localStorage.removeItem("gep-student-access-v1")');await open(classLink);
  await wait('!document.querySelector("#catalog-signin")?.hidden&&document.querySelector("#catalog-secret-field")?.hidden','class invite only asks for initials');
@@ -395,6 +552,11 @@ try{
    await click('#remove-submit');await wait('!document.querySelector("#remove-dialog").open','removal confirmed');
  }
  await open(teacher);await wait('!!('+practiceButton('S01')+')','teacher sees ALLJ practice');
+ await openPracticeDetail('ALLJ','S01',firstS01.id);
+ assert.ok(await ev('document.querySelector("#practice-title").textContent.includes("ALLJ")'));
+ assert.equal(await ev(detailText+'.includes("Simulated current draft.")'),false,'another learner’s draft does not appear');
+ assert.equal(await ev('document.querySelectorAll("#practice-history details").length'),1,'another group’s submission does not appear');
+ await click('#practice-close');
  await ev(practiceButton('S01')+'.click()');await confirmRemoval();
  await wait('!('+practiceButton('S01')+')&&!!('+practiceButton('S03')+')','only selected practice removed');
  await open('study.html?module=S01#g'+firstS01.id+'/choice');
@@ -432,5 +594,5 @@ try{
  await open(teacher);await wait('!document.querySelector("#workspace").hidden');
  await click('#trial-link');await wait('document.querySelector("#catalog-account-status").textContent.includes("教师试做")','all-course teacher trial');
  await click('.module.active[data-module=S02]');await wait('document.querySelector("#account-btn").textContent==="教师试做"');
- assert.equal(errors.length,0,JSON.stringify(errors));console.log(JSON.stringify({index:catalog.modules.length,groups:36,choice:c,write:w,student:'HZY mock',task:'completed',grading:'partial',exports:files,teacherTrial:true,W11:{rules:69,wordForms:380,task:'18/18',teacherProgress:true,mobile:true},W01:{choice:103,write:9,task:"6/6"},W03:{choice:50,write:45,audio:18,variants:true},teacherManagement:true,numberedExamples,allCourseLinks:published.length,blankWritingCourses:blankScopes.length,successfulRPC:requests.filter(x=>x.ok).length,mobile:true}));
+ assert.equal(errors.length,0,JSON.stringify(errors));console.log(JSON.stringify({index:catalog.modules.length,groups:36,choice:c,write:w,student:'HZY mock',task:'completed',grading:'partial',exports:files,teacherTrial:true,W11:{rules:69,wordForms:380,task:'18/18',teacherProgress:true,mobile:true},W01:{choice:103,write:9,task:"6/6"},W03:{choice:50,write:45,audio:18,variants:true},teacherManagement:true,stableRosterLinks:!legacyDatabase,practiceDetails:true,legacyDatabase,numberedExamples,allCourseLinks:published.length,blankWritingCourses:blankScopes.length,successfulRPC:requests.filter(x=>x.ok).length,mobile:true}));
 }finally{socket?.close();chrome.kill();await new Promise(r=>server.close(r));await queue;await db.close();await sleep(200);await rm(profile,{recursive:true,force:true}).catch(()=>{});}

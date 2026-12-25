@@ -1,4 +1,5 @@
-import {escapeHTML as esc,getCatalog,getModule,releaseIsReady,getTeacherSession,loginTeacher,logoutTeacher,rpc,fmtTime,fileStamp,toISODate,groupLink,inviteLink,copyText,downloadBlob,errorText} from './cloud.js?v=20261219-management-write';
+import {escapeHTML as esc,getCatalog,getModule,releaseIsReady,getTeacherSession,loginTeacher,logoutTeacher,rpc,fmtTime,fileStamp,toISODate,groupLink,inviteLink,copyText,downloadBlob,errorText} from './cloud.js?v=20261225-practice-links';
+import {createPracticeDetails} from './practice-details.js?v=20261225-practice-links';
 import {zipMarkdown} from './zip.js';
 import {isWordForms} from './word-forms.js?v=20261219-management-write';
 import {isLexical} from './lexical.js?v=20261219-management-write';
@@ -9,7 +10,10 @@ const requestedModule=(new URLSearchParams(location.search).get('module')||'').t
 let linkModuleId=requestedModule,managementReady=false,pendingRemoval=null,removing=false;
 let filterStudent=null,reviewFilter='all',attempts=[],offset=0,hasMore=false,reviewLoading=false,reviewGeneration=0,selectedWrites=new Set(),draftFeedback=new Map(),bulkFeedback='';
 const teacherRPC=(name,params={})=>rpc(name,params,{teacher:true});
+const practiceDetails=createPracticeDetails(teacherRPC);
 const removeDialog=document.querySelector('#remove-dialog'),removeForm=document.querySelector('#remove-form'),removeInput=document.querySelector('#remove-confirm'),removeSubmit=document.querySelector('#remove-submit'),removeCancel=document.querySelector('#remove-cancel'),removeMessage=document.querySelector('#remove-message');
+const studentLinkDialog=document.querySelector('#student-link-dialog'),studentLinkTitle=document.querySelector('#student-link-title'),studentLinkStatus=document.querySelector('#student-link-status'),studentLinkResult=document.querySelector('#student-link-result'),studentLinkUrl=document.querySelector('#student-link-url'),studentLinkCopy=document.querySelector('#student-link-copy'),studentLinkReset=document.querySelector('#student-link-reset'),studentLinkReissue=document.querySelector('#student-link-reissue');
+let studentLinkRequest=0,teacherSignouts=0;
 const tag=(text,cls='')=>'<span class="tag '+cls+'">'+esc(text)+'</span>';
 const initials=id=>data.students.find(s=>s.id===id)?.code||'—';
 const mark=s=>String(s??'').replace(/<\/?[vstkba]>/g,'');
@@ -20,7 +24,7 @@ function progress(submitted,total,answered){const percent=total?Math.min(100,Mat
 function selectTab(next,reloadReview=false){tab=next;for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-selected',String(b.dataset.tab===next));render();if(next==='review'&&(reloadReview||!attempts.length))loadAttempts(true);}
 for(const b of document.querySelectorAll('[data-tab]'))b.addEventListener('click',()=>selectTab(b.dataset.tab));
 document.querySelector('#refresh').addEventListener('click',async()=>{try{await refresh();if(tab==='review')await loadAttempts(true);message('已刷新课堂记录。');}catch(e){message(errorText(e),true);}});
-document.querySelector('#logout').addEventListener('click',async()=>{await logoutTeacher();workspace.hidden=true;loginPanel.hidden=false;document.querySelector('#logout').hidden=true;data={students:[],assignments:[],practice:[]};attempts=[];reviewGeneration++;reviewLoading=false;selectedWrites.clear();draftFeedback.clear();bulkFeedback='';filterStudent=null;reviewFilter='all';pickedStudents.clear();pickedGroups.clear();classInfo=null;assignmentModule=null;managementReady=false;setLinkModule(requestedModule);tab='progress';loginError('');});
+document.querySelector('#logout').addEventListener('click',async()=>{practiceDetails.close();await logoutTeacher();workspace.hidden=true;loginPanel.hidden=false;document.querySelector('#logout').hidden=true;data={students:[],assignments:[],practice:[]};attempts=[];reviewGeneration++;reviewLoading=false;selectedWrites.clear();draftFeedback.clear();bulkFeedback='';filterStudent=null;reviewFilter='all';pickedStudents.clear();pickedGroups.clear();classInfo=null;assignmentModule=null;managementReady=false;setLinkModule(requestedModule);tab='progress';loginError('');});
 loginForm.addEventListener('submit',async e=>{
  e.preventDefault();const button=loginForm.querySelector('button');button.disabled=true;loginError('');
  try{await loginTeacher(document.querySelector('#email').value.trim(),document.querySelector('#password').value);document.querySelector('#password').value='';await openTeacher();}
@@ -50,6 +54,13 @@ function removeButton(scope,target,label){
  return '<button class="btn small danger" type="button" data-remove="'+scope+'" data-target="'+esc(target)+'" '+(managementReady?'':'disabled title="数据库删除权限待启用"')+'>'+label+'</button>';
 }
 const practiceKey=p=>JSON.stringify([p.student_id,p.module_id,p.version,p.group_id]);
+function practiceProgress(p){
+ const percent=p.total?Math.min(100,Math.round(p.submitted/p.total*100)):0;
+ return '<button class="practice-progress" type="button" data-practice-progress="'+esc(practiceKey(p))+'" aria-label="'+
+   esc(p.code+' · '+p.title+' · 已提交 '+p.submitted+'/'+p.total+' · 已答 '+p.answered+'/'+p.total+' · 查看逐题明细')+'">'+
+   '<span class="progress"><span class="bar" aria-hidden="true"><i style="width:'+percent+'%"></i></span><b>已提交 '+p.submitted+'/'+p.total+
+   '</b></span><span class="small">已答 '+p.answered+'/'+p.total+'</span></button>';
+}
 function assignmentsTable(items=data.assignments){
  if(!items.length)return '<p class="muted">暂未布置任务。</p>';
  return '<div class="table-wrap"><table><thead><tr><th>学生</th><th>任务与题组</th><th>进度</th><th>状态</th><th>截止</th><th>操作</th></tr></thead><tbody>'+items.map(a=>'<tr><td><b>'+esc(a.code)+'</b></td><td>'+esc(a.title)+'<p class="small">'+esc(a.module_id+' · '+a.label)+'</p></td><td>'+progress(a.submitted,a.total,a.answered)+'</td><td>'+stateTag(a.status)+'</td><td>'+fmtTime(a.due_at)+'</td><td><div class="row"><button class="btn small" data-task-link="'+esc(a.id)+'">复制链接</button>'+removeButton('assignment-progress',a.id,'清空进度')+removeButton('assignment',a.id,'删除任务')+'</div></td></tr>').join('')+'</tbody></table></div>';
@@ -128,25 +139,98 @@ function setLinkModule(id){
  document.querySelector('#trial-link').href=id?'study.html?module='+encodeURIComponent(id)+'&teacher=1':'./?teacher=1';
 }
 setLinkModule(linkModuleId);
+function clearStudentLink(){
+ studentLinkRequest++;
+ studentLinkUrl.value='';
+ studentLinkResult.hidden=true;
+ studentLinkCopy.hidden=true;
+ studentLinkReset.open=false;
+ studentLinkReissue.onclick=null;
+}
+function closeStudentLink(){
+ clearStudentLink();
+ studentLinkDialog.close();
+}
+document.querySelector('#student-link-close').onclick=closeStudentLink;
+studentLinkDialog.addEventListener('close',()=>{if(!studentLinkDialog.open)clearStudentLink();});
+document.querySelector('#logout').addEventListener('click',()=>{
+ teacherSignouts++;
+ closeStudentLink();
+ panel.querySelector('#student-link-box')?.replaceChildren();
+});
+studentLinkCopy.onclick=async()=>{
+ const request=studentLinkRequest,link=studentLinkUrl.value;
+ if(!link)return;
+ try{
+   await navigator.clipboard.writeText(link);
+   if(studentLinkDialog.open&&request===studentLinkRequest)studentLinkStatus.textContent='已复制个人学习链接。';
+ }catch{
+   if(!studentLinkDialog.open||request!==studentLinkRequest)return;
+   studentLinkUrl.focus();
+   studentLinkUrl.select();
+   studentLinkStatus.textContent='请复制已选中的完整链接。';
+ }
+};
+async function showStudentLink(student,issue){
+ clearStudentLink();
+ const request=studentLinkRequest,module=linkModuleId;
+ studentLinkTitle.textContent=student.code+' 的个人学习链接';
+ studentLinkStatus.textContent='正在读取个人学习链接…';
+ studentLinkReissue.onclick=()=>{
+   if(!confirm('为 '+student.code+' 重新生成个人学习码？此前发出的个人学习链接将失效，原作答记录保留。'))return;
+   closeStudentLink();
+   issue(student.code,true);
+ };
+ studentLinkDialog.showModal();
+ try{
+   const credential=await teacherRPC('gep_teacher_student_link',{p_student:student.id});
+   if(!studentLinkDialog.open||request!==studentLinkRequest)return;
+   studentLinkUrl.value=inviteLink({code:credential.code,key:credential.key,module});
+   studentLinkResult.hidden=false;
+   studentLinkCopy.hidden=false;
+   studentLinkStatus.textContent='链接入口 · '+(module||'全部课程');
+ }catch(error){
+   if(studentLinkDialog.open&&request===studentLinkRequest){
+     studentLinkStatus.textContent=error.code==='PGRST202'||error.status===404
+       ? '暂不能从名册查看个人学习链接。请在 Supabase SQL Editor 执行「学生直登链接与自主练习明细-老师执行.sql」后刷新。无需重置学习码。'
+       : errorText(error);
+   }
+ }
+}
 function renderProgress(){
  const linkOptions='<option value="" '+(!linkModuleId?'selected':'')+'>全部课程（课程目录）</option>'+(catalog?.modules||[]).filter(m=>m.published).map(m=>'<option value="'+esc(m.id)+'" '+(m.id===linkModuleId?'selected':'')+'>'+esc(m.id+' '+(m.format==='word-forms'?'词形变化':m.course_title||m.title))+'</option>').join('');
  panel.innerHTML=overviewStats()+'<div class="card"><h2>学生加入课堂</h2><div class="row between"><div><p class="small">默认发全部课程链接。新同学填写姓名缩写后，可在同一目录学习所有已开放课程。</p></div><div class="row"><label for="link-module" class="small">链接入口（可选）</label><select id="link-module" class="field inline">'+linkOptions+'</select><button class="btn primary" id="copy-class">复制课堂加入链接</button></div></div><div class="row block-gap"><input class="field inline" id="new-code" maxlength="8" placeholder="学生缩写，例如 HZY"><button class="btn" id="issue-student">生成个人链接</button></div><div id="student-link-box"></div></div>'+
- '<div class="card"><h2>学生名册</h2>'+(!managementReady?'<p class="small">删除权限待数据库更新启用，完成后点击刷新。</p>':'')+(data.students.length?'<div class="table-wrap"><table><thead><tr><th>姓名缩写</th><th>最近活动</th><th>提交次数</th><th>待批写一写</th><th>操作</th></tr></thead><tbody>'+data.students.map(s=>'<tr><td><b>'+esc(s.code)+'</b></td><td>'+fmtTime(s.last_activity_at)+'</td><td>'+s.submissions+'</td><td>'+s.pending_writes+'</td><td><div class="row"><button class="btn small" data-student-review="'+s.id+'">查看作答</button><button class="btn small" data-reissue="'+esc(s.code)+'">重新生成学习码</button>'+removeButton('all-progress',s.id,'清空进度')+removeButton('student',s.id,'删除学生')+'</div></td></tr>').join('')+'</tbody></table></div>':'<p class="muted">还没有登记学生。复制课堂链接或生成个人链接即可开始。</p>')+'</div>'+
+ '<div class="card"><h2>学生名册</h2>'+(!managementReady?'<p class="small">删除权限待数据库更新启用，完成后点击刷新。</p>':'')+(data.students.length?'<div class="table-wrap"><table><thead><tr><th>姓名缩写</th><th>最近活动</th><th>提交次数</th><th>待批写一写</th><th>操作</th></tr></thead><tbody>'+data.students.map(s=>'<tr><td><b>'+esc(s.code)+'</b></td><td>'+fmtTime(s.last_activity_at)+'</td><td>'+s.submissions+'</td><td>'+s.pending_writes+'</td><td><div class="row"><button class="btn small" data-student-review="'+s.id+'">查看作答</button><button class="btn small" type="button" data-student-link="'+esc(s.id)+'" aria-label="查看 '+esc(s.code)+' 的个人学习链接" '+(s.active?'':'disabled')+'>查看个人链接</button>'+removeButton('all-progress',s.id,'清空进度')+removeButton('student',s.id,'删除学生')+'</div></td></tr>').join('')+'</tbody></table></div>':'<p class="muted">还没有登记学生。复制课堂链接或生成个人链接即可开始。</p>')+'</div>'+
  '<div class="card"><h2>已布置任务</h2>'+assignmentsTable()+'</div>'+
- '<div class="card"><h2>自主练习进度</h2>'+(data.practice.length?'<div class="table-wrap"><table><thead><tr><th>学生</th><th>板块 / 题组</th><th>已答与已提交</th><th>最近活动</th><th>操作</th></tr></thead><tbody>'+data.practice.map(p=>'<tr><td>'+esc(p.code)+'</td><td>'+esc(p.module_id+' · '+p.label+' · '+p.title)+'</td><td>'+progress(p.submitted,p.total,p.answered)+'</td><td>'+fmtTime(p.last_activity)+'</td><td>'+removeButton('practice',practiceKey(p),'删除进度')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted">学生自主做题后会显示进度。</p>')+'</div>';
+ '<div class="card"><h2>自主练习进度</h2>'+(data.practice.length?'<p class="small">已提交按题号计数，包含留空提交。已答按完整作答的题号计数。</p><div class="table-wrap"><table class="practice-table"><thead><tr><th>学生</th><th>课程 / 题组</th><th>进度</th><th>最近活动</th><th>操作</th></tr></thead><tbody>'+data.practice.map(p=>'<tr><td>'+esc(p.code)+'</td><td>'+esc(p.module_id+' · '+p.label+' · '+p.title)+'<div><button class="btn small" type="button" data-practice-detail="'+esc(practiceKey(p))+'">查看逐题明细</button></div></td><td>'+practiceProgress(p)+'</td><td>'+fmtTime(p.last_activity)+'</td><td>'+removeButton('practice',practiceKey(p),'删除进度')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted">学生自主做题后会显示进度。</p>')+'</div>';
  panel.querySelector('#link-module').onchange=e=>setLinkModule(e.target.value);
  panel.querySelector('#copy-class').onclick=async()=>{if(!classInfo)return;await copyText(inviteLink({join:classInfo.join_token,module:linkModuleId}));message('已复制'+(linkModuleId?' '+linkModuleId+' ':'全部课程')+'课堂加入链接。');};
  async function issue(code,reset){
+   const signouts=teacherSignouts,module=linkModuleId;
    try{
      const result=await teacherRPC('gep_teacher_issue_student',{p_code:code,p_reset:reset});
-     const link=inviteLink({code:result.code,key:result.key,module:linkModuleId});
-     await refresh(false);renderProgress();
-     panel.querySelector('#student-link-box').innerHTML='<div class="msg good"><b>'+esc(result.code)+' 的个人学习链接已生成 · '+esc(linkModuleId||'全部课程')+'</b><div class="linkbox">'+esc(link)+'</div><div class="row" style="margin-top:8px"><button class="btn small" id="copy-new-link">复制个人链接</button></div></div>';
+     if(signouts!==teacherSignouts)return;
+     const link=inviteLink({code:result.code,key:result.key,module});
+     await refresh(false);
+     if(signouts!==teacherSignouts||tab!=='progress')return;
+     renderProgress();
+     panel.querySelector('#student-link-box').innerHTML='<div class="msg good"><b>'+esc(result.code)+' 的个人学习链接已生成 · '+esc(module||'全部课程')+'</b><div class="linkbox">'+esc(link)+'</div><div class="row" style="margin-top:8px"><button class="btn small" id="copy-new-link">复制个人链接</button></div></div>';
      panel.querySelector('#copy-new-link').onclick=async()=>{await copyText(link);message('已复制 '+result.code+' 的个人学习链接。');};
-   }catch(error){message(errorText(error),true);}
+   }catch(error){
+     if(signouts!==teacherSignouts)return;
+     const duplicate=/Student already exists/i.test(error.message);
+     message(duplicate?'该缩写已登记，请在学生名册点击「查看个人链接」。':errorText(error),true);
+   }
  }
  panel.querySelector('#issue-student').onclick=()=>issue(panel.querySelector('#new-code').value.trim().toUpperCase(),false);
- panel.querySelectorAll('[data-reissue]').forEach(b=>b.onclick=()=>{if(confirm('为 '+b.dataset.reissue+' 重新生成个人学习码？原链接将失效，原作答记录保留。'))issue(b.dataset.reissue,true);});
+ panel.querySelectorAll('[data-student-link]').forEach(b=>b.onclick=()=>{
+   const student=data.students.find(s=>s.id===b.dataset.studentLink);
+   if(student?.active)showStudentLink(student,issue);
+ });
+ panel.querySelectorAll('[data-practice-detail], [data-practice-progress]').forEach(button=>button.onclick=()=>{
+   const group=data.practice.find(p=>practiceKey(p)===(button.dataset.practiceDetail||button.dataset.practiceProgress));
+   if(group)practiceDetails.open(group);
+ });
  panel.querySelectorAll('[data-student-review]').forEach(b=>b.onclick=()=>{filterStudent=b.dataset.studentReview;reviewFilter='all';selectedWrites.clear();draftFeedback.clear();selectTab('review',true);});
  wireTaskLinks();
  wireRemoval();

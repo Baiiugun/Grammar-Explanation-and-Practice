@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>语法作答与任务 · 老师登录版本</title><link rel="stylesheet" href="assets/site.css?v=20261219-management-write"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>语法作答与任务 · 老师登录版本</title><link rel="stylesheet" href="assets/site.css?v=20261225-practice-links"></head>
 <body>
 <header class="site-header"><a class="site-brand" href="./"><span class="logo">G</span><span>Grammar Explanation and Practice<small>语法作答与任务 · 教师版</small></span></a><nav><a class="nav-link" href="./">课程目录</a><a class="btn" href="./?teacher=1" id="trial-link">教师试做</a><button type="button" class="btn" id="logout" hidden>退出</button></nav></header>
 <main class="container">
@@ -18,5 +18,35 @@
     <div class="row block-gap"><button class="btn danger" id="remove-submit" type="submit" disabled>确认删除</button><button class="btn" id="remove-cancel" type="button">取消</button></div>
   </form>
 </dialog>
-<script src="assets/config.js"></script><script type="module" src="assets/teacher.js?v=20261219-management-write"></script>
+<dialog id="student-link-dialog" class="manage-dialog" aria-labelledby="student-link-title">
+  <h2 id="student-link-title">个人学习链接</h2>
+  <p id="student-link-status" class="small" role="status"></p>
+  <div id="student-link-result" hidden>
+    <label class="form-label" for="student-link-url">学生打开此链接即可登录</label>
+    <textarea class="field" id="student-link-url" rows="4" readonly autocomplete="off" spellcheck="false"></textarea>
+  </div>
+  <div class="row block-gap">
+    <button class="btn primary" id="student-link-copy" type="button" hidden>复制个人链接</button>
+    <button class="btn" id="student-link-close" type="button" autofocus>关闭</button>
+  </div>
+  <details class="block-gap" id="student-link-reset">
+    <summary class="small">学习链接泄露或需要撤销时</summary>
+    <button class="btn small" id="student-link-reissue" type="button">重新生成学习码</button>
+  </details>
+</dialog>
+<dialog id="practice-dialog" class="manage-dialog practice-dialog" aria-labelledby="practice-title">
+  <div class="row between practice-header"><h2 id="practice-title">自主练习明细</h2><button class="btn small" id="practice-close" type="button" autofocus>关闭</button></div>
+  <p class="small" id="practice-subtitle"></p>
+  <p class="small" id="practice-notice" aria-live="polite"></p>
+  <button class="btn small" id="practice-history-jump" type="button" hidden>跳到历次提交</button>
+  <div class="row" id="practice-filters" role="group" aria-label="筛选题目状态"></div>
+  <div id="practice-questions"></div>
+  <section id="practice-history" hidden>
+    <h3 id="practice-history-title" tabindex="-1">历次提交</h3>
+    <div id="practice-attempts"></div>
+    <p id="practice-history-error" class="small" role="alert"></p>
+    <button class="btn small" id="practice-more" type="button" hidden>加载更早的提交</button>
+  </section>
+</dialog>
+<script src="assets/config.js"></script><script type="module" src="assets/teacher.js?v=20261225-practice-links"></script>
 </body></html>
